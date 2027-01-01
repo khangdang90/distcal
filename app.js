@@ -355,6 +355,11 @@
   });
   $('wpReset').addEventListener('click', () => { S.mid = S.mid.filter(x => x.kind === 'guide'); S.mid.forEach(x => { x.direct = false; }); S.fromDirect = false; S.gc = null; say('wpMsg', 'info', ''); changed(); });
   $('wpBox').addEventListener('toggle', renderWp);
+  // PC: mở sẵn waypoint; các mục ở cột phải mở mục này thì mục kia tự đóng. Điện thoại: thu gọn như cũ
+  const wide = matchMedia('(min-width:1100px) and (min-height:600px)');
+  const side = () => { if (wide.matches) $('mapMsg').before($('eta')); else $('c-eta').append($('eta')); // PC: kết quả ETA nằm ngay dưới bản đồ
+    document.querySelectorAll('.side details').forEach(d => { if (wide.matches) d.setAttribute('name', 'side'); else d.removeAttribute('name'); }); if (wide.matches && !document.querySelector('.side details[open]')) $('wpBox').open = true; };
+  wide.addEventListener('change', side); side();
 
   /* ---------- Hộp nhập cảng / waypoint ---------- */
   let done = null, ask = {}, tzTouched = false;
@@ -503,7 +508,7 @@
 
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     navigator.serviceWorker.register('sw.js').catch(() => {});
-    const APP_VER = 'dist-v3'; // luôn tăng cùng VERSION trong sw.js và ?v= trong index.html
+    const APP_VER = 'dist-v4'; // luôn tăng cùng VERSION trong sw.js và ?v= trong index.html
     const checkUpdate = async () => {
       if (!navigator.onLine || document.hidden) return;
       try { const v = ((await (await fetch('sw.js?t=' + Date.now(), { cache: 'no-store' })).text()).match(/VERSION = '([^']+)'/) || [])[1]; if (v && v !== APP_VER) $('updBar').hidden = false; } catch (e) {} // mạng lỗi: lần sau kiểm tra lại

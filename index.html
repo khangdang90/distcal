@@ -245,11 +245,28 @@
   /* ===== DistCal ===== */
   .col{display:contents} #c-port{order:1} #c-eta{order:2} #c-map{order:3} #c-wp{order:4} #c-opt{order:5} #c-more{order:6} #c-mine{order:7} #c-inst{order:8}
   main section.card{min-width:0}
-  @media (min-width:900px){ main{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start;max-width:1320px} .col{display:grid;gap:16px;min-width:0} .col.right{position:sticky;top:16px} #map{height:min(56vh,620px)!important} #pin{display:none!important} }
+  @media (min-width:900px){ main{grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:auto 1fr;align-items:start;max-width:1320px} .col{display:grid;gap:16px;min-width:0} .col.left{grid-row:1/3} #map{height:min(56vh,620px)!important} #pin{display:none!important} }
   @media (min-width:900px){ /* màn rộng: đầu trang, cuối trang thẳng mép với hai cột; 3 app nằm một hàng; thẻ đang thu gọn thấp lại */
     header,footer.sign{max-width:1320px;margin-left:auto;margin-right:auto;box-sizing:border-box}
     #apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px} #apps h2{grid-column:1/-1;margin:0} #apps a{display:flex;flex-direction:column;justify-content:center} #apps a + a{margin-top:0}
     section.card:has(> details.inst:not([open])){padding-top:6px;padding-bottom:6px} }
+  /* PC: cả phần làm việc nằm gọn trong một màn hình, ba cột, cột nào dài thì cuộn riêng bên trong */
+  @media (min-width:1100px) and (min-height:600px){
+    header,footer.sign{max-width:1920px} header{height:64px;padding:8px 20px} header h1{flex:none;margin-right:auto}
+    #tabs{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:400px;padding:0} #tabs button{min-height:44px;font-size:14px}
+    main{max-width:1920px;box-sizing:border-box;height:calc(100vh - 64px);padding:0 16px 12px;gap:12px;grid-template-columns:clamp(330px,25vw,420px) minmax(0,1fr) clamp(330px,24vw,420px);grid-template-rows:minmax(0,1fr);align-items:stretch}
+    .col{display:flex;flex-direction:column;gap:10px;min-height:0} .col.left{grid-row:auto;overflow:auto} .col>*{flex:none}
+    :is(.col,#wpList,.side details,#solo section){scrollbar-width:thin;scrollbar-color:var(--fg2) transparent}
+    main section.card{padding:12px 14px;border-radius:20px} section.card:has(> details.inst:not([open])){padding-top:0;padding-bottom:0} .card h2{margin-bottom:8px;font-size:13px} .row + .row{margin-top:8px}
+    #c-map{flex:1;display:flex;flex-direction:column;min-height:0;box-sizing:border-box} #map{flex:1;min-height:0;height:0!important} #c-map .mapbar,#c-map .status,#c-map .note{flex:none} #c-map .note,#c-map .status{margin:6px 0 0!important;min-height:0} :is(#mapMsg,#wpMsg):empty,#mapMsg:not(:empty) + .note{display:none}
+    #c-map #eta{flex:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px} #c-map #eta>*{grid-column:auto;padding:6px 12px} #c-map #eta>.wide:last-child:not(:first-child){grid-column:1/-1} #c-map #eta .v{font-size:14px!important;line-height:1.35}
+    .side section:has(> details[open]){flex:1 1 0;min-height:0;display:flex;flex-direction:column;overflow:auto;box-sizing:border-box}
+    .side details[open]{flex:1;min-height:0;display:flex;flex-direction:column} .side details[open]::details-content{flex:1;min-height:0;display:flex;flex-direction:column;overflow:auto}
+    .side details>*{flex:none} .side #wpList{flex:1 1 0;min-height:160px;overflow:auto;padding-right:6px} #wpList li{padding:7px 0} #wpList .p,#wpList .c{font-size:12.5px} .side{gap:6px!important} .side summary{min-height:36px!important} .side .mapbar{margin-top:6px} .side .mapbar button{min-height:40px;padding:6px 12px;font-size:14px}
+    .total{margin-top:10px;padding:8px 14px} .total .v{font-size:32px} .total .s{font-size:12.5px} .alts{gap:5px;margin-top:8px;max-height:max(104px,calc(100vh - 680px));overflow:auto;scrollbar-width:thin;scrollbar-color:var(--fg2) transparent} .alts button{width:100%;text-align:left;justify-content:flex-start;font-size:12.5px;line-height:1.3;min-height:32px;padding:4px 12px;border-radius:12px} .eta{gap:8px;margin-top:8px} .eta .kpi{padding:8px 12px} .eta .kpi .v{font-size:16px}
+    #solo{height:100%;min-height:0;align-items:stretch;gap:12px} #solo section{overflow:auto;min-height:0;box-sizing:border-box}
+    footer.sign{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 18px;padding:12px 16px} footer.sign br{display:none} #apps{flex:1 0 100%} #themesLbl,#themes{margin:0} }
+  @media (min-width:1100px) and (min-height:600px) and (max-height:850px){ .left :is(input,select,button){min-height:36px;padding-top:4px;padding-bottom:4px} .left .alts button{min-height:30px} main section.card{padding:8px 12px} .left .row + .row,.pmid,.prow + .prow,.pmid + .prow{margin-top:4px} .left .total{margin-top:8px;padding:6px 12px} .left .total .v{font-size:28px} #c-map .mapbar{margin-top:6px} #c-map .mapbar button{min-height:36px;padding:4px 12px;font-size:14px} .left .card h2,#c-map h2{margin-bottom:4px} }
   .card,.card .suggest{overflow:visible} #c-port{position:relative;z-index:4}
   .prow{display:flex;gap:8px;align-items:flex-end} .prow .suggest{flex:1;min-width:0} .prow input{width:100%;font-family:var(--sans);text-overflow:ellipsis} .prow + .prow,.pmid,.pmid + .prow{margin-top:8px}
   .prow button{min-width:44px;padding:8px;justify-content:center;display:inline-flex;align-items:center}
@@ -436,6 +453,17 @@ if (GOOGLE_CLIENT_ID && !gateAuthed()) {
     <div id="depLine" class="hint"></div>
     <div id="eta" class="eta"></div>
   </section>
+ </div>
+ <div class="col mid">
+  <section class="card" id="c-map" aria-labelledby="h-map">
+    <h2 id="h-map" data-i18n="h_map"></h2>
+    <canvas id="map" role="img" aria-label="Map"></canvas>
+    <div class="mapbar"><button id="zOut" aria-label="Zoom out">−</button><button id="zIn" aria-label="Zoom in">+</button><button id="zFit" data-i18n="fit"></button><button id="tapBtn" aria-pressed="false" data-i18n="tap"></button><button id="undoBtn" data-i18n="undo" hidden></button></div>
+    <div id="mapMsg" class="status info" role="status"></div>
+    <p class="note" style="margin-top:8px" data-i18n="map_note"></p>
+  </section>
+ </div>
+ <div class="col side">
   <section class="card" id="c-wp" aria-labelledby="h-wp">
     <details class="more inst" id="wpBox">
       <summary><h2 id="h-wp"></h2></summary>
@@ -455,15 +483,6 @@ if (GOOGLE_CLIENT_ID && !gateAuthed()) {
       <div class="mapbar"><button id="mineAdd" data-i18n="mine_add"></button><button id="mineIO" data-i18n="mine_io"></button></div>
       <p class="note" data-i18n="mine_note"></p>
     </details>
-  </section>
- </div>
- <div class="col right">
-  <section class="card" id="c-map" aria-labelledby="h-map">
-    <h2 id="h-map" data-i18n="h_map"></h2>
-    <canvas id="map" role="img" aria-label="Map"></canvas>
-    <div class="mapbar"><button id="zOut" aria-label="Zoom out">−</button><button id="zIn" aria-label="Zoom in">+</button><button id="zFit" data-i18n="fit"></button><button id="tapBtn" aria-pressed="false" data-i18n="tap"></button><button id="undoBtn" data-i18n="undo" hidden></button></div>
-    <div id="mapMsg" class="status info" role="status"></div>
-    <p class="note" style="margin-top:8px" data-i18n="map_note"></p>
   </section>
   <section class="card" id="c-more" aria-labelledby="h-more">
     <details class="more inst"><summary><h2 id="h-more" data-i18n="h_more"></h2></summary><table id="gcrl"></table><p class="note" data-i18n="gc_note"></p><p class="note" data-i18n="note"></p><p class="note" data-i18n="src"></p></details>
@@ -520,7 +539,7 @@ if (GOOGLE_CLIENT_ID && !gateAuthed()) {
   <button data-theme="t2"><i style="background:linear-gradient(90deg,#B3DEE9 34%,#002740 34% 67%,#FD6A6D 67%)"></i><span data-i18n="th_2"></span></button>
   <button data-theme="t3"><i style="background:linear-gradient(90deg,#FAECD4 34%,#75102A 34% 67%,#FDC009 67%)"></i><span data-i18n="th_3"></span></button>
 </div>
-<label class="sw"><input type="checkbox" role="switch" id="fx" checked><i></i><span data-i18n="fx"></span></label><br>© 2027 Khang Dang &middot; v1.2<br><button id="sheetEdit" hidden></button></footer>
+<label class="sw"><input type="checkbox" role="switch" id="fx" checked><i></i><span data-i18n="fx"></span></label><br>© 2027 Khang Dang &middot; v1.3<br><button id="sheetEdit" hidden></button></footer>
 <button id="updBar" data-i18n="upd" hidden></button>
 <dialog id="dlg" aria-labelledby="dlgT"><form method="dialog" id="dlgF" novalidate>
   <h2 id="dlgT"></h2>
@@ -544,16 +563,16 @@ if (GOOGLE_CLIENT_ID && !gateAuthed()) {
 </form></dialog>
 <dialog id="io" aria-labelledby="ioT"><h2 id="ioT" data-i18n="mine_io"></h2><p class="note" style="margin-top:0" data-i18n="io_note"></p><textarea id="ioTxt" spellcheck="false"></textarea><div id="ioMsg" class="status" role="status"></div>
   <div class="row" style="justify-content:flex-end"><button id="ioClose" data-i18n="close"></button><button id="ioCopy" data-i18n="io_copy"></button><button id="ioLoad" class="primary" data-i18n="io_load"></button></div></dialog>
-<script src="nav.js?v=3"></script>
-<script src="land.js?v=3"></script>
-<script src="land-test.js?v=3"></script>
-<script src="net.js?v=3"></script>
-<script src="grid.js?v=3"></script>
-<script src="marks.js?v=3"></script>
-<script src="ports.js?v=3"></script>
-<script src="route.js?v=3"></script>
-<script src="map.js?v=3"></script>
-<script src="steps.js?v=3"></script>
-<script src="app.js?v=3"></script>
+<script src="nav.js?v=4"></script>
+<script src="land.js?v=4"></script>
+<script src="land-test.js?v=4"></script>
+<script src="net.js?v=4"></script>
+<script src="grid.js?v=4"></script>
+<script src="marks.js?v=4"></script>
+<script src="ports.js?v=4"></script>
+<script src="route.js?v=4"></script>
+<script src="map.js?v=4"></script>
+<script src="steps.js?v=4"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>
