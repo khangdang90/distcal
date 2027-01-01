@@ -13,3 +13,5 @@ Quãng đường chỉ để tham khảo, không dùng để hành hải.
 | Danh sách gợi ý khi tìm cảng | Lucian UX/UI #429: https://lucianlabs.dev/uxui-prompt/ | MIT | Có |
 
 Quãng đường được đối chiếu với NGA Pub. 151 "Distances Between Ports". Bảng này không nằm trong app.
+
+Toàn văn giấy phép EUPL-1.2 và MIT (Lucian) nằm trong thư mục `licenses/`.
