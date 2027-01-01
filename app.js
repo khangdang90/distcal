@@ -569,7 +569,7 @@
 
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     navigator.serviceWorker.register('sw.js').catch(() => {});
-    const APP_VER = 'dist-v10'; // luôn tăng cùng VERSION trong sw.js và ?v= trong index.html
+    const APP_VER = 'dist-v11'; // luôn tăng cùng VERSION trong sw.js và ?v= trong index.html
     const checkUpdate = async () => {
       if (!navigator.onLine || document.hidden) return;
       try { const v = ((await (await fetch('sw.js?t=' + Date.now(), { cache: 'no-store' })).text()).match(/VERSION = '([^']+)'/) || [])[1]; if (v && v !== APP_VER) $('updBar').hidden = false; } catch (e) {} // mạng lỗi: lần sau kiểm tra lại
