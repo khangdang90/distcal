@@ -23,6 +23,8 @@ for (const a of [[10.3333, 107.0667, -33.8333, 151.3333], [35, 140, 37.75, -122.
   ok('lời giải GC cầu lệch WGS84 dưới 0,6%', Math.abs(g.d / G.nm - 1) < .006 && Math.abs(Nav.wrap(g.c - G.c1)) < .5, a); ok('lời giải RL lệch WGS84 dưới 0,7%', Math.abs(r.d / L.nm - 1) < .007 && near(r.c, L.c, 1e-9), a);
   ok('lời giải Vincenty', w.d === G.nm && !/NaN|undefined/.test(JSON.stringify([g, r, w])), a);
 }
+// MP dạng log + chuỗi e² in ra phải bằng công thức kín trong nav.js
+for (const f of [-80, -33.8333, -0.5, 10, 21.0137, 45, 60, 85]) { const m = steps(f, 100, f + 1, 103, true)[0].s.find(x => x[0] === 'MP φ₁')[3], v = +m.replace('−', '-').match(/= (-?[\d.]+)/)[1]; ok('MP dạng log khớp', Math.abs(v - Nav.mp(f) * 10800 / Math.PI) < .0051, [f, m]); }
 // --- Tuyến ---
 const plan = (a, b, off = []) => Route.plan([a, b], [...OFF, ...off]), sin = port('Keppel'), rtm = port('Rotterdam');
 const s1 = plan(sin, rtm), s2 = plan(sin, rtm, ['suez']);

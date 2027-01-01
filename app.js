@@ -429,7 +429,8 @@
     $('ppOut').innerHTML = kpi(t('rl'), `${nf(l.nm, 1)} NM<br><small>${t('c')} ${deg(l.c)}</small>`) + kpi(t('gc'), `${nf(g.nm, 1)} NM<br><small>${g.approx ? t('anti') : `${t('c1')} ${deg(g.c1)}<br>${t('c2')} ${deg(g.c2)}`}</small>`);
     if (!$('ppHow').open) return;
     const x = Steps.steps(...v, lang === 'vi');
-    $('ppSteps').innerHTML = x.map(s => `<h3>${esc(s.t)}</h3><p class="note" style="margin:0">${esc(s.note)}</p><ol>${s.s.map(r => `<li><b>${esc(r[0])}</b><div class="fx">${esc(r[1])}</div>${r[2] ? `<div class="su">= ${esc(r[2].replace(/^= /, ''))}</div>` : ''}<div class="re">${esc(r[3])}</div></li>`).join('')}</ol>`).join('') + (x.length > 1 ? `<p class="note">${t('pp_cmp')(...[x[0].d, l.nm, x[1].d, g.nm].map(k => nf(k, 1)))}</p>` : '');
+    const fr = s => esc(s).replace(/\{([^{}|]*)\|([^{}|]*)\}/g, '<span class="fr"><span>$1</span><span>$2</span></span>'); // {tử|mẫu} → phân số
+    $('ppSteps').innerHTML = x.map(s => `<h3>${esc(s.t)}</h3><p class="note" style="margin:0">${esc(s.note)}</p><ol>${s.s.map(r => `<li><b>${esc(r[0])}</b><div class="fx">${fr(r[1])}</div>${r[2] ? `<div class="su">= ${fr(r[2].replace(/^= /, ''))}</div>` : ''}<div class="re">${esc(r[3])}</div></li>`).join('')}</ol>`).join('') + (x.length > 1 ? `<p class="note">${t('pp_cmp')(...[x[0].d, l.nm, x[1].d, g.nm].map(k => nf(k, 1)))}</p>` : '');
   }
   $('ppHow').addEventListener('toggle', renderPp);
   PP.forEach((id, i) => { const v = get('pp', [])[i]; if (v !== undefined) $(id).value = v; $(id).addEventListener('input', () => { say('ppMsg', '', ''); set('pp', PP.map(k => $(k).value)); renderPp(); }); });
