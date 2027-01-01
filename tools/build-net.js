@@ -94,6 +94,19 @@ function coastal(first) {
 }
 coastal([]);
 
+// ---- cảng nằm sâu trong sông mà mạng chưa có đường: thêm sông Natural Earth 1:10m chảy qua cảng đó
+{
+  const dir = path.dirname(src), F = JSON.parse(fs.readFileSync(path.join(dir, 'rivers.json'))).features, names = new Set(), lines = [];
+  for (const f of F) { const g = f.geometry; if (!g || !f.properties.name) continue; for (const l of g.type === 'LineString' ? [g.coordinates] : g.coordinates) lines.push([f.properties.name, l]); }
+  const dd = (a, lo, la) => Math.hypot((a[0] - lo) * Math.cos(la * Nav.D), a[1] - la);
+  for (const p of PORTS.p) { const la = p[3], lo = p[4]; if (waterNear(la, lo, 5) >= 0 || nodes.some(q => dd(q, lo, la) < .3)) continue; let b = .25, n = ''; for (const [nm1, l] of lines) for (const q of l) if (Math.abs(q[1] - la) < b) { const d = dd(q, lo, la); if (d < b) { b = d; n = nm1; } } if (n) names.add(n); }
+  let c = 0; const ends = [];
+  for (const [n, l] of lines) { if (!names.has(n)) continue; const t = [l[0]]; for (const q of l) if (dd(q, ...t[t.length - 1]) > .05) t.push(q); if (t[t.length - 1] !== l[l.length - 1]) t.push(l[l.length - 1]); line(t, '', 1); ends.push(t[0], t[t.length - 1]); c++; }
+  // đầu sông: nối với điểm gần nhất (khúc sông kế tiếp hoặc cửa biển)
+  for (const e of ends) { const i = node(...e), near1 = []; nodes.forEach((q, j) => { if (j !== i && Math.abs(q[1] - e[1]) < .5) { const d = dd(q, ...e); if (d < .5) near1.push([d, j]); } }); near1.sort((a, b) => a[0] - b[0]); for (const [, j] of near1.slice(0, 3)) edge(i, j, '', 1); }
+  say('sông thêm', c, 'khúc:', [...names].join(', '));
+}
+
 // ---- cảng → mạng
 const at = new Map(); const netN = nodes.length;
 const riverOnly = new Set(nodes.keys()); for (const e of edges.values()) if (!e.river) { riverOnly.delete(e.a); riverOnly.delete(e.b); }
@@ -109,7 +122,7 @@ for (const p of PORTS.p) {
       const e = nodes[at.get(k)]; entries.push(node(...t[0])); edge(self, node(...t[0]), '', first > 6 ? 1 : 0); line(t, '', 0); edge(node(...t[t.length - 1]), at.get(k), '', seg(t[t.length - 1], e) > 3 ? 1 : 0); n++; } }
   // cảng trong sông: nối thẳng tới điểm sông gần nhất của mạng
   let b = -1, bd = 1e9; for (let i = 0; i < netN; i++) { const dy = nodes[i][1] - la; if (Math.abs(dy) > 2) continue; const d = Math.hypot(dy, Nav.wrap(nodes[i][0] - lo) * Math.cos(la * Nav.D)); if (d < bd) { bd = d; b = i; } }
-  if (b >= 0 && (riverOnly.has(b) ? bd < .35 : !n)) { edge(self, b, '', seg([lo, la], nodes[b]) > 3 ? 1 : 0); n++; }
+  if (b >= 0 && (riverOnly.has(b) ? bd < .35 : !n && bd < .7)) { edge(self, b, '', seg([lo, la], nodes[b]) > 3 ? 1 : 0); n++; }
   if (!n) far.push(p[0] + ' (' + PORTS.co[p[2]] + ') ' + la + ',' + lo);
 }
 say('sau khi nối cảng', nodes.length, 'điểm', edges.size, 'đoạn; cảng không nối được', far.length, far.slice(0, 40).join('; '));
@@ -126,7 +139,7 @@ nodes.forEach((_, i) => { if (par[i] === undefined) par[i] = i; }); for (const e
 // nhóm cảng tách rời (hồ, sông) → nối tới điểm gần nhất của mạng chính, đánh dấu sông
 { const n = {}; nodes.forEach((_, i) => { const f = find(i); n[f] = (n[f] || 0) + 1; }); const big = +Object.entries(n).sort((a, b) => b[1] - a[1])[0][0], grp = {};
   for (const p of PORTS.p) { const f = find(node(p[4], p[3])); if (f !== big) grp[f] = 1; }
-  for (const f in grp) { let b = null, bd = .9; nodes.forEach((a, i) => { if (find(i) !== +f) return; nodes.forEach((q, j) => { const dy = Math.abs(q[1] - a[1]); if (dy >= bd || find(j) !== big) return; const d = Math.hypot(dy, (q[0] - a[0]) * Math.cos(a[1] * Nav.D)); if (d < bd) { bd = d; b = [i, j]; } }); }); if (b) { edge(b[0], b[1], '', 1); par[+f] = big; } } }
+  for (const f in grp) { let b = null, bd = 2; nodes.forEach((a, i) => { if (find(i) !== +f) return; nodes.forEach((q, j) => { const dy = Math.abs(q[1] - a[1]); if (dy >= bd || find(j) !== big) return; const d = Math.hypot(dy, (q[0] - a[0]) * Math.cos(a[1] * Nav.D)); if (d < bd) { bd = d; b = [i, j]; } }); }); if (b) { edge(b[0], b[1], '', 1); par[+f] = big; } } }
 const cnt = {}; nodes.forEach((_, i) => { const f = find(i); cnt[f] = (cnt[f] || 0) + 1; }); const main = +Object.entries(cnt).sort((a, b) => b[1] - a[1])[0][0];
 const cut = PORTS.p.filter(p => find(node(p[4], p[3])) !== main); say('thành phần', Object.keys(cnt).length, 'lớn nhất', cnt[main], '; cảng tách rời', cut.length, cut.slice(0, 40).map(p => p[0] + '/' + PORTS.co[p[2]]).join('; '));
 

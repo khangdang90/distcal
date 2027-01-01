@@ -92,10 +92,10 @@
     const ok = p.map(isOpen), o = [p[0]];
     for (let i = 0; i < p.length - 1;) {
       let e = i; if (ok[i]) while (e + 1 < p.length && ok[e + 1]) e++;
-      let done = false, top = 0; for (let t = i; t <= e; t++) top = Math.max(top, Math.abs(p[t].lat));
+      let done = false, top = 0, low = -45; for (let t = i; t <= e; t++) { top = Math.max(top, Math.abs(p[t].lat)); low = Math.min(low, p[t].lat); } // phía nam không xuống quá 45°S (băng trôi) trừ khi tuyến có sẵn đã đi thấp hơn
       for (let j = e; j > i + 1 && !done; j -= Math.max(1, (j - i) >> 3)) {
         const n = Math.ceil(nm(p[i], p[j]) / 10), g = []; let good = true;
-        for (let k = 1; k < n && good; k++) { const v = Nav.gcPoint(p[i].lat, p[i].lon, p[j].lat, p[j].lon, k / n), q = { lat: v[0], lon: v[1] }; if (Math.abs(q.lat) > top + 8 || !isOpen(q)) good = false; else if (k % 30 === 0 && n - k > 12) g.push(q); } // điểm cách nhau khoảng 300 NM
+        for (let k = 1; k < n && good; k++) { const v = Nav.gcPoint(p[i].lat, p[i].lon, p[j].lat, p[j].lon, k / n), q = { lat: v[0], lon: v[1] }; if (Math.abs(q.lat) > top + 8 || q.lat < low || !isOpen(q)) good = false; else if (k % 30 === 0 && n - k > 12) g.push(q); } // điểm cách nhau khoảng 300 NM
         if (good) { o.push(...g, p[j]); i = j; done = true; }
       }
       if (!done) o.push(p[++i]);
@@ -153,9 +153,14 @@
     const s = best.s || (n => n ? { name: n, nm: 0, dir: '', type: 's' } : null)(straitAt(p.lat, p.lon)); if (s) return s;
     return best.c || (best.i && best.l ? (best.i.nm <= best.l.nm ? best.i : best.l) : best.i || best.l) || null;
   }
-  // Các eo biển tuyến đi qua, theo thứ tự
-  function straits(pts) {
-    const o = []; for (let i = 0; i + 1 < pts.length; i++) { const a = pts[i], b = pts[i + 1], n = Math.max(1, Math.ceil(pts[i].nm / 8)), q1 = Nav.mp(a.lat), q2 = Nav.mp(b.lat), d = Nav.wrap(b.lon - a.lon); for (let k = 0; k <= n; k++) { const s = straitAt(Nav.mpInv(q1 + (q2 - q1) * k / n), a.lon + d * k / n); if (s && !o.includes(s)) o.push(s); } } return o;
+  // Các kênh, eo biển tuyến đi qua, theo thứ tự. passes: nhãn lấy từ mạng tuyến (plan().passes)
+  const PASS = { suez: ['Suez Canal', 30.5, 32.35], panama: ['Panama Canal', 9.1, -79.7], gibraltar: ['Strait of Gibraltar', 35.95, -5.5], dover: ['Dover Strait', 51, 1.45], kiel: ['Kiel Canal', 54.2, 9.6], corinth: ['Corinth Canal', 37.93, 22.98], bering: ['Bering Strait', 65.9, -169], magellan: ['Strait of Magellan', -53.5, -70.8] };
+  function straits(pts, passes) {
+    const o = [], ps = (passes || []).filter(p => PASS[p]).map(p => ({ n: PASS[p][0], la: PASS[p][1], lo: PASS[p][2], d: 1e9, k: 0 })); let c = 0;
+    for (let i = 0; i + 1 < pts.length; i++) { const a = pts[i], b = pts[i + 1], n = Math.max(1, Math.ceil(a.nm / 8)), q1 = Nav.mp(a.lat), q2 = Nav.mp(b.lat), d = Nav.wrap(b.lon - a.lon);
+      for (let k = 0; k <= n; k++, c++) { const la = Nav.mpInv(q1 + (q2 - q1) * k / n), lo = a.lon + d * k / n, s = straitAt(la, lo); if (s && s !== 'Estrecho de Magellanes' && !o.some(x => x.n === s)) o.push({ n: s, k: c });
+        for (const p of ps) { const e = Math.hypot(la - p.la, Nav.wrap(lo - p.lo)); if (e < p.d) { p.d = e; p.k = c; } } } }
+    return o.concat(ps).sort((x, y) => x.k - y.k).map(x => x.n);
   }
   root.Route = { DIR, plan, nameAt, straits, offing, nodes: () => { load(); return X; }, load };
   if (typeof module !== 'undefined') module.exports = root.Route;

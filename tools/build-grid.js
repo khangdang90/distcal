@@ -16,7 +16,7 @@ const SKIP = [[3, 23, 104, 121], [20.5, 27.8, -80.5, -72], [-24, -8, 141, 153]];
 const skip = (la, lo) => SKIP.some(b => la > b[0] && la < b[1] && lo > b[2] && lo < b[3]);
 const line = (a, b, m) => { const d = Nav.wrap(b[1] - a[1]), n = Math.ceil(Math.max(Math.abs(d), Math.abs(b[0] - a[0])) * 20); for (let k = 0; k <= n; k++) { const la = a[0] + (b[0] - a[0]) * k / n, lo = a[1] + d * k / n; if (skip(la, lo) || bad(la, lo, m)) return false; } return true; };
 // 8 hướng (chiều ngược suy ra): [dLat, dLon]
-const DIR = Route.DIR, LA0 = -58, LA1 = 65, rows = LA1 - LA0 + 1, dirs = new Uint8Array(rows * 360); let ne = 0, nn = 0;
+const DIR = Route.DIR, LA0 = -45, LA1 = 65, rows = LA1 - LA0 + 1, dirs = new Uint8Array(rows * 360); let ne = 0, nn = 0;
 for (let y = 0; y < rows; y++) for (let x = 0; x < 360; x++) { const la = LA0 + y, lo = x - 180; if (bad(la, lo, 2) || skip(la, lo)) continue; nn++;
   DIR.forEach(([j, i], k) => { if (la + j > LA1 || la + j < LA0) return; if (line([la, lo], [la + j, lo + i], 2)) { dirs[y * 360 + x] |= 1 << k; ne++; } }); }
 // nút mạng → 4 góc ô lưới chứa nó
