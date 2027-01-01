@@ -5,6 +5,23 @@
   const CANAL = { suez: 1, panama: 1, kiel: 1, corinth: 1 }, TOL = 4; // TOL: lệch tối đa (NM) khi bỏ bớt điểm; tuyến dài cho lệch tới 12 NM để danh sách waypoint không quá dài
   // Lưới biển hở 1° (grid.js): nút số N + hàng×360 + cột; 8 hướng, chiều ngược lấy từ nút bên kia
   const DIR = [[0, 1], [1, 0], [1, 1], [1, -1], [1, 2], [2, 1], [2, -1], [1, -2]];
+  // "Cổng" chắn ngang các luồng lớn, nối đất với đất: [lat, lon, lat, lon]. Mọi đoạn cắt qua cổng là đi qua luồng đó. Malacca và kênh đào đã đánh dấu sẵn trong net.js
+  const SG = {
+    sunda: [-6.1, 106.15, -5.7, 105.6], lombok: [-8.4, 115.5, -8.45, 116.25], ombai: [-8.3, 124.7, -9.2, 124.5], makassar: [-1, 117, -1, 120], torres: [-11, 142.5, -8.8, 142.8],
+    taiwan: [24.9, 118.7, 24, 120.8], tsugaru: [41.3, 140.9, 41.9, 140.7], bass: [-38.9, 146.35, -41.3, 146.5], mozambique: [-15, 40.5, -16.5, 44.8],
+    florida: [25.8, -80.5, 22.9, -81.5], windward: [20.2, -74.9, 19.8, -73.2], mona: [18.5, -68.7, 18.2, -66.9],
+    small1: [-8.2, 114.25, -8.25, 114.65], small2: [-8.6, 116.5, -8.7, 117.1], small3: [-8.6, 118.9, -8.6, 120.2], small4: [-8.35, 122.9, -8.3, 124.5], small5: [-4.3, 103.4, -2, 103.4] }; // small: Bali, Alas, Sape, Flores–Alor, eo nhỏ, tàu lớn đi Lombok; small5: chuỗi sông trong mạng gốc chạy xuyên đảo Sumatra. Luôn chặn
+  const SMALL = ['small1', 'small2', 'small3', 'small4', 'small5'];
+  const side = (p, a, b, c, d) => (d - b) * (p.lat - a) - (c - a) * (p.lon - b);
+  const gateOf = (p, q) => { for (const k in SG) { const [a, b, c, d] = SG[k]; if (Math.abs(p.lon - b) > 20 || Math.abs(q.lon - b) > 20) continue; if (side(p, a, b, c, d) * side(q, a, b, c, d) <= 0 && side({ lat: a, lon: b }, p.lat, p.lon, q.lat, q.lon) * side({ lat: c, lon: d }, p.lat, p.lon, q.lat, q.lon) <= 0) return k; } return ''; };
+  let shut; // đoạn của mạng và lưới cắt qua cổng → tên luồng
+  const pair = (i, j) => Math.min(i, j) * 1e6 + Math.max(i, j);
+  function loadGates() {
+    shut = new Map(); const put = (i, j) => { const k = gateOf(P(i), P(j)); if (k) shut.set(pair(i, j), k); };
+    for (let e = 0; e < to.length; e += 2) put(to[e], to[e + 1]);
+    for (const [j, l] of back) for (const i of l) put(i, j);
+    for (const k in SG) { const [a, b, c, d] = SG[k]; for (let y = Math.floor(Math.min(a, c)) - 2; y <= Math.max(a, c) + 2; y++) for (let x = Math.floor(Math.min(b, d)) - 2; x <= Math.max(b, d) + 2; x++) { const Y = y - G.la0; if (Y < 0 || Y >= G.rows) continue; const i = N + Y * 360 + (x + 540) % 360; for (let q = 0; q < 8; q++) if (G.dirs[i - N] >> q & 1) put(i, N + (Y + DIR[q][0]) * 360 + (x + 540 + DIR[q][1]) % 360); } }
+  }
   let X, N, head, next, to, wt, river, passOf, at, G, gw, back;
   const bytes = s => { const b = atob(s), a = new Uint8Array(b.length); for (let i = 0; i < a.length; i++) a[i] = b.charCodeAt(i); return a; };
   function loadGrid() {
@@ -55,7 +72,7 @@
     let best = Infinity, bi = -1;
     while (h.length) {
       const [f, i] = pop(); if (f >= best) break; if (done[i]) continue; done[i] = 1; const k = d[i];
-      const go = (j, v, q) => { if (!done[j] && v < d[j]) { d[j] = v; prev[j] = i; via[j] = q; push(v + hh(j), j); } };
+      const go = (j, v, q) => { if (!done[j] && v < d[j] && !avoid.has(shut.get(pair(i, j)))) { d[j] = v; prev[j] = i; via[j] = q; push(v + hh(j), j); } };
       if (end.has(i) && k + end.get(i) < best) { best = k + end.get(i); bi = i; }
       if (i < N) {
         for (let e = head[i]; e >= 0; e = next[e]) { const q = e >> 1; if (!(passOf[q] && avoid.has(passOf[q]))) go(to[e], k + wt[q], q); }
@@ -110,7 +127,7 @@
     return sea1(a, b, avoid);
   }
   function sea1(a, b, avoid) {
-    load(); if (!G) loadGrid();
+    load(); if (!G) { loadGrid(); loadGates(); }
     const d = nm(a, b); if (d < 0.05) return { pts: [a, b], passes: [], river: 0 };
     const clean = land(a, b) === 0 && d < (a.user || b.user ? 400 : 40), la = links(a), lb = links(b);
     if (!la.length || !lb.length) return { fail: 'link', who: la.length ? b : a };
@@ -118,7 +135,7 @@
     if (clean && (!r || d <= r.cost)) return { pts: [a, b], passes: [], river: 0 };
     if (!r) return { fail: 'path' };
     let p = r.path; if (nm(a, p[0]) > .05) p = [a, ...p]; else p[0] = a; if (nm(b, p[p.length - 1]) > .05) p = [...p, b]; else p[p.length - 1] = b;
-    return { pts: thin(ocean(p), Math.max(TOL, Math.min(12, d / 500))), passes: [...new Set(r.passes)], river: r.river.reduce((x, y) => x + y, 0) };
+    return { pts: thin(ocean(p), Math.max(TOL, Math.min(12, d / 500))), passes: [...new Set(r.passes.concat(p.map((q, i) => i ? gateOf(p[i - 1], q) : '').filter(Boolean)))], river: r.river.reduce((x, y) => x + y, 0) };
   }
   // Điểm trên mạng biển gần một cảng giữa (để đi ngang qua, không vào cảng)
   function offing(p) {
@@ -130,7 +147,7 @@
   /* points: [{lat, lon, name, kind:'port'|'guide'|'via', user, direct}] — direct ở điểm i: đi thẳng từ i tới i+1.
      → { pts:[{lat,lon,name,kind,src,nm,c,cum,bad}], total, passes, river } hoặc { fail, who } */
   function plan(points, avoid) {
-    avoid = avoid instanceof Set ? avoid : new Set(avoid || []);
+    avoid = new Set([...(avoid || []), ...SMALL]);
     const ps = points.map((p, i) => p.kind === 'guide' ? Object.assign({}, p, offing(p), { src: i }) : Object.assign({}, p, { src: i }));
     const out = [Object.assign({}, ps[0])], passes = []; let riv = 0;
     for (let i = 0; i + 1 < ps.length; i++) {
@@ -159,7 +176,7 @@
   }
   // Các kênh, eo biển tuyến đi qua, theo thứ tự. Kênh đào lấy từ nhãn mạng tuyến (plan().passes); GATE: [tên, lat, lon, cách tối đa (độ)], toạ độ gần đúng
   const PASS = { suez: ['Suez Canal', 30.5, 32.35], panama: ['Panama Canal', 9.1, -79.7], kiel: ['Kiel Canal', 54.2, 9.6], corinth: ['Corinth Canal', 37.93, 22.98] };
-  const GATE = [['Strait of Gibraltar', 35.95, -5.5, .25], ['Dover Strait', 51, 1.45, .3], ['Strait of Hormuz', 26.5, 56.5, .4], ['Sunda Strait', -5.95, 105.75, .25], ['Lombok Strait', -8.6, 115.8, .3], ['Bering Strait', 65.8, -169, 1], ['Bab el Mandeb', 12.6, 43.35, .3], ['Strait of Magellan', -53.5, -70.8, .8]];
+  const GATE = [['Strait of Gibraltar', 35.95, -5.5, .25], ['Dover Strait', 51, 1.45, .3], ['Strait of Hormuz', 26.5, 56.5, .4], ['Sunda Strait', -5.95, 105.75, .25], ['Lombok Strait', -8.6, 115.8, .3], ['Ombai Strait', -8.75, 124.6, .35], ['Windward Passage', 20, -74, .5], ['Mona Passage', 18.35, -67.8, .5], ['Bering Strait', 65.8, -169, 1], ['Bab el Mandeb', 12.6, 43.35, .3], ['Strait of Magellan', -53.5, -70.8, .8]];
   function straits(pts, passes) {
     const o = [], ps = (passes || []).filter(p => PASS[p]).map(p => ({ n: PASS[p][0], la: PASS[p][1], lo: PASS[p][2], d: 1e9, k: 0 })); let c = 0;
     const add = n => { if (n && n !== 'Estrecho de Magellanes' && !o.some(x => x.n === n)) o.push({ n, k: c }); };

@@ -13,7 +13,7 @@
     opts = opts || {};
     var ctx = canvas.getContext('2d'), rings = [], route = [], legs = [];
     var w = 0, h = 0, scale = 1, cx = 110, cy = 0, raf = 0, hidden = true;
-    var pointers = new Map(), start = null, lastTap = 0;
+    var pointers = new Map(), start = null, lastTap = 0, held = null; // held: waypoint đang kéo
     canvas.style.touchAction = 'none';
 
     (opts.land || []).forEach(function (a) {
@@ -84,6 +84,7 @@
         ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.lineWidth = 3; ctx.strokeStyle = bad ? (c.bad || '#d33') : (c.route || '#2878c8'); ctx.setLineDash(bad ? [7, 5] : []); ctx.stroke(); ctx.setLineDash([]);
       }
       route.forEach(function (p) {
+        if (p.kind === 'arc') return;
         var z = xy(p), x = z[0], y = z[1]; ctx.fillStyle = p.kind === 'via' ? (c.via || c.pin || '#e90') : (c.pin || '#e33'); ctx.strokeStyle = c.halo || '#fff'; ctx.lineWidth = 1.5;
         ctx.beginPath();
         if (p.kind === 'via') { ctx.moveTo(x, y - 6); ctx.lineTo(x + 6, y); ctx.lineTo(x, y + 6); ctx.lineTo(x - 6, y); ctx.closePath(); }
@@ -108,26 +109,33 @@
     }
     function zoom(f, x, y) { var old = scale, ns = Math.max(w / 360, Math.min(400, scale * f)); if (!old || ns === old) return; cx += (x - w / 2) * (1 / old - 1 / ns); cy -= (y - h / 2) * (1 / old - 1 / ns); scale = ns; drawSoon(); }
     function center() { var a = Array.from(pointers.values()); return a.length > 1 ? { x: (a[0].x + a[1].x) / 2, y: (a[0].y + a[1].y) / 2 } : a[0]; }
+    // Waypoint kéo được gần chỗ chạm nhất; ngón tay cho vùng bắt rộng hơn chuột
+    function hit(e) { var b = null, bd = e.pointerType === 'mouse' ? 12 : 22; route.forEach(function (p) { if (p.i === undefined) return; var d = Math.hypot(p.x - e.offsetX, p.y - e.offsetY); if (d < bd) { bd = d; b = p; } }); return b; }
+    var latAt = function (y) { return Math.atan(Math.sinh((cy + (h / 2 - y) / scale) * Math.PI / 180)) * 180 / Math.PI; }, lonAt = function (x) { return cx + (x - w / 2) / scale; };
+    function release() { if (held) { held.lat = held.lat0; held.lon = held.lon0; held = null; drawSoon(); } }
     canvas.addEventListener('pointerdown', function (e) {
+      if (pointers.size) release(); else if (!m.tapMode && opts.onMove && !e.button) { held = hit(e); if (held) { held.lat0 = held.lat; held.lon0 = held.lon; } }
       canvas.setPointerCapture(e.pointerId); pointers.set(e.pointerId, { x: e.offsetX, y: e.offsetY });
       if (pointers.size === 1) start = { x: e.offsetX, y: e.offsetY, t: Date.now(), moved: 0 };
       var cc = center(); start.pinch = pointers.size > 1 ? { d: Math.hypot(pointers.get(e.pointerId).x - Array.from(pointers.values())[0].x, pointers.get(e.pointerId).y - Array.from(pointers.values())[0].y), c: cc } : null;
     });
     canvas.addEventListener('pointermove', function (e) {
-      if (!pointers.has(e.pointerId)) return;
+      if (!pointers.has(e.pointerId)) { if (e.pointerType === 'mouse') canvas.style.cursor = !m.tapMode && opts.onMove && hit(e) ? 'move' : ''; return; }
       var prev = pointers.get(e.pointerId), before = center(); pointers.set(e.pointerId, { x: e.offsetX, y: e.offsetY }); var after = center();
-      if (pointers.size === 1 && start) { cx -= (e.offsetX - prev.x) / scale; cy += (e.offsetY - prev.y) / scale; start.moved += Math.hypot(e.offsetX - prev.x, e.offsetY - prev.y); }
+      if (held && start) { start.moved += Math.hypot(e.offsetX - prev.x, e.offsetY - prev.y); if (start.moved >= 8) { held.lat = latAt(e.offsetY); held.lon = lonAt(e.offsetX); } }
+      else if (pointers.size === 1 && start) { cx -= (e.offsetX - prev.x) / scale; cy += (e.offsetY - prev.y) / scale; start.moved += Math.hypot(e.offsetX - prev.x, e.offsetY - prev.y); }
       else if (pointers.size > 1) { var ps = Array.from(pointers.values()), d = Math.hypot(ps[0].x - ps[1].x, ps[0].y - ps[1].y); cx -= (after.x - before.x) / scale; cy += (after.y - before.y) / scale; if (start.pinch && start.pinch.d) zoom(d / start.pinch.d, after.x, after.y); start.pinch = { d: d, c: after }; }
       drawSoon();
     });
     function up(e) {
       var p = pointers.get(e.pointerId); pointers.delete(e.pointerId);
+      if (held && e.type === 'pointerup' && start && start.moved >= 8) { var g = held; held = null; start = null; if (opts.onMove(g.i, g.lat, norm(g.lon)) === false) { g.lat = g.lat0; g.lon = g.lon0; drawSoon(); } return; }
+      release();
       if (pointers.size === 1) { var remain = Array.from(pointers.values())[0]; start = { x: remain.x, y: remain.y, t: Date.now(), moved: 9 }; }
       else if (start && pointers.size === 0) {
         if (start.moved < 8 && Date.now() - start.t < 500) {
           if (m.tapMode && typeof opts.onTap === 'function') {
-            var my = cy + (h / 2 - p.y) / scale;
-            opts.onTap(Math.atan(Math.sinh(my * Math.PI / 180)) * 180 / Math.PI, norm(cx + (p.x - w / 2) / scale));
+            opts.onTap(latAt(p.y), norm(lonAt(p.x)));
           }
           if (!m.tapMode && Date.now() - lastTap < 350) zoom(2, p.x, p.y); lastTap = Date.now();
         }
@@ -138,10 +146,11 @@
     canvas.addEventListener('wheel', function (e) { e.preventDefault(); zoom(Math.exp(-e.deltaY * .001), e.offsetX, e.offsetY); }, { passive: false });
     var ro = new ResizeObserver(function () { var was = hidden; if (!canvas.clientWidth || !canvas.clientHeight) hidden = true; else { w = canvas.clientWidth; h = canvas.clientHeight; if (was) { hidden = true; fit(); } drawSoon(); } });
     ro.observe(canvas);
-    var m = { tapMode: false, setRoute: function (points, ls) {
+    var m = { tapMode: false, setRoute: function (points, ls, keep) { // keep: giữ nguyên khung nhìn
+      held = null;
       route = []; legs = ls || []; var prev = null;
-      (points || []).forEach(function (p) { var lon = p.lon; if (prev !== null) lon += 360 * Math.round((prev - lon) / 360); route.push({ lat: Math.max(-80, Math.min(80, p.lat)), lon: lon, name: p.name, kind: p.kind }); prev = lon; });
-      fit(); drawSoon();
+      (points || []).forEach(function (p) { var lon = p.lon; if (prev !== null) lon += 360 * Math.round((prev - lon) / 360); route.push({ lat: Math.max(-80, Math.min(80, p.lat)), lon: lon, name: p.name, kind: p.kind, i: p.i }); prev = lon; });
+      if (!keep) fit(); drawSoon();
     }, fit: fit, zoomBy: function (f) { zoom(f, w / 2, h / 2); }, draw: drawSoon };
     return m;
   }

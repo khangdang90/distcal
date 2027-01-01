@@ -15,12 +15,12 @@
       recent: 'Cảng gần đây', clear: 'Xoá lịch sử', noRecent: 'Gõ tên cảng để tìm', addPort: s => `+ Thêm cảng «${s}»`,
       pick: 'Chọn cảng đi và cảng đến để xem quãng đường.', same: 'Cảng đi và cảng đến đang trùng nhau.', dist: 'Quãng đường',
       f_link: n => `Không nối được «${n}» ra biển. Kiểm tra lại toạ độ, N/S, E/W.`, f_path: 'Không có đường biển với các tuỳ chọn đang tắt. Bật lại kênh hoặc eo biển trong «Tuỳ chọn tuyến».',
-      diff: d => `${d} NM so với tuyến ngắn nhất`, nvia: n => `Tuyến có ${n} waypoint bạn tự thêm.`, river: 'Đoạn sông và luồng vào cảng là gần đúng.', badLeg: 'Có chặng đi thẳng cắt qua đất (vạch đỏ).', ref: 'Số tham khảo, không dùng để hành hải.',
+      diff: d => `${d} NM so với tuyến ngắn nhất.`, nvia: n => `Tuyến có ${n} waypoint bạn tự thêm.`, river: 'Đoạn sông và luồng vào cảng là gần đúng.', badLeg: 'Có chặng đi thẳng cắt qua đất (vạch đỏ).', ref: 'Số tham khảo, không dùng để hành hải.',
       a_short: 'Ngắn nhất', a_via: s => 'Qua ' + s, a_no: s => 'Không qua ' + s,
       zone: 'Nhập giờ theo', z_dev: 'Giờ máy', z_utc: 'UTC', z_port: 'Giờ cảng đi', dep: 'Giờ khởi hành', now: 'Bây giờ', auto: 'đang chạy theo đồng hồ máy', dur: 'Thời gian chạy', etaU: 'ETA (UTC)', etaL: n => `ETA giờ ${n}`, pass: 'Kênh, eo biển đi qua', none: 'Không có', badSpd: 'Nhập speed từ 0.1 đến 60 kn.', badDep: 'Nhập giờ khởi hành.', d: 'ngày', h: 'giờ', m: 'phút',
-      wpView: n => `Xem waypoint (${n})`, wpNone: 'Waypoint', wp_add: '+ Toạ độ', wp_port: '+ Cảng / điểm đã lưu', wp_reset: 'Về tuyến tự động', wp_find: 'Tìm cảng hoặc điểm đã lưu', direct: n => `Đi thẳng tới ${n}`, badWp: 'Cắt qua đất', start: 'Xuất phát',
+      wpView: n => `Xem waypoint (${n})`, wpNone: 'Waypoint', wp_add: '+ Toạ độ', wp_port: '+ Cảng / điểm đã lưu', wp_reset: 'Về tuyến tự động', wp_find: 'Tìm cảng hoặc điểm đã lưu', direct: n => `Đi thẳng tới ${n}`, leg: n => `Chặng tới WP ${n}:`, badWp: 'Cắt qua đất', start: 'Xuất phát',
       csv: 'Xuất CSV', copy: 'Chép dạng chữ', copied: 'Đã chép.', copyFail: 'Không chép được. Trình duyệt chưa cho quyền.', saved: f => `Đã tạo file ${f}.`, wpFail: 'Không nối được điểm này vào tuyến biển. Chọn điểm khác trên biển.', wpOn: n => `Đã thêm ${n}.`,
-      fit: 'Vừa khung', tap: 'Chạm để thêm waypoint', tapOn: 'Chạm vào chỗ muốn đi qua', map_note: 'Hình minh hoạ, không phải hải đồ. Không dùng để hành hải. Kéo để di chuyển, chụm hai ngón hoặc lăn chuột để phóng to.',
+      fit: 'Vừa khung', tap: 'Chạm để thêm waypoint', tapOn: 'Chạm vào chỗ muốn đi qua', map_note: 'Hình minh hoạ, không phải hải đồ. Không dùng để hành hải. Kéo chấm waypoint để dời tuyến. Kéo chỗ trống để di chuyển, chụm hai ngón hoặc lăn chuột để phóng to.', undo: 'Hoàn tác', moved: (n, p, d) => `Đã dời ${n} tới ${p}. Tổng ${d} NM.`,
       gc_note: 'GC (Great Circle: cung tròn lớn) và RL (Rhumb Line: course không đổi) nối thẳng hai cảng nên có thể cắt qua đất liền. Chỉ để so sánh.', gc: 'Great Circle', rl: 'Rhumb Line', sea: 'Đường biển', c1: 'Course đầu', c: 'Course', anti: 'gần đúng, hai điểm gần đối cực',
       note: 'Quãng đường là tổng các chặng RL trên ellipsoid WGS84. App không xét độ sâu, mớn nước, TSS, vùng cấm, băng và thời tiết. Tuyến thật lập theo passage plan (SOLAS V/34).',
       src: 'Nguồn: mạng tuyến Eurostat SeaRoute (EUPL-1.2, đã sửa); cảng: NGA World Port Index; bờ biển: Natural Earth 1:50m; tên mũi đất, đảo, hải đăng: Natural Earth, Wikidata; múi giờ: timezone-boundary-builder (ODbL).',
@@ -39,12 +39,12 @@
       recent: 'Recent ports', clear: 'Clear history', noRecent: 'Type a port name to search', addPort: s => `+ Add port “${s}”`,
       pick: 'Choose both ports to see the distance.', same: 'Both ports are the same.', dist: 'Distance',
       f_link: n => `Cannot connect “${n}” to the sea. Check the coordinates, N/S and E/W.`, f_path: 'No sea route with the options switched off. Turn a canal or strait back on in “Route options”.',
-      diff: d => `${d} NM against the shortest route`, nvia: n => `The route has ${n} waypoint(s) you added.`, river: 'River and port approach legs are approximate.', badLeg: 'A direct leg crosses land (red line).', ref: 'For reference only, not for navigation.',
+      diff: d => `${d} NM against the shortest route.`, nvia: n => `The route has ${n} waypoint(s) you added.`, river: 'River and port approach legs are approximate.', badLeg: 'A direct leg crosses land (red line).', ref: 'For reference only, not for navigation.',
       a_short: 'Shortest', a_via: s => 'Via ' + s, a_no: s => 'Avoid ' + s,
       zone: 'Enter time in', z_dev: 'Device time', z_utc: 'UTC', z_port: 'Departure port time', dep: 'Departure', now: 'Now', auto: 'following the device clock', dur: 'Steaming time', etaU: 'ETA (UTC)', etaL: n => `ETA, ${n} time`, pass: 'Canals and straits', none: 'None', badSpd: 'Enter a speed from 0.1 to 60 kn.', badDep: 'Enter the departure time.', d: 'd', h: 'h', m: 'min',
-      wpView: n => `View waypoints (${n})`, wpNone: 'Waypoints', wp_add: '+ Coordinates', wp_port: '+ Port / saved point', wp_reset: 'Back to automatic route', wp_find: 'Find a port or saved point', direct: n => `Go direct to ${n}`, badWp: 'Crosses land', start: 'Departure',
+      wpView: n => `View waypoints (${n})`, wpNone: 'Waypoints', wp_add: '+ Coordinates', wp_port: '+ Port / saved point', wp_reset: 'Back to automatic route', wp_find: 'Find a port or saved point', direct: n => `Go direct to ${n}`, leg: n => `Leg to WP ${n}:`, badWp: 'Crosses land', start: 'Departure',
       csv: 'Export CSV', copy: 'Copy as text', copied: 'Copied.', copyFail: 'Could not copy. The browser did not allow it.', saved: f => `Created ${f}.`, wpFail: 'This point cannot be joined to the sea route. Choose another point at sea.', wpOn: n => `Added ${n}.`,
-      fit: 'Fit', tap: 'Tap to add a waypoint', tapOn: 'Tap where the route should pass', map_note: 'A sketch, not a chart. Not for navigation. Drag to move, pinch or scroll to zoom.',
+      fit: 'Fit', tap: 'Tap to add a waypoint', tapOn: 'Tap where the route should pass', map_note: 'A sketch, not a chart. Not for navigation. Drag a waypoint dot to shift the route. Drag elsewhere to move the map, pinch or scroll to zoom.', undo: 'Undo', moved: (n, p, d) => `Moved ${n} to ${p}. Total ${d} NM.`,
       gc_note: 'GC (Great Circle) and RL (Rhumb Line, constant course) join the two ports directly and may cross land. For comparison only.', gc: 'Great Circle', rl: 'Rhumb Line', sea: 'Sea route', c1: 'Initial course', c: 'Course', anti: 'approximate, nearly antipodal points',
       note: 'The distance is the sum of RL legs on the WGS84 ellipsoid. Depth, draught, TSS, prohibited areas, ice and weather are not considered. Plan the real voyage with a passage plan (SOLAS V/34).',
       src: 'Sources: route network Eurostat SeaRoute (EUPL-1.2, modified); ports: NGA World Port Index; coastline: Natural Earth 1:50m; capes, islands, lighthouses: Natural Earth, Wikidata; time zones: timezone-boundary-builder (ODbL).',
@@ -85,14 +85,20 @@
   }
 
   /* ---------- Trạng thái ---------- */
-  const OPT = { suez: 'Suez Canal', panama: 'Panama Canal', malacca: 'Malacca Strait', kiel: 'Kiel Canal', corinth: 'Corinth Canal', northwest: 'Northwest Passage', northeast: 'Northeast Passage' };
+  const OPT = { suez: 'Suez Canal', panama: 'Panama Canal', malacca: 'Malacca Strait', sunda: 'Sunda Strait', lombok: 'Lombok Strait', ombai: 'Ombai Strait', makassar: 'Makassar Strait', torres: 'Torres Strait', taiwan: 'Taiwan Strait', tsugaru: 'Tsugaru Strait', bass: 'Bass Strait', mozambique: 'Mozambique Channel', magellan: 'Strait of Magellan', dover: 'Dover Strait', florida: 'Straits of Florida', windward: 'Windward Passage', mona: 'Mona Passage', kiel: 'Kiel Canal', corinth: 'Corinth Canal', northwest: 'Northwest Passage', northeast: 'Northeast Passage' };
+  const OFF = ['kiel', 'corinth', 'northwest', 'northeast'], ALL_ON = Object.fromEntries(Object.keys(OPT).filter(k => !OFF.includes(k)).map(k => [k, true])); // OFF: mặc định tắt
+  const short = k => OPT[k].replace(/^Straits? of | (Strait|Canal|Passage)$/g, '');
+  // Luồng thay thế cho nhau: tắt luồng này thì thử tiếp luồng kia trong cùng nhóm
+  const GROUP = [['malacca', 'sunda', 'lombok', 'ombai'], ['torres'], ['taiwan'], ['magellan'], ['florida', 'windward', 'mona'], ['mozambique'], ['makassar'], ['bass'], ['tsugaru']];
   const S = Object.assign({ from: null, to: null, mid: [], spd: 13, opt: {} }, get('last', {})); // mid: [{kind:'guide'|'via', p|null, name, lat, lon, direct}]
-  S.opt = Object.assign({ suez: true, panama: true, malacca: true, kiel: false, corinth: false, northwest: false, northeast: false }, S.opt);
+  S.opt = Object.assign({}, ALL_ON, Object.fromEntries(OFF.map(k => [k, false])), S.opt);
+  // Phương án bấm chọn chỉ giữ cho cặp cảng đang xem, không đổi công tắc trong Tuỳ chọn tuyến của chuyến khác
+  const pairKey = () => S.from && S.to ? [keyOf(S.from), keyOf(S.to)].sort().join('|') : '', opt = () => S.pick && S.pick.k === pairKey() ? S.pick.o : S.opt;
   S.mid = S.mid.filter(x => x.kind === 'via' || x.p);
   const DEV = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
   let depAuto = true, depMs = 0, zone = 'dev'; // mở lại app luôn về giờ máy
   let R = null, alts = [], diff = null, run = 0;
-  const save = () => set('last', { from: S.from, to: S.to, fromDirect: S.fromDirect, mid: S.mid, spd: S.spd, opt: S.opt });
+  const save = () => set('last', { from: S.from, to: S.to, fromDirect: S.fromDirect, mid: S.mid, spd: S.spd, opt: S.opt, pick: S.pick, gc: S.gc });
   const avoidOf = o => Object.keys(OPT).filter(k => !o[k]);
   const portPt = (p, kind) => ({ lat: p.lat, lon: p.lon, name: p.n, kind, user: !!p.my });
   // Danh sách điểm đưa vào tìm đường; ref trỏ về phần tử gốc để sửa
@@ -102,17 +108,38 @@
   }
   const nf = (v, d = 0) => v.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }).replace(/,/g, '\u00a0');
 
-  function compute() {
+  // Chặng đổi sang GC (mặc định RL), nhớ theo toạ độ hai đầu chặng của cặp cảng đang xem
+  const legKey = (a, b) => [a, b].map(p => p.lat.toFixed(3) + ',' + Nav.wrap(p.lon).toFixed(3)).sort().join('>');
+  const gcLegs = () => S.gc && S.gc.k === pairKey() ? S.gc.l : [];
+  function sail(pts, avoid) {
+    const r = Route.plan(pts, avoid), on = gcLegs(); if (r.fail || !on.length) return r;
+    let cum = 0;
+    r.pts.forEach((p, i, l) => {
+      p.cum = cum; const q = l[i + 1]; if (!q) return;
+      if (on.includes(legKey(p, q))) {
+        const g = Nav.gc(p.lat, p.lon, q.lat, q.lon), n = Math.ceil(g.nm / 30), a = [p]; for (let k = 1; k < n; k++) { const v = Nav.gcPoint(p.lat, p.lon, q.lat, q.lon, k / n); a.push({ lat: v[0], lon: v[1] }); } a.push(q);
+        let cut = 0; for (let k = 1; k < a.length; k++) cut += Land.landNM(a[k - 1].lat, a[k - 1].lon, a[k].lat, a[k].lon);
+        p.bad = cut > .3 + (p.src >= 0 && pts[p.src].direct ? 0 : Land.landNM(p.lat, p.lon, q.lat, q.lon)); p.gc = true; p.nm = g.nm; p.c = g.c1; p.c2 = g.c2; p.arc = a.slice(1, -1);
+      }
+      cum += p.nm;
+    });
+    r.total = cum; return r;
+  }
+  // Đường vẽ: chặng GC thêm các điểm giữa để thành cung
+  const drawn = () => R.pts.flatMap(p => [p, ...(p.arc || []).map(q => ({ lat: q.lat, lon: q.lon, kind: 'arc', bad: p.bad, nm: 30 }))]);
+
+  function compute(keep) { // keep: sửa waypoint thì giữ nguyên khung nhìn bản đồ
     save(); const me = ++run; R = null; alts = []; diff = null;
     if (S.from && S.to && keyOf(S.from) !== keyOf(S.to) || S.from && S.to && points().length > 2) {
-      R = Route.plan(points(), avoidOf(S.opt));
+      R = sail(points(), avoidOf(opt()));
       if (!R.fail) {
         R.pts.forEach((p, i) => { p.label = labelOf(p, i); });
-        R.pass = Route.straits(R.pts, R.passes);
+        R.pass = Route.straits(drawn(), R.passes);
         setTimeout(() => { if (me === run) { extra(); renderTotal(); } }, 30); // các phương án khác tính sau, số chính hiện trước
       }
     }
-    map.setRoute(R && !R.fail ? R.pts.map(p => ({ lat: p.lat, lon: p.lon, kind: p.kind === 'guide' ? 'via' : p.kind, name: p.kind === 'wp' ? (p.named || '').split(',')[0] : p.label })) : [], R && !R.fail ? R.pts : []);
+    if (keep !== true) { undo = null; $('undoBtn').hidden = true; say('mapMsg', 'info', ''); }
+    map.setRoute(R && !R.fail ? drawn().map(p => ({ i: p.kind === 'wp' || p.kind === 'via' ? R.pts.indexOf(p) : undefined, lat: p.lat, lon: p.lon, kind: p.kind === 'guide' ? 'via' : p.kind, name: p.kind === 'wp' ? (p.named || '').split(',')[0] : p.label })) : [], R && !R.fail ? drawn() : [], keep === true);
     render();
   }
   function labelOf(p, i) {
@@ -127,18 +154,26 @@
     const o = [], near = (la0, la1, lo0, lo1) => r.pts.some(p => p.lat > la0 && p.lat < la1 && p.lon > lo0 && p.lon < lo1);
     if (r.passes.includes('suez')) o.push('Suez'); if (r.passes.includes('panama')) o.push('Panama');
     if (near(-50, -33.5, 14, 30)) o.push('Cape of Good Hope'); if (r.passes.includes('magellan')) o.push('Magellan'); else if (near(-62, -54, -76, -60)) o.push('Cape Horn');
-    return o.join(' + ');
+    return o;
   }
   function extra() {
-    const pts = points(), K = ['suez', 'panama', 'malacca', 'kiel', 'corinth'], seen = new Map();
-    if (pts.length > 2 || S.fromDirect) { const b = Route.plan([points()[0], points()[pts.length - 1]].map(p => Object.assign({}, p, { direct: false })), avoidOf(S.opt)); if (!b.fail) diff = Math.round(R.total) - Math.round(b.total); }
-    const base = Object.assign({}, S.opt, { suez: true, panama: true, malacca: true });
-    const k0 = avoidOf(base).join(), go = o => { const k = avoidOf(o).join(); if (seen.has(k)) return; const r = Route.plan(pts, avoidOf(o)); seen.set(k, r.fail ? null : { o, r, k }); if (r.fail) return; for (const x of K) if (r.passes.includes(x) && o[x] && (x !== 'malacca' || k === k0) && seen.size < 6) go(Object.assign({}, o, { [x]: false })); };
-    go(base);
-    const cur = avoidOf(S.opt).join();
+    const pts = points(), seen = new Map();
+    if (pts.length > 2 || S.fromDirect) { const b = sail([points()[0], points()[pts.length - 1]].map(p => Object.assign({}, p, { direct: false })), avoidOf(opt())); if (!b.fail) diff = Math.round(R.total) - Math.round(b.total); }
+    const base = Object.assign({}, S.opt, ALL_ON), cur = avoidOf(opt()).join();
+    const go = o => { const k = avoidOf(o).join(); if (!seen.has(k)) { const r = sail(pts, avoidOf(o)); seen.set(k, r.fail ? null : { o, r, k }); } return seen.get(k); };
+    const canals = o => { const a = go(o); if (a) for (const x of ['suez', 'panama', 'kiel', 'corinth']) if (a.r.passes.includes(x) && seen.size < 6) canals(Object.assign({}, o, { [x]: false })); };
+    canals(base);
+    // So các luồng: trên tuyến ngắn nhất và trên tuyến kênh đào đang chọn. Bỏ phương án dài hơn 20% vì không ai đi vòng như vậy.
+    const c0 = Object.assign({}, base, { suez: opt().suez, panama: opt().panama });
+    for (const o of [base, c0]) { const a = go(o); if (!a) continue;
+      for (const g of GROUP) { let q = o, b = a; for (let n = 0; n < 3 && seen.size < 24; n++) { const x = g.find(x => b.r.passes.includes(x)); if (!x) break; q = Object.assign({}, q, { [x]: false }); b = go(q); if (!b) break; if (b.k !== cur && b.r.total > a.r.total * 1.2) { seen.set(b.k, null); break; } } } }
     alts = [...seen.values()].filter(Boolean).sort((a, b) => a.r.total - b.r.total).filter((a, i, l) => a.k === cur || i === 0 || (Math.abs(a.r.total - l[i - 1].r.total) > 10 && !l.some(b => b !== a && b.k === cur && Math.abs(a.r.total - b.r.total) <= 10)));
     if (alts.length < 2) alts = [];
-    for (const a of alts) { const no = K.filter(k => S.opt[k] !== undefined && base[k] && !a.o[k]), v = viaName(a.r), m = no.filter(k => k !== 'suez' && k !== 'panama' || !v); a.t = [v && t('a_via')(v), m.length && t('a_no')(m.map(k => OPT[k].split(' ')[0]).join(', '))].filter(Boolean).join(' · ') || t('a_short'); a.on = a.k === cur; }
+    // Tên: chỉ nêu chỗ khác nhau giữa các phương án; không có gì riêng thì ghi luồng đã tránh
+    const has = (a, k) => a.r.passes.includes(k), tags = a => [...viaName(a.r), ...GROUP.flat().filter(k => has(a, k) && k !== 'magellan' && k !== 'makassar' && !(k === 'malacca' && (has(a, 'sunda') || has(a, 'lombok')))).map(short)], all = alts.map(tags);
+    alts.forEach((a, i) => { const own = all[i].filter(x => !all.every(l => l.includes(x))), no = Object.keys(ALL_ON).filter(k => !a.o[k]).map(short).filter(x => all.some(l => l.includes(x))); a.t = own.length ? t('a_via')(own.join(' + ')) : no.length ? t('a_no')(no.join(', ')) : t('a_short'); a.on = a.k === cur; });
+    // Trùng tên hoặc chỉ là phần đầu của tên khác: ghi thêm luồng đã tránh
+    alts.forEach((a, i) => { const no = Object.keys(ALL_ON).filter(k => !a.o[k]).map(short).filter(x => alts.some((b, j) => j !== i && all[j].includes(x) && all[i].every(y => all[j].includes(y)))); if (no.length && a.t.startsWith(t('a_via')(''))) a.t += ' · ' + t('a_no')(no.join(', ')); });
     if (alts.length && !alts.some(a => a.on)) { const a = alts.find(a => Math.abs(a.r.total - R.total) <= 10); if (a) a.on = true; } // đang tắt một kênh mà tuyến này vốn không đi qua
   }
 
@@ -186,7 +221,7 @@
   }
   let openRow = -1;
   function renderWp() {
-    $('h-wp').textContent = ok() ? t('wpView')(R.pts.length) : t('wpNone'); $('wpReset').hidden = !(S.fromDirect || S.mid.some(x => x.kind === 'via' || x.direct));
+    $('h-wp').textContent = ok() ? t('wpView')(R.pts.length) : t('wpNone'); $('wpReset').hidden = !(S.fromDirect || gcLegs().length || S.mid.some(x => x.kind === 'via' || x.direct));
     for (const id of ['wpAdd', 'wpPort', 'csvBtn', 'copyBtn', 'tapBtn']) $(id).disabled = !ok();
     if (!$('wpBox').open) return;
     const good = spdOk() && depMs, L = ok() ? R.pts : [];
@@ -195,10 +230,12 @@
       if (p.kind !== 'port') acts.push(p.kind !== 'guide' && `<button data-a="edit">${t('edit')}</button>`);
       if (mine) acts.push(`<button data-a="up" aria-label="${t('up')}">↑</button><button data-a="down" aria-label="${t('down')}">↓</button><button data-a="del">${t('del')}</button>`);
       if (p.src >= 0 && !last) acts.push(`<button data-a="direct" aria-pressed="${!!(p.ref ? p.ref.direct : S.fromDirect)}">${esc(t('direct')(nx.label))}</button>`);
+      if (!last) acts.push(`<span class="leg" role="group" aria-label="${t('leg')(i + 2)}"><span>${t('leg')(i + 2)}</span><button data-a="rl" aria-pressed="${!p.gc}">RL</button><button data-a="gc" aria-pressed="${!!p.gc}">GC</button></span>`);
       return `<li data-i="${i}" class="${mine ? 'me' : ''}"><span class="n">${i + 1}</span><span class="t">${esc(p.label)}</span><span class="d">${nf(p.cum, 1)}</span><span class="p">${Nav.pos(p.lat, p.lon)}</span>${acts.filter(Boolean).length ? `<button data-a="open" class="dots" aria-expanded="${openRow === i}" aria-label="${t('more')} ${i + 1}">⋯</button>` : ''}
-        <span class="c">${good ? (i ? 'ETA ' : 'ETD ') + when(etaAt(p.cum), 'UTC', false) + ' UTC' : ''}${last ? '' : `<br>→ ${pad((Math.round(p.c * 10) / 10 % 360).toFixed(1), 5)}° · ${nf(p.nm, 1)} NM`}${p.bad ? ` <span class="bad">${t('badWp')}</span>` : ''}</span>${openRow === i ? `<div class="a">${acts.filter(Boolean).join('')}</div>` : ''}</li>`;
+        <span class="c">${good ? (i ? 'ETA ' : 'ETD ') + when(etaAt(p.cum), 'UTC', false) + ' UTC' : ''}${last ? '' : `<br>→ ${p.gc ? 'GC ' : 'RL '}${deg1(p.c)}${p.gc ? ' … ' + deg1(p.c2) : ''} · ${nf(p.nm, 1)} NM`}${p.bad ? ` <span class="bad">${t('badWp')}</span>` : ''}</span>${openRow === i ? `<div class="a">${acts.filter(Boolean).join('')}</div>` : ''}</li>`;
     }).join('');
   }
+  const deg1 = v => pad((Math.round(v * 10) / 10 % 360).toFixed(1), 5) + '°';
   function renderMore() {
     if (!S.from || !S.to) { $('gcrl').innerHTML = ''; return; }
     const a = S.from, b = S.to, g = Nav.gc(a.lat, a.lon, b.lat, b.lon), r = Nav.rl(a.lat, a.lon, b.lat, b.lon), c = v => pad((Math.round(v * 10) / 10 % 360).toFixed(1), 5) + '°';
@@ -208,7 +245,7 @@
     $('h-mine').textContent = t('mine_t')(mine.length);
     $('mine').innerHTML = mine.length ? mine.map(p => `<div class="mine" data-id="${p.my}"><div>${esc(p.n)}<small>${Nav.pos(p.lat, p.lon)} · ${off(p.tz, Date.now())}</small></div><button data-m="edit">${t('edit')}</button><button data-m="del">${t('del')}</button></div>`).join('') : `<p class="note">${t('mine_none')}</p>`;
   }
-  function renderOpts() { $('opts').innerHTML = Object.keys(OPT).map(k => `<label class="chk sw"><span>${OPT[k]}</span><input type="checkbox" role="switch" data-o="${k}"${S.opt[k] ? ' checked' : ''}><i></i></label>`).join(''); }
+  function renderOpts() { $('opts').innerHTML = Object.keys(OPT).map(k => `<label class="chk sw"><span>${OPT[k]}</span><input type="checkbox" role="switch" data-o="${k}"${opt()[k] ? ' checked' : ''}><i></i></label>`).join(''); }
 
   /* ---------- Ô tìm cảng ---------- */
   let uid = 0;
@@ -281,29 +318,42 @@
   function addVia(v, pos) {
     if (!ok()) return false;
     const x = { kind: 'via', lat: v.lat, lon: Nav.wrap(v.lon), name: v.name || '' }, m = S.mid.slice(); m.splice(pos === undefined ? insertVia(x) : pos, 0, x);
-    const r = Route.plan(points(m), avoidOf(S.opt)); if (r.fail) { say('wpMsg', 'err', t('wpFail')); return false; }
-    S.mid = m; openRow = -1; compute(); say('wpMsg', 'ok', t('wpOn')(R.pts.find(p => p.ref === x).label)); return true;
+    const r = Route.plan(points(m), avoidOf(opt())); if (r.fail) { say('wpMsg', 'err', t('wpFail')); return false; }
+    S.mid = m; openRow = -1; compute(true); say('wpMsg', 'ok', t('wpOn')(R.pts.find(p => p.ref === x).label)); return true;
   }
   const say = (id, cls, msg) => { const e = $(id); e.className = 'status ' + cls; e.textContent = msg; };
+  // Dời waypoint thứ i: điểm tự thêm thì đổi toạ độ, điểm app sinh ra thì thành điểm của người dùng
+  function moveWp(i, v) {
+    const p = R.pts[i], x = p.ref, gc = S.gc, c = q => q.lat.toFixed(3) + ',' + Nav.wrap(q.lon).toFixed(3);
+    if (gcLegs().length) S.gc = { k: gc.k, l: gc.l.map(z => z.split('>').map(y => y === c(p) ? c(v) : y).sort().join('>')) }; // chặng GC ở hai bên vẫn là GC
+    let good;
+    if (!x) { let s = 0; for (let k = 0; k <= i; k++) if (R.pts[k].src > 0) s = R.pts[k].src; const real = S.mid.filter(z => z.kind === 'via' || z.p); good = addVia(v, s ? S.mid.indexOf(real[s - 1]) + 1 : 0); }
+    else { const old = Object.assign({}, x); Object.assign(x, v); good = !Route.plan(points(), avoidOf(opt())).fail; if (good) compute(true); else { Object.assign(x, old); say('wpMsg', 'err', t('wpFail')); } }
+    if (!good) S.gc = gc; return good;
+  }
+  let undo = null;
+  function dragWp(i, la, lo) {
+    const p = R.pts[i], old = { k: pairKey(), mid: S.mid.map(x => Object.assign({}, x)), gc: S.gc, d: S.fromDirect };
+    const good = !Land.inLand(la, lo) && moveWp(i, { lat: la, lon: lo, name: p.kind === 'via' ? p.name : '' });
+    if (good) { undo = old; const q = R.pts.find(q => q.src >= 0 && Math.abs(q.lat - la) < 1e-9 && Math.abs(Nav.wrap(q.lon - lo)) < 1e-9); say('mapMsg', 'ok', t('moved')(q ? q.label : '', Nav.pos(la, lo), nf(R.total))); } else say('mapMsg', 'err', t('wpFail'));
+    $('undoBtn').hidden = !undo; return good;
+  }
+  $('undoBtn').addEventListener('click', () => { if (undo && undo.k === pairKey()) { S.mid = undo.mid; S.gc = undo.gc; S.fromDirect = undo.d; openRow = -1; buildRows(); compute(true); } undo = null; $('undoBtn').hidden = true; say('mapMsg', 'info', ''); });
   $('wpList').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return; const i = +b.closest('li').dataset.i, p = R.pts[i], x = p.ref, a = b.dataset.a;
     if (a === 'open') { openRow = openRow === i ? -1 : i; renderWp(); const f = $('wpList').querySelector(`li[data-i="${i}"] .dots`); if (f) f.focus(); return; }
-    if (a === 'direct') { if (x) x.direct = !x.direct; else S.fromDirect = !S.fromDirect; openRow = -1; return compute(); }
+    if (a === 'gc' || a === 'rl') { const k = legKey(p, R.pts[i + 1]), l = gcLegs().filter(z => z !== k); if (a === 'gc') l.push(k); S.gc = { k: pairKey(), l }; compute(true); const f = $('wpList').querySelector(`li[data-i="${i}"] [data-a=${a}]`); if (f) f.focus({ preventScroll: true }); return; }
+    if (a === 'direct') { if (x) x.direct = !x.direct; else S.fromDirect = !S.fromDirect; openRow = -1; return compute(true); }
     if (a === 'del') { S.mid.splice(S.mid.indexOf(x), 1); return changed(); }
     if (a === 'up' || a === 'down') { const k = S.mid.indexOf(x), n = k + (a === 'up' ? -1 : 1); if (n >= 0 && n < S.mid.length) move(x, S.mid[n]); return; }
-    askPoint({ edit: true, name: p.kind === 'via' ? p.name : p.named, lat: p.lat, lon: p.lon }, q => {
-      if (!x) { let s = 0; for (let k = 0; k <= i; k++) if (R.pts[k].src > 0) s = R.pts[k].src; const real = S.mid.filter(z => z.kind === 'via' || z.p); return addVia({ lat: q.lat, lon: q.lon, name: q.n }, s ? S.mid.indexOf(real[s - 1]) + 1 : 0); }
-      const old = Object.assign({}, x); Object.assign(x, { lat: q.lat, lon: q.lon, name: q.n });
-      if (Route.plan(points(), avoidOf(S.opt)).fail) { Object.assign(x, old); return say('wpMsg', 'err', t('wpFail')); }
-      compute();
-    });
+    askPoint({ edit: true, name: p.kind === 'via' ? p.name : p.named, lat: p.lat, lon: p.lon }, q => { moveWp(i, { lat: q.lat, lon: q.lon, name: q.n }); });
   });
   $('wpAdd').addEventListener('click', () => askPoint({}, q => addVia({ lat: q.lat, lon: q.lon, name: q.n })));
   $('wpPort').addEventListener('click', () => {
     const b = $('wpFind'); b.hidden = !b.hidden; if (b.hidden) return; b.textContent = '';
     const c = combo(t('wp_find'), () => null, p => { if (p) { b.hidden = true; addVia({ lat: p.lat, lon: p.lon, name: p.n }); } }); c.style.flex = '1'; b.append(c); c.querySelector('input').focus();
   });
-  $('wpReset').addEventListener('click', () => { S.mid = S.mid.filter(x => x.kind === 'guide'); S.mid.forEach(x => { x.direct = false; }); S.fromDirect = false; say('wpMsg', 'info', ''); changed(); });
+  $('wpReset').addEventListener('click', () => { S.mid = S.mid.filter(x => x.kind === 'guide'); S.mid.forEach(x => { x.direct = false; }); S.fromDirect = false; S.gc = null; say('wpMsg', 'info', ''); changed(); });
   $('wpBox').addEventListener('toggle', renderWp);
 
   /* ---------- Hộp nhập cảng / waypoint ---------- */
@@ -390,14 +440,14 @@
     if (spdOk() && depMs) { const e = etaAt(R.total); h.push(['Speed (kn)', S.spd], ['ETD (UTC)', when(depMs, 'UTC')], ['ETA (UTC)', when(e, 'UTC')], [t('etaL')(S.to.n), when(e, S.to.tz) + ' ' + off(S.to.tz, e)]); }
     return h;
   }
-  const rows = () => R.pts.map((p, i, l) => [i + 1, p.label, Nav.dm(p.lat, 'N', 'S'), Nav.dm(Nav.wrap(p.lon), 'E', 'W'), i < l.length - 1 ? p.c : '', i < l.length - 1 ? p.nm : '', p.cum, spdOk() && depMs ? when(etaAt(p.cum), 'UTC') : '']);
+  const rows = () => R.pts.map((p, i, l) => [i + 1, p.label, Nav.dm(p.lat, 'N', 'S'), Nav.dm(Nav.wrap(p.lon), 'E', 'W'), i < l.length - 1 ? (p.gc ? 'GC' : 'RL') : '', i < l.length - 1 ? p.c : '', i < l.length - 1 ? p.nm : '', p.cum, spdOk() && depMs ? when(etaAt(p.cum), 'UTC') : '']);
   function csv() {
     const dec = (1.5).toLocaleString(navigator.language).charAt(1) === ',' ? ',' : '.', sep = dec === ',' ? ';' : ','; // Excel bản Việt: số dùng dấu phẩy, cột ngăn bằng ;
     const c = v => typeof v === 'number' ? String(Number.isInteger(v) ? v : v.toFixed(1)).replace('.', dec) : '"' + (/^[=+\-@]/.test(v) ? "'" : '') + String(v).replace(/"/g, '""') + '"';
-    return '\ufeff' + [...head(), [], [t('x_no'), t('name'), 'Latitude', 'Longitude', 'Course', t('x_leg'), t('x_cum'), 'ETA (UTC)'], ...rows(), [], [t('x_end')]].map(r => r.map(c).join(sep)).join('\r\n') + '\r\n';
+    return '\ufeff' + [...head(), [], [t('x_no'), t('name'), 'Latitude', 'Longitude', 'GC/RL', 'Course', t('x_leg'), t('x_cum'), 'ETA (UTC)'], ...rows(), [], [t('x_end')]].map(r => r.map(c).join(sep)).join('\r\n') + '\r\n';
   }
   function plain() {
-    return [...head().map(([k, v]) => `${k}: ${typeof v === 'number' ? +v.toFixed(1) : v}`), '', ...rows().map(r => `${r[0]}. ${r[1]} | ${r[2]} ${r[3]}${r[4] === '' ? '' : ` | ${pad(r[4].toFixed(1), 5)}° ${r[5].toFixed(1)} NM`} | ${r[6].toFixed(1)} NM${r[7] ? ' | ' + r[7] + ' UTC' : ''}`), '', t('x_end')].join('\n');
+    return [...head().map(([k, v]) => `${k}: ${typeof v === 'number' ? +v.toFixed(1) : v}`), '', ...rows().map(r => `${r[0]}. ${r[1]} | ${r[2]} ${r[3]}${r[4] === '' ? '' : ` | ${r[4]} ${pad(r[5].toFixed(1), 5)}° ${r[6].toFixed(1)} NM`} | ${r[7].toFixed(1)} NM${r[8] ? ' | ' + r[8] + ' UTC' : ''}`), '', t('x_end')].join('\n');
   }
   $('csvBtn').addEventListener('click', async () => {
     const name = `DistCal_${fold(S.from.n)}_${fold(S.to.n)}.csv`.replace(/ /g, '-'), f = new File([csv()], name, { type: 'text/csv' });
@@ -411,14 +461,15 @@
     light: { sea: '#cfe6f2', land: '#e9dfc4', coast: '#8a8f86', grid: 'rgba(30,60,90,.16)', text: '#12263a', halo: '#ffffff', route: '#0b63b5', bad: '#c81e1e', pin: '#b3123a', via: '#b45309' },
     night: { sea: '#080000', land: '#3a0c0c', coast: '#7a1c1c', grid: 'rgba(255,60,60,.14)', text: '#ff5a5a', halo: '#000000', route: '#ff3b3b', bad: '#ffb3b3', pin: '#ff8080', via: '#ff8080' } };
   const map = RouteMap($('map'), { land: Land.rings(), colors: () => { const c = document.body.classList; return c.contains('night') ? MAPC.night : c.contains('t2') || c.contains('t3') ? MAPC.light : MAPC.dark; },
+    onMove: dragWp,
     onTap: (la, lo) => { tapMode(false); if (!addVia({ lat: la, lon: lo })) $('tapBtn').textContent = t('wpFail'); } });
   function tapMode(on) { map.tapMode = on; $('map').classList.toggle('tap', on); $('tapBtn').setAttribute('aria-pressed', on); $('tapBtn').textContent = t(on ? 'tapOn' : 'tap'); }
   $('tapBtn').addEventListener('click', () => tapMode(!map.tapMode));
   $('zIn').addEventListener('click', () => map.zoomBy(1.6)); $('zOut').addEventListener('click', () => map.zoomBy(1 / 1.6)); $('zFit').addEventListener('click', () => map.fit());
 
   /* ---------- Sự kiện khác ---------- */
-  $('alts').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.opt = Object.assign({}, alts[+b.dataset.alt].o); renderOpts(); compute(); });
-  $('opts').addEventListener('change', e => { S.opt[e.target.dataset.o] = e.target.checked; compute(); });
+  $('alts').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.pick = { k: pairKey(), o: Object.assign({}, alts[+b.dataset.alt].o) }; renderOpts(); compute(); });
+  $('opts').addEventListener('change', e => { const k = e.target.dataset.o; if (opt() !== S.opt) S.pick.o[k] = e.target.checked; S.opt[k] = e.target.checked; compute(); });
   $('spd').addEventListener('input', e => { S.spd = +e.target.value; save(); renderEta(); renderWp(); });
   $('zone').addEventListener('change', e => { zone = e.target.value; if (!depMs) return; $('dep').blur(); showDep(); renderEta(); });
   $('dep').addEventListener('input', e => { depAuto = false; const v = e.target.value; depMs = v ? Nav.fromLocal(Date.parse(v + 'Z'), zoneTz()) : 0; renderEta(); renderWp(); });
@@ -452,7 +503,7 @@
 
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     navigator.serviceWorker.register('sw.js').catch(() => {});
-    const APP_VER = 'dist-v2'; // luôn tăng cùng VERSION trong sw.js và ?v= trong index.html
+    const APP_VER = 'dist-v3'; // luôn tăng cùng VERSION trong sw.js và ?v= trong index.html
     const checkUpdate = async () => {
       if (!navigator.onLine || document.hidden) return;
       try { const v = ((await (await fetch('sw.js?t=' + Date.now(), { cache: 'no-store' })).text()).match(/VERSION = '([^']+)'/) || [])[1]; if (v && v !== APP_VER) $('updBar').hidden = false; } catch (e) {} // mạng lỗi: lần sau kiểm tra lại

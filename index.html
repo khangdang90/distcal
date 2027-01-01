@@ -272,6 +272,7 @@
   #wpList{list-style:none;margin:10px 0 0;padding:0} #wpList li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:2px 8px;padding:10px 0;border-bottom:1px solid var(--border)} #wpList .n{font-family:var(--mono);color:var(--fg2)} #wpList .t{font-weight:600;overflow-wrap:anywhere} #wpList .me .t::after{content:' ●';color:var(--accent-tx,var(--accent))}
   #wpList .p,#wpList .c{font-family:var(--mono);font-size:13.5px;color:var(--fg2);font-variant-numeric:tabular-nums} #wpList .p{grid-column:2} #wpList .c{grid-column:2} #wpList .d{font-family:var(--mono);text-align:right} #wpList .bad{color:var(--err);font-weight:600}
   #wpList .dots{grid-column:3;grid-row:2/4;align-self:start;min-height:36px;min-width:44px;padding:0 10px;justify-self:end} #wpList .c{line-height:1.5}
+  #wpList .leg{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;color:var(--fg2)}
   #wpList .a{grid-column:2/4;display:flex;flex-wrap:wrap;gap:6px;margin-top:6px} #wpList .a button{min-height:40px;padding:4px 12px;font-size:13.5px} #wpList .a button[aria-pressed="true"]{background:var(--pri,var(--accent));color:var(--accent-fg);font-weight:700}
   .chk{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;color:var(--fg);font-size:15px;margin:0}
   .mine{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--border)} .mine div{flex:1;min-width:0;overflow-wrap:anywhere} .mine small{display:block;color:var(--fg2);font-family:var(--mono)}
@@ -460,7 +461,8 @@ if (GOOGLE_CLIENT_ID && !gateAuthed()) {
   <section class="card" id="c-map" aria-labelledby="h-map">
     <h2 id="h-map" data-i18n="h_map"></h2>
     <canvas id="map" role="img" aria-label="Map"></canvas>
-    <div class="mapbar"><button id="zOut" aria-label="Zoom out">−</button><button id="zIn" aria-label="Zoom in">+</button><button id="zFit" data-i18n="fit"></button><button id="tapBtn" aria-pressed="false" data-i18n="tap"></button></div>
+    <div class="mapbar"><button id="zOut" aria-label="Zoom out">−</button><button id="zIn" aria-label="Zoom in">+</button><button id="zFit" data-i18n="fit"></button><button id="tapBtn" aria-pressed="false" data-i18n="tap"></button><button id="undoBtn" data-i18n="undo" hidden></button></div>
+    <div id="mapMsg" class="status info" role="status"></div>
     <p class="note" style="margin-top:8px" data-i18n="map_note"></p>
   </section>
   <section class="card" id="c-more" aria-labelledby="h-more">
@@ -518,7 +520,7 @@ if (GOOGLE_CLIENT_ID && !gateAuthed()) {
   <button data-theme="t2"><i style="background:linear-gradient(90deg,#B3DEE9 34%,#002740 34% 67%,#FD6A6D 67%)"></i><span data-i18n="th_2"></span></button>
   <button data-theme="t3"><i style="background:linear-gradient(90deg,#FAECD4 34%,#75102A 34% 67%,#FDC009 67%)"></i><span data-i18n="th_3"></span></button>
 </div>
-<label class="sw"><input type="checkbox" role="switch" id="fx" checked><i></i><span data-i18n="fx"></span></label><br>© 2027 Khang Dang &middot; v1.1<br><button id="sheetEdit" hidden></button></footer>
+<label class="sw"><input type="checkbox" role="switch" id="fx" checked><i></i><span data-i18n="fx"></span></label><br>© 2027 Khang Dang &middot; v1.2<br><button id="sheetEdit" hidden></button></footer>
 <button id="updBar" data-i18n="upd" hidden></button>
 <dialog id="dlg" aria-labelledby="dlgT"><form method="dialog" id="dlgF" novalidate>
   <h2 id="dlgT"></h2>
@@ -542,16 +544,16 @@ if (GOOGLE_CLIENT_ID && !gateAuthed()) {
 </form></dialog>
 <dialog id="io" aria-labelledby="ioT"><h2 id="ioT" data-i18n="mine_io"></h2><p class="note" style="margin-top:0" data-i18n="io_note"></p><textarea id="ioTxt" spellcheck="false"></textarea><div id="ioMsg" class="status" role="status"></div>
   <div class="row" style="justify-content:flex-end"><button id="ioClose" data-i18n="close"></button><button id="ioCopy" data-i18n="io_copy"></button><button id="ioLoad" class="primary" data-i18n="io_load"></button></div></dialog>
-<script src="nav.js?v=2"></script>
-<script src="land.js?v=2"></script>
-<script src="land-test.js?v=2"></script>
-<script src="net.js?v=2"></script>
-<script src="grid.js?v=2"></script>
-<script src="marks.js?v=2"></script>
-<script src="ports.js?v=2"></script>
-<script src="route.js?v=2"></script>
-<script src="map.js?v=2"></script>
-<script src="steps.js?v=2"></script>
-<script src="app.js?v=2"></script>
+<script src="nav.js?v=3"></script>
+<script src="land.js?v=3"></script>
+<script src="land-test.js?v=3"></script>
+<script src="net.js?v=3"></script>
+<script src="grid.js?v=3"></script>
+<script src="marks.js?v=3"></script>
+<script src="ports.js?v=3"></script>
+<script src="route.js?v=3"></script>
+<script src="map.js?v=3"></script>
+<script src="steps.js?v=3"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>
