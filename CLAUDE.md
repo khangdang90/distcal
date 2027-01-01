@@ -10,7 +10,7 @@ App PWA chạy offline: quãng đường biển tham khảo giữa hai cảng (k
 ## File
 - `index.html`: khung trang, CSS, đăng nhập Google. `app.js`: giao diện; chữ có 2 bản vi/en, sửa thì sửa cả hai.
 - `nav.js`: GC (Vincenty), RL, Set/Drift/leeway, giờ. `steps.js`: lời giải từng bước. `route.js`: tìm đường, rút gọn, đặt tên waypoint. `map.js`: bản đồ. `land-test.js`: đo đoạn cắt đất.
-- Dữ liệu tạo bằng `tools/` (không sửa tay): `net.js`, `grid.js`, `ports.js`, `land.js`, `marks.js`. Đổi `net.js` thì phải tạo lại `grid.js`. Thêm cảng: ghi vào `tools/ports-extra.csv` kèm nguồn, rồi tạo lại `ports.js`, `net.js`, `grid.js`.
+- Dữ liệu tạo bằng `tools/` (không sửa tay): `net.js`, `grid.js`, `ports.js`, `land.js`, `marks.js`. Đổi `net.js` thì phải tạo lại `grid.js` rồi `marks.js`. Thêm cảng: ghi vào `tools/ports-extra.csv` kèm nguồn, rồi tạo lại `ports.js`, `net.js`, `grid.js`, `marks.js`.
 - Dữ liệu thô để ở `D:\KhangPro\DistCal-data` (ngoài kho, không đưa lên mạng). Tạo lại tất cả: `sh tools/build-all.sh D:/KhangPro/DistCal-data/raw D:/KhangPro/DistCal-data/tz/node_modules/geo-tz/dist/find-all.js`.
 - `sw.js`: chạy offline. `apps-script.gs`: ghi danh sách người dùng vào Google Sheet. `test.js`, `tools/check-pub151.js`: kiểm tra.
 
@@ -23,7 +23,6 @@ App PWA chạy offline: quãng đường biển tham khảo giữa hai cảng (k
 
 ## Lỗi đã biết
 - Cảng "Thanh Hoa" (Le Mon) bị World Port Index ghi sai vị trí, nằm ở TP.HCM. Chưa sửa: chờ người dùng đồng ý.
-- `marks.js` trong kho tạo từ mạng biển cũ. Chạy `build-all.sh` sẽ ra thêm khoảng 170 tên mũi đất, đảo, eo biển, nên tên waypoint có thể đổi; bốn file dữ liệu còn lại ra giống hệt.
 
 ## Đưa lên GitHub
 - Hỏi người dùng trước khi push.
