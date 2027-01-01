@@ -1,0 +1,18 @@
+port_name,alternate_name,unlocode,country,harbor_size,latitude,longitude,position_source,cross_check
+Cai Mep,Ba Ria - Vung Tau,VN CMT,Vietnam,,10.5090,107.0134,OpenStreetMap way 544398710,UN/LOCODE VNCMT 1031N 10700E
+Lach Huyen,Hai Phong; HICT,,Vietnam,,20.7984,106.9055,OpenStreetMap relation 12582730,Circular 49/2025/TT-BXD (Hai Phong port waters)
+Dinh Vu,Hai Phong,VN DVU,Vietnam,,20.8377,106.7727,OpenStreetMap way 241198354,UN/LOCODE VNDVU 2054N 10646E
+Cai Lan,Ha Long; Quang Ninh,VN HLG,Vietnam,,20.9717,107.0539,OpenStreetMap way 674419328,UN/LOCODE VNHLG 2057N 10704E
+Nghi Son,Thanh Hoa,VN NGH,Vietnam,,19.3099,105.8219,OpenStreetMap way 793537333,UN/LOCODE VNNGH 1920N 10550E; Circular 52/2025/TT-BXD
+Cua Lo,Nghe An,VN CUA,Vietnam,,18.8271,105.7066,OpenStreetMap way 1069888243,UN/LOCODE VNCUA 1849N 10543E
+Vung Ang,Ha Tinh,VN VAG,Vietnam,,18.1119,106.4113,OpenStreetMap way 630749153,UN/LOCODE VNVAG 1804N 10626E; Circular 54/2025/TT-BXD
+Son Duong,Formosa Ha Tinh,VN SDP,Vietnam,,18.0530,106.4411,OpenStreetMap way 879112399,UN/LOCODE VNSDP 1806N 10627E; Circular 54/2025/TT-BXD
+Hon La,Quang Binh; Quang Tri,VN HLP,Vietnam,,17.9405,106.5183,OpenStreetMap way 631315543,UN/LOCODE VNHLP 1756N 10631E
+Chan May,Hue,VN CMY,Vietnam,,16.3239,108.0231,OpenStreetMap way 630392444,UN/LOCODE VNCMY 1620N 10800E; Circular 53/2025/TT-BXD
+Chu Lai,Ky Ha; Quang Nam,VN KYH,Vietnam,,15.4738,108.6300,OpenStreetMap way 584372263,UN/LOCODE VNKYH 1529N 10841E
+Dung Quat,Quang Ngai,VN DQT,Vietnam,,15.4116,108.8066,OpenStreetMap way 584190501,UN/LOCODE VNDQT 1523N 10848E; Circular 82/2026/TT-BXD
+Vung Ro,Phu Yen; Dak Lak,VN VRO,Vietnam,,12.8694,109.4077,OpenStreetMap way 1262825533,UN/LOCODE VNVRO 1251N 10925E
+Nam Van Phong,Van Phong; Khanh Hoa,,Vietnam,,12.5001,109.2607,OpenStreetMap way 1418365320,Circular 61/2025/TT-BXD (Van Phong bay port waters)
+Hiep Phuoc,Ho Chi Minh; Saigon,VN SPC,Vietnam,,10.6105,106.7670,OpenStreetMap way 1419529200,UN/LOCODE VNSPC 1038N 10645E
+Ben Dam,Con Dao,VN BCD,Vietnam,,8.6579,106.5678,OpenStreetMap way 380509625,UN/LOCODE VNBCD 0839N 10633E
+Can Tho,,VN VCA,Vietnam,,10.0879,105.7330,OpenStreetMap way 168090020,UN/LOCODE VNVCA 1002N 10547E

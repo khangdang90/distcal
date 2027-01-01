@@ -111,14 +111,16 @@ coastal([]);
 const at = new Map(); const netN = nodes.length;
 const riverOnly = new Set(nodes.keys()); for (const e of edges.values()) if (!e.river) { riverOnly.delete(e.a); riverOnly.delete(e.b); }
 for (let i = 0; i < netN; i++) { if (riverOnly.has(i)) continue; const k = cellOf(nodes[i][1], nodes[i][0]), m = mask[k] ? waterNear(nodes[i][1], nodes[i][0], 2) : k; if (m >= 0 && !at.has(m)) at.set(m, i); }
-let far = [], dist = [];
+let far = [], dist = []; const EXTRA = fs.readFileSync(path.join(__dirname, 'ports-extra.csv'), 'utf8');
 for (const p of PORTS.p) {
   const la = p[3], lo = p[4]; let s = waterNear(la, lo, 5);
   const self = node(lo, la); let n = 0;
   if (s >= 0) { let first = 0; const hits = []; search(s, 260, (k, g) => { if (first && g > first * 1.8 + 12) return true; if (at.has(k)) { if (!first) first = g || 1; hits.push([k, g]); } return hits.length >= 12; });
     // chạy lại lấy đường tới tối đa 4 điểm theo hướng khác nhau
     const use = []; for (const [k] of hits) { const c = Nav.rl(la, lo, laOf(k), loOf(k)).c; if (use.every(u => Math.abs(((c - u[1] + 540) % 360) - 180) > 50)) use.push([k, c]); if (use.length >= 4) break; }
-    for (const [k] of use) { const r = search(s, 400, q => q === k); if (!r) continue; const t = thin(trace(r.from, r.k)), first = seg([lo, la], t[0]); if (t.length > 1 && seg([lo, la], t[1]) <= first) t.shift();
+    // lưới 0.05° có thể lọt qua dải đất mỏng: cảng bổ sung đã có đường nối sạch thì bỏ các đường nối cắt đất (cảng cũ giữ nguyên)
+    const way = use.map(([k]) => { const r = search(s, 400, q => q === k); if (!r) return null; const t = thin(trace(r.from, r.k)); return { k, t, bad: t.some((q, i) => i && seg(t[i - 1], q) > 1) }; }).filter(Boolean), clean = EXTRA.includes('\n' + p[0] + ',') && way.some(w => !w.bad);
+    for (const { k, t, bad } of way) { if (bad && clean) continue; const first = seg([lo, la], t[0]); if (t.length > 1 && seg([lo, la], t[1]) <= first) t.shift();
       const e = nodes[at.get(k)]; entries.push(node(...t[0])); edge(self, node(...t[0]), '', first > 6 ? 1 : 0); line(t, '', 0); edge(node(...t[t.length - 1]), at.get(k), '', seg(t[t.length - 1], e) > 3 ? 1 : 0); n++; } }
   // cảng trong sông: nối thẳng tới điểm sông gần nhất của mạng
   let b = -1, bd = 1e9; for (let i = 0; i < netN; i++) { const dy = nodes[i][1] - la; if (Math.abs(dy) > 2) continue; const d = Math.hypot(dy, Nav.wrap(nodes[i][0] - lo) * Math.cos(la * Nav.D)); if (d < bd) { bd = d; b = i; } }

@@ -10,7 +10,7 @@ App PWA chạy offline: quãng đường biển tham khảo giữa hai cảng (k
 ## File
 - `index.html`: khung trang, CSS, đăng nhập Google. `app.js`: giao diện; chữ có 2 bản vi/en, sửa thì sửa cả hai.
 - `nav.js`: GC (Vincenty), RL, giờ. `steps.js`: lời giải từng bước. `route.js`: tìm đường, rút gọn, đặt tên waypoint. `map.js`: bản đồ. `land-test.js`: đo đoạn cắt đất.
-- Dữ liệu tạo bằng `tools/` (không sửa tay): `net.js`, `grid.js`, `ports.js`, `land.js`, `marks.js`. Đổi `net.js` thì phải tạo lại `grid.js`.
+- Dữ liệu tạo bằng `tools/` (không sửa tay): `net.js`, `grid.js`, `ports.js`, `land.js`, `marks.js`. Đổi `net.js` thì phải tạo lại `grid.js`. Thêm cảng: ghi vào `tools/ports-extra.csv` kèm nguồn, rồi tạo lại `ports.js`, `net.js`, `grid.js`.
 - `sw.js`: chạy offline. `apps-script.gs`: ghi danh sách người dùng vào Google Sheet. `test.js`, `tools/check-pub151.js`: kiểm tra.
 
 ## Khi sửa

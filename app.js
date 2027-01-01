@@ -23,7 +23,7 @@
       fit: 'Vừa khung', tap: 'Chạm để thêm waypoint', tapOn: 'Chạm vào chỗ muốn đi qua', map_note: 'Hình minh hoạ, không phải hải đồ. Không dùng để hành hải. Kéo chấm waypoint để dời tuyến. Kéo chỗ trống để di chuyển, chụm hai ngón hoặc lăn chuột để phóng to.', undo: 'Hoàn tác', moved: (n, p, d) => `Đã dời ${n} tới ${p}. Tổng ${d} NM.`,
       gc_note: 'GC (Great Circle: cung tròn lớn) và RL (Rhumb Line: course không đổi) nối thẳng hai cảng nên có thể cắt qua đất liền. Chỉ để so sánh.', gc: 'Great Circle', rl: 'Rhumb Line', sea: 'Đường biển', c1: 'Course đầu', c: 'Course', anti: 'gần đúng, hai điểm gần đối cực',
       note: 'Quãng đường là tổng các chặng RL trên ellipsoid WGS84. App không xét độ sâu, mớn nước, TSS, vùng cấm, băng và thời tiết. Tuyến thật lập theo passage plan (SOLAS V/34).',
-      src: 'Nguồn: mạng tuyến Eurostat SeaRoute (EUPL-1.2, đã sửa); cảng: NGA World Port Index; bờ biển: Natural Earth 1:50m; tên mũi đất, đảo, hải đăng: Natural Earth, Wikidata; múi giờ: timezone-boundary-builder (ODbL).',
+      src: 'Nguồn: mạng tuyến Eurostat SeaRoute (EUPL-1.2, đã sửa); cảng: NGA World Port Index, bổ sung 17 cảng Việt Nam từ © OpenStreetMap contributors (ODbL); bờ biển: Natural Earth 1:50m; tên mũi đất, đảo, hải đăng: Natural Earth, Wikidata; múi giờ: timezone-boundary-builder (ODbL).',
       mine_t: n => `Cảng của tôi (${n})`, mine_add: '+ Thêm cảng', mine_io: 'Chép ra / dán vào', mine_note: 'Chỉ lưu trên máy này. Xoá dữ liệu trình duyệt hoặc đổi máy là mất, nên hãy chép danh sách ra để giữ lại.', mine_none: 'Chưa có cảng nào.', delQ: n => `Xoá «${n}» khỏi danh sách?`,
       io_note: 'Mỗi dòng một cảng: Tên | Lat | Long | múi giờ. Ví dụ: Cai Mep | 10°32.0′N | 107°02.0′E | +7', io_copy: 'Chép', io_load: 'Nhập vào', io_ok: (n, b) => `Đã nhập ${n} cảng.` + (b.length ? ` Dòng không đọc được: ${b.join(', ')}.` : ''), close: 'Đóng',
       d_port: 'Thêm cảng', d_portE: 'Sửa cảng', d_wp: 'Thêm waypoint', d_wpE: 'Sửa waypoint', name: 'Tên', min: '′ (phút)', tz: 'Múi giờ (UTC±)', gps: 'Lấy GPS', cancel: 'Huỷ', save: 'Lưu',
@@ -47,7 +47,7 @@
       fit: 'Fit', tap: 'Tap to add a waypoint', tapOn: 'Tap where the route should pass', map_note: 'A sketch, not a chart. Not for navigation. Drag a waypoint dot to shift the route. Drag elsewhere to move the map, pinch or scroll to zoom.', undo: 'Undo', moved: (n, p, d) => `Moved ${n} to ${p}. Total ${d} NM.`,
       gc_note: 'GC (Great Circle) and RL (Rhumb Line, constant course) join the two ports directly and may cross land. For comparison only.', gc: 'Great Circle', rl: 'Rhumb Line', sea: 'Sea route', c1: 'Initial course', c: 'Course', anti: 'approximate, nearly antipodal points',
       note: 'The distance is the sum of RL legs on the WGS84 ellipsoid. Depth, draught, TSS, prohibited areas, ice and weather are not considered. Plan the real voyage with a passage plan (SOLAS V/34).',
-      src: 'Sources: route network Eurostat SeaRoute (EUPL-1.2, modified); ports: NGA World Port Index; coastline: Natural Earth 1:50m; capes, islands, lighthouses: Natural Earth, Wikidata; time zones: timezone-boundary-builder (ODbL).',
+      src: 'Sources: route network Eurostat SeaRoute (EUPL-1.2, modified); ports: NGA World Port Index, plus 17 Vietnamese ports from © OpenStreetMap contributors (ODbL); coastline: Natural Earth 1:50m; capes, islands, lighthouses: Natural Earth, Wikidata; time zones: timezone-boundary-builder (ODbL).',
       mine_t: n => `My ports (${n})`, mine_add: '+ Add port', mine_io: 'Copy out / paste in', mine_note: 'Saved on this device only. Clearing browser data or changing device loses it, so copy the list out to keep it.', mine_none: 'No ports yet.', delQ: n => `Delete “${n}” from the list?`,
       io_note: 'One port per line: Name | Lat | Long | time zone. Example: Cai Mep | 10°32.0′N | 107°02.0′E | +7', io_copy: 'Copy', io_load: 'Import', io_ok: (n, b) => `Imported ${n} port(s).` + (b.length ? ` Unreadable lines: ${b.join(', ')}.` : ''), close: 'Close',
       d_port: 'Add port', d_portE: 'Edit port', d_wp: 'Add waypoint', d_wpE: 'Edit waypoint', name: 'Name', min: '′ (minutes)', tz: 'Time zone (UTC±)', gps: 'Use GPS', cancel: 'Cancel', save: 'Save',
@@ -508,7 +508,7 @@
 
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     navigator.serviceWorker.register('sw.js').catch(() => {});
-    const APP_VER = 'dist-v4'; // luôn tăng cùng VERSION trong sw.js và ?v= trong index.html
+    const APP_VER = 'dist-v5'; // luôn tăng cùng VERSION trong sw.js và ?v= trong index.html
     const checkUpdate = async () => {
       if (!navigator.onLine || document.hidden) return;
       try { const v = ((await (await fetch('sw.js?t=' + Date.now(), { cache: 'no-store' })).text()).match(/VERSION = '([^']+)'/) || [])[1]; if (v && v !== APP_VER) $('updBar').hidden = false; } catch (e) {} // mạng lỗi: lần sau kiểm tra lại

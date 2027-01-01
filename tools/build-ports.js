@@ -59,6 +59,9 @@ function parseCsv(text) {
 const text = fs.readFileSync(inputPath, 'utf8').replace(/^\uFEFF/, '');
 const rows = parseCsv(text);
 if (rows.length === 0) throw new Error('CSV rỗng');
+// cảng bổ sung (ports-extra.csv cạnh file này): xếp lại cột theo CSV chính rồi nối vào cuối
+const extra = parseCsv(fs.readFileSync(require('path').join(__dirname, 'ports-extra.csv'), 'utf8'));
+for (const row of extra.slice(1)) rows.push(rows[0].map(h => row[extra[0].indexOf(h.trim())] || ''));
 
 const headers = rows[0].map(header => header.trim());
 const index = name => headers.indexOf(name);
