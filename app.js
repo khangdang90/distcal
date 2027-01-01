@@ -139,6 +139,7 @@
     alts = [...seen.values()].filter(Boolean).sort((a, b) => a.r.total - b.r.total).filter((a, i, l) => a.k === cur || i === 0 || (Math.abs(a.r.total - l[i - 1].r.total) > 10 && !l.some(b => b !== a && b.k === cur && Math.abs(a.r.total - b.r.total) <= 10)));
     if (alts.length < 2) alts = [];
     for (const a of alts) { const no = K.filter(k => S.opt[k] !== undefined && base[k] && !a.o[k]), v = viaName(a.r), m = no.filter(k => k !== 'suez' && k !== 'panama' || !v); a.t = [v && t('a_via')(v), m.length && t('a_no')(m.map(k => OPT[k].split(' ')[0]).join(', '))].filter(Boolean).join(' · ') || t('a_short'); a.on = a.k === cur; }
+    if (alts.length && !alts.some(a => a.on)) { const a = alts.find(a => Math.abs(a.r.total - R.total) <= 10); if (a) a.on = true; } // đang tắt một kênh mà tuyến này vốn không đi qua
   }
 
   /* ---------- Giờ ---------- */

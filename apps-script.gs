@@ -25,7 +25,7 @@ function doPost(e) {
     if (t.aud !== CLIENT_ID) return reply('wrong app');
 
     const sh = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
-    if (sh.getLastRow() === 0) sh.appendRow(['Thời gian', 'Email', 'Tên', 'Ngôn ngữ', 'Thiết bị']);
+    if (!sh.getRange('A1').getValue()) sh.getRange('A1:E1').setValues([['Thời gian', 'Email', 'Tên', 'Ngôn ngữ', 'Thiết bị']]); // lượt truy cập có thể đã ghi G1:H1 trước
     sh.appendRow([new Date(), safe(t.email), safe(t.name), safe(d.lang), safe(d.ua)]);
     return reply('ok');
   } catch (err) {
