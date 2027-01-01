@@ -8,6 +8,7 @@ Quãng đường chỉ để tham khảo, không dùng để hành hải.
 | `grid.js` | Tạo từ `net.js` và Natural Earth | EUPL-1.2 | |
 | `ports.js` | NGA World Port Index (Pub. 150), bản sao tại https://github.com/datasets/world-port-index | Public domain | Rút gọn, thêm múi giờ |
 | 17 cảng Việt Nam bổ sung và cảng Thanh Hoa (sửa vị trí) trong `ports.js` (`tools/ports-extra.csv`) | OpenStreetMap: https://www.openstreetmap.org/copyright | ODbL 1.0, © OpenStreetMap contributors | Lấy điểm giữa vùng cảng, làm tròn 4 số lẻ |
+| 328 cảng bổ sung ngoài danh sách trên trong `ports.js` (`tools/ports-extra.csv`) | OpenStreetMap: https://www.openstreetmap.org/copyright (132 cảng); Wikidata: https://www.wikidata.org (196 cảng) | ODbL 1.0, © OpenStreetMap contributors; CC0 1.0 | Chỉ lấy cảng có ít nhất hai nguồn khớp tên hoặc mã và vị trí (OpenStreetMap, Wikidata, UN/LOCODE); làm tròn 4 số lẻ |
 | `land.js`, tên vùng biển trong `marks.js`, sông trong `net.js` | Natural Earth 1:50m và 1:10m: https://www.naturalearthdata.com | Public domain | Rút gọn |
 | Mũi đất, đảo, hải đăng trong `marks.js` | Wikidata: https://www.wikidata.org | CC0 | Chỉ giữ điểm gần mạng tuyến |
 | Múi giờ cảng trong `ports.js` | timezone-boundary-builder, qua thư viện geo-tz (MIT): https://github.com/evansiroky/timezone-boundary-builder | ODbL 1.0, dữ liệu © OpenStreetMap contributors | |
