@@ -61,7 +61,11 @@ const rows = parseCsv(text);
 if (rows.length === 0) throw new Error('CSV rỗng');
 // cảng bổ sung (ports-extra.csv cạnh file này): xếp lại cột theo CSV chính rồi nối vào cuối
 const extra = parseCsv(fs.readFileSync(require('path').join(__dirname, 'ports-extra.csv'), 'utf8'));
-for (const row of extra.slice(1)) rows.push(rows[0].map(h => row[extra[0].indexOf(h.trim())] || ''));
+for (const row of extra.slice(1)) {
+  const add = rows[0].map(h => row[extra[0].indexOf(h.trim())] || ''), col = n => rows[0].findIndex(h => h.trim() === n);
+  const old = rows.findIndex((r, i) => i && ['port_name', 'country', 'unlocode'].every(n => add[col(n)] && r[col(n)] === add[col(n)])); // trùng tên, nước, mã: thay dòng WPI ghi sai vị trí
+  if (old > 0) rows[old] = add; else rows.push(add);
+}
 
 const headers = rows[0].map(header => header.trim());
 const index = name => headers.indexOf(name);
