@@ -429,7 +429,7 @@
     $('ppOut').innerHTML = kpi(t('rl'), `${nf(l.nm, 1)} NM<br><small>${t('c')} ${deg(l.c)}</small>`) + kpi(t('gc'), `${nf(g.nm, 1)} NM<br><small>${g.approx ? t('anti') : `${t('c1')} ${deg(g.c1)}<br>${t('c2')} ${deg(g.c2)}`}</small>`);
     if (!$('ppHow').open) return;
     const x = Steps.steps(...v, lang === 'vi');
-    const fr = s => esc(s).replace(/\{([^{}|]*)\|([^{}|]*)\}/g, '<span class="fr"><span>$1</span><span>$2</span></span>'); // {tử|mẫu} → phân số
+    const fr = s => esc(s).replace(/\{([^{}|]*)\|([^{}|]*)\}/g, '<span class="fr"><span>$1</span><span>$2</span></span>').replace(/ (−\u00a0[^\n]*?)(?= −\u00a0|\n|$)/g, ' <span class="tm">$1</span>'); // {tử|mẫu} → phân số; '−' + dấu cách cứng: số hạng đi liền dấu trừ khi xuống dòng
     $('ppSteps').innerHTML = x.map(s => `<h3>${esc(s.t)}</h3><p class="note" style="margin:0">${esc(s.note)}</p><ol>${s.s.map(r => `<li><b>${esc(r[0])}</b><div class="fx">${fr(r[1])}</div>${r[2] ? `<div class="su">= ${fr(r[2].replace(/^= /, ''))}</div>` : ''}<div class="re">${esc(r[3])}</div></li>`).join('')}</ol>`).join('') + (x.length > 1 ? `<p class="note">${t('pp_cmp')(...[x[0].d, l.nm, x[1].d, g.nm].map(k => nf(k, 1)))}</p>` : '');
   }
   $('ppHow').addEventListener('toggle', renderPp);
@@ -509,7 +509,7 @@
 
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     navigator.serviceWorker.register('sw.js').catch(() => {});
-    const APP_VER = 'dist-v6'; // luôn tăng cùng VERSION trong sw.js và ?v= trong index.html
+    const APP_VER = 'dist-v7'; // luôn tăng cùng VERSION trong sw.js và ?v= trong index.html
     const checkUpdate = async () => {
       if (!navigator.onLine || document.hidden) return;
       try { const v = ((await (await fetch('sw.js?t=' + Date.now(), { cache: 'no-store' })).text()).match(/VERSION = '([^']+)'/) || [])[1]; if (v && v !== APP_VER) $('updBar').hidden = false; } catch (e) {} // mạng lỗi: lần sau kiểm tra lại
