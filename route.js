@@ -10,8 +10,8 @@
     sunda: [-6.1, 106.15, -5.7, 105.6], lombok: [-8.4, 115.5, -8.45, 116.25], ombai: [-8.3, 124.7, -9.2, 124.5], makassar: [-1, 117, -1, 120], torres: [-11, 142.5, -8.8, 142.8],
     taiwan: [24.9, 118.7, 24, 120.8], tsugaru: [41.3, 140.9, 41.9, 140.7], bass: [-38.9, 146.35, -41.3, 146.5], mozambique: [-15, 40.5, -16.5, 44.8],
     florida: [25.8, -80.5, 22.9, -81.5], windward: [20.2, -74.9, 19.8, -73.2], mona: [18.5, -68.7, 18.2, -66.9],
-    small1: [-8.2, 114.25, -8.25, 114.65], small2: [-8.6, 116.5, -8.7, 117.1], small3: [-8.6, 118.9, -8.6, 120.2], small4: [-8.35, 122.9, -8.3, 124.5], small5: [-4.3, 103.4, -2, 103.4] }; // small: Bali, Alas, Sape, Flores–Alor, eo nhỏ, tàu lớn đi Lombok; small5: chuỗi sông trong mạng gốc chạy xuyên đảo Sumatra. Luôn chặn
-  const SMALL = ['small1', 'small2', 'small3', 'small4', 'small5'];
+    small1: [-8.2, 114.25, -8.25, 114.65], small2: [-8.6, 116.5, -8.7, 117.1], small3: [-8.6, 118.9, -8.6, 120.2], small4: [-8.35, 122.9, -8.3, 124.5], small5: [-4.3, 103.4, -2, 103.4] }; // small: Bali, Alas, Sape, Flores–Alor, eo nhỏ, tàu lớn đi Lombok; small5: chuỗi sông trong mạng gốc chạy xuyên đảo Sumatra. Luôn chặn, riêng Alas và Sape mở khi một đầu chặng ở gần (LOCAL)
+  const SMALL = ['small1', 'small2', 'small3', 'small4', 'small5'], LOCAL = ['small2', 'small3'], NEAR = 150; // NEAR: NM từ giữa eo
   const side = (p, a, b, c, d) => (d - b) * (p.lat - a) - (c - a) * (p.lon - b);
   const gateOf = (p, q) => { for (const k in SG) { const [a, b, c, d] = SG[k]; if (Math.abs(p.lon - b) > 20 || Math.abs(q.lon - b) > 20) continue; if (side(p, a, b, c, d) * side(q, a, b, c, d) <= 0 && side({ lat: a, lon: b }, p.lat, p.lon, q.lat, q.lon) * side({ lat: c, lon: d }, p.lat, p.lon, q.lat, q.lon) <= 0) return k; } return ''; };
   let shut; // đoạn của mạng và lưới cắt qua cổng → tên luồng
@@ -131,6 +131,7 @@
     const d = nm(a, b); if (d < 0.05) return { pts: [a, b], passes: [], river: 0 };
     const clean = land(a, b) === 0 && d < (a.user || b.user ? 400 : 40), la = links(a), lb = links(b);
     if (!la.length || !lb.length) return { fail: 'link', who: la.length ? b : a };
+    avoid = new Set(avoid); for (const k of LOCAL) { const g = SG[k], m = { lat: (g[0] + g[2]) / 2, lon: (g[1] + g[3]) / 2 }; if (nm(a, m) < NEAR || nm(b, m) < NEAR) avoid.delete(k); }
     const r = dijkstra(la, lb, avoid, b);
     if (clean && (!r || d <= r.cost)) return { pts: [a, b], passes: [], river: 0 };
     if (!r) return { fail: 'path' };
@@ -175,7 +176,7 @@
     return (!far && best.c) || (best.i && best.l ? (best.i.nm <= best.l.nm ? best.i : best.l) : best.i || best.l) || best.c || null;
   }
   // Các kênh, eo biển tuyến đi qua, theo thứ tự. Kênh đào lấy từ nhãn mạng tuyến (plan().passes); GATE: [tên, lat, lon, cách tối đa (độ)], toạ độ gần đúng
-  const PASS = { suez: ['Suez Canal', 30.5, 32.35], panama: ['Panama Canal', 9.1, -79.7], kiel: ['Kiel Canal', 54.2, 9.6], corinth: ['Corinth Canal', 37.93, 22.98] };
+  const PASS = { small2: ['Alas Strait', -8.641, 116.698], small3: ['Sape Strait', -8.65, 119.3], suez: ['Suez Canal', 30.5, 32.35], panama: ['Panama Canal', 9.1, -79.7], kiel: ['Kiel Canal', 54.2, 9.6], corinth: ['Corinth Canal', 37.93, 22.98] };
   const GATE = [['Strait of Gibraltar', 35.95, -5.5, .25], ['Dover Strait', 51, 1.45, .3], ['Strait of Hormuz', 26.5, 56.5, .4], ['Sunda Strait', -5.95, 105.75, .25], ['Lombok Strait', -8.6, 115.8, .3], ['Ombai Strait', -8.75, 124.6, .35], ['Windward Passage', 20, -74, .5], ['Mona Passage', 18.35, -67.8, .5], ['Bering Strait', 65.8, -169, 1], ['Bab el Mandeb', 12.6, 43.35, .3], ['Strait of Magellan', -53.5, -70.8, .8]];
   function straits(pts, passes) {
     const o = [], ps = (passes || []).filter(p => PASS[p]).map(p => ({ n: PASS[p][0], la: PASS[p][1], lo: PASS[p][2], d: 1e9, k: 0 })); let c = 0;

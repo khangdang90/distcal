@@ -44,6 +44,12 @@ ok('tên waypoint ở mũi Nam Phi', s2.pts.some(p => { const m = Route.nameAt(p
 ok('tên eo biển đi qua', ['Strait of Malacca', 'Bab el Mandeb', 'Suez Canal', 'Strait of Gibraltar', 'Dover Strait'].every(x => Route.straits(s1.pts, s1.passes).includes(x)), Route.straits(s1.pts, s1.passes));
 const guide = Route.plan([port('Thanh Ho'), Object.assign({}, sin, { kind: 'guide' }), port('Hai Phong')], OFF), direct = plan(port('Thanh Ho'), port('Hai Phong'));
 ok('thêm cảng giữa không ngắn hơn', guide.total > direct.total); ok('cảng trong đất liền báo lỗi', Route.plan([{ lat: 15, lon: 20, kind: 'port', user: true }, sin], OFF).fail === 'link');
+// Alas, Sape: mở cho cảng ở gần, tàu đi ngang qua vùng vẫn theo Lombok
+{ const r = plan(port('Labuan Bajo'), port('Waingapu')), q = plan(port('Waingapu'), port('Labuan Bajo')), a = plan(port('Badas'), port('Tanjung Benete')), h = plan(port('Port Hedland'), port('Shanghai'));
+  ok('Labuan Bajo – Waingapu qua Sape', r.total > 71 && r.total < 130 && Math.abs(r.total - q.total) < 1e-6 && Route.straits(r.pts, r.passes).includes('Sape Strait'), [r.total, Route.straits(r.pts, r.passes)]);
+  ok('Badas – Benete qua Alas', a.total < 110 && Route.straits(a.pts, a.passes).includes('Alas Strait'), [a.total, Route.straits(a.pts, a.passes)]);
+  ok('Hedland – Shanghai vẫn qua Lombok', h.passes.includes('lombok') && !Route.straits(h.pts, h.passes).some(x => /Alas|Sape/.test(x)), h.passes);
+  const c = plan(port('Labuan Bajo'), port('Cai Mep')); ok('Labuan Bajo – Cái Mép không ghi Sape', !Route.straits(c.pts, c.passes).includes('Sape Strait'), c.passes); }
 // Các luồng lớn: tắt luồng này thì sang luồng kia, không ngắn hơn, đi và về cùng số NM
 const via = (a, b, off, want) => { const r = plan(a, b, off), q = plan(b, a, off); ok('luồng ' + want + ' khi tắt [' + off + ']', r.passes.includes(want) && !off.some(x => r.passes.includes(x)) && Math.abs(r.total - q.total) < 1e-6 && r.total >= plan(a, b).total - 1, [r.total, r.passes]); };
 const sal = port('Saldanha'), vt = port('Vung Tau'), hed = port('Port Hedland'), sha = port('Shanghai'), val = port('Bahia De Valparaiso'), san = port('Santos'), bri = port('Brisbane'), hou = port('Houston');
