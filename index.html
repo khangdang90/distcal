@@ -292,7 +292,7 @@
    GOOGLE_CLIENT_ID rỗng = tắt khóa. ALLOW: SHA-256 của email (chữ thường) được phép; rỗng = mọi tài khoản Google. */
 const GOOGLE_CLIENT_ID = '496068483901-6vqjrtcr1usct0q08d4fh3fkqdhsgqut.apps.googleusercontent.com';
 const ALLOW = [];
-const LOG_URL = ''; // Web app URL của Apps Script ghi danh sách người đăng nhập vào Google Sheet; rỗng = không ghi
+const LOG_URL = 'https://script.google.com/macros/s/AKfycby6EIJ8O3FwEl4kJVSlhx-BfdekAGlFmtAHr5lstNdbAdBtLhIEccgHq1iywr90G8E7/exec'; // Web app URL của Apps Script ghi danh sách người đăng nhập vào Google Sheet; rỗng = không ghi
 const GATE_TXT = {
   en: { text: 'Sign in with your Google account once. After that the app works offline. Your email and name are recorded so the app owner knows who uses it.',
         offline: 'Internet is needed for the first sign-in.', noload: 'Could not load Google sign-in. Check the connection and try again.', retry: 'Try again', denied: e => `${e} is not allowed to use this app.`, fail: 'Sign-in failed. Please try again.' },
