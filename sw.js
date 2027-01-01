@@ -1,6 +1,6 @@
 // Service worker: có mạng thì lấy bản mới (network-first), mất mạng hoặc máy chủ lỗi thì dùng bản đã lưu.
 // Khi sửa bất kỳ file nào: tăng VERSION ở đây, APP_VER trong app.js và ?v= trong index.html cho cùng một số (test.js kiểm tra giúp).
-const VERSION = 'dist-v5';
+const VERSION = 'dist-v6';
 const V = '?v=' + VERSION.split('-v')[1];
 const FILES = ['./', './index.html', ...['nav', 'land', 'land-test', 'net', 'grid', 'marks', 'ports', 'route', 'map', 'steps', 'app'].map(f => './' + f + '.js' + V), './manifest.webmanifest', './icon.svg', './icon-180.png', './icon-192.png', './icon-512.png'];
 

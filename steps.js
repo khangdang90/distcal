@@ -12,10 +12,10 @@
     if (same || pole) return [{ t: same ? T('Hai điểm trùng nhau', 'The two points are the same') : T('Không áp dụng ở sát cực', 'Not applicable close to a pole'), note: '', s: [] }];
     const raw = l2 - l1, dlong = [T('Hiệu kinh độ', 'Difference of longitude'), 'DLong = λ₂ − λ₁' + (Math.abs(raw) > 180 ? T('   (quá 180° thì cộng hoặc trừ 360°)', '   (beyond 180°, add or subtract 360°)') : ''), `${p(l2, 4)}° − ${p(l1, 4)}°${Math.abs(raw) > 180 ? (raw > 0 ? ' − 360°' : ' + 360°') : ''}`, `${n(dl, 4)}° (${dl < 0 ? 'W' : 'E'})`];
 
-    /* 1. Great Circle trên hình cầu */
+    /* 2. Great Circle trên hình cầu (hiện sau RL) */
     const cd = sin(f1) * sin(f2) + cos(f1) * cos(f2) * cos(dl), D = acos(cd), cA = (sin(f2) - sin(f1) * cos(D)) / (cos(f1) * sin(D)), A = acos(cA), C1 = dl < 0 ? 360 - A : A;
     const cB = (sin(f1) - sin(f2) * cos(D)) / (cos(f2) * sin(D)), B = acos(cB), C2 = dl < 0 ? 180 + B : 180 - B;
-    const a = { t: T('1. Great Circle trên hình cầu (tính tay)', '1. Great Circle on a sphere (by hand)'), note: T('Coi Trái Đất là hình cầu, 1′ cung = 1 NM. φ: vĩ độ, N dương, S âm. λ: kinh độ, E dương, W âm.', 'The Earth as a sphere, 1′ of arc = 1 NM. φ: latitude, N positive, S negative. λ: longitude, E positive, W negative.'), d: D * 60, c: C1, s: [dlong,
+    const a = { t: T('2. Great Circle trên hình cầu (tính tay)', '2. Great Circle on a sphere (by hand)'), note: T('Coi Trái Đất là hình cầu, 1′ cung = 1 NM.', 'The Earth as a sphere, 1′ of arc = 1 NM.'), d: D * 60, c: C1, s: [dlong,
       [T('Khoảng cách (định lý cosin cạnh)', 'Distance (cosine rule for sides)'), 'cos D = sin φ₁ · sin φ₂ + cos φ₁ · cos φ₂ · cos DLong', `sin ${g(f1)} · sin ${g(f2)} + cos ${g(f1)} · cos ${g(f2)} · cos ${g(dl)}\n= ${p(sin(f1))} · ${p(sin(f2))} + ${p(cos(f1))} · ${p(cos(f2))} · ${p(cos(dl))}`, `cos D = ${n(cd)}`],
       [T('Đổi cung ra NM', 'Arc to NM'), 'D = arccos(cos D);  D (NM) = D° × 60', `${n(D, 4)}° × 60`, `D = ${n(D * 60, 1)} NM`],
       [T('Góc đầu A tại điểm 1', 'Initial angle A at point 1'), 'cos A = (sin φ₂ − sin φ₁ · cos D) / (cos φ₁ · sin D)', `(${n(sin(f2))} − ${p(sin(f1))} · ${p(cos(D))}) / (${n(cos(f1))} · ${n(sin(D))})`, `cos A = ${n(cA)};  A = ${n(A, 2)}°`],
@@ -23,11 +23,11 @@
       [T('Góc cuối B tại điểm 2', 'Angle B at point 2'), 'cos B = (sin φ₁ − sin φ₂ · cos D) / (cos φ₂ · sin D)', `(${n(sin(f1))} − ${p(sin(f2))} · ${p(cos(D))}) / (${n(cos(f2))} · ${n(sin(D))})`, `cos B = ${n(cB)};  B = ${n(B, 2)}°`],
       [T('Course cuối', 'Final course'), T('DLong về E: C₂ = 180° − B;  về W: C₂ = 180° + B', 'DLong E: C₂ = 180° − B;  DLong W: C₂ = 180° + B'), `180° ${dl < 0 ? '+' : '−'} ${n(B, 2)}°`, `C₂ = ${crs(C2)}`]] };
 
-    /* 2. Rhumb Line: Mercator sailing (MP trên ellipsoid WGS84) */
+    /* 1. Rhumb Line: Mercator sailing (MP trên ellipsoid WGS84) */
     const K = 10800 / Math.PI, e = Math.sqrt(Nav.E2), m1 = Nav.mp(f1) * K, m2 = Nav.mp(f2) * K, dm = m2 - m1, dL = dl * 60, df = (f2 - f1) * 60, par = Math.abs(f2 - f1) < 1e-7, rl = Nav.rl(f1, l1, f2, l2);
     const q = Math.atan(Math.abs(dL / dm)) / R, ns = df < 0 ? 'S' : 'N', ew = dl < 0 ? 'W' : 'E', M1 = Nav.arc(f1), M2 = Nav.arc(f2), M = v => n(v / 1852, 3);
     const mpS = (i, f, m) => [`MP φ${i}`, i === '₁' ? 'MP = (10800/π) · [ln tan(45° + φ/2) − (e/2) · ln((1 + e·sin φ)/(1 − e·sin φ))]' : T('cùng công thức', 'same formula'), `3437.7468 · [ln tan(45° + ${p(f / 2, 4)}°) − ${n(e / 2)} · ln((1 + ${n(e)} · ${p(sin(f))})/(1 − ${n(e)} · ${p(sin(f))}))]`, `MP${i} = ${n(m, 2)}′`];
-    const b = { t: T('2. Rhumb Line (Mercator sailing)', '2. Rhumb Line (Mercator sailing)'), note: T(`MP: vĩ độ tiến (meridional parts), e = ${n(e)} là tâm sai ellipsoid WGS84. Vĩ độ S cho MP âm.`, `MP: meridional parts, e = ${n(e)} is the eccentricity of the WGS84 ellipsoid. S latitudes give negative MP.`), c: rl.c, s: [] };
+    const b = { t: '1. Rhumb Line (Mercator sailing)', note: T(`φ: vĩ độ, N dương, S âm. λ: kinh độ, E dương, W âm. MP: vĩ độ tiến (meridional parts), e = ${n(e)} là tâm sai ellipsoid WGS84. Vĩ độ S cho MP âm.`, `φ: latitude, N positive, S negative. λ: longitude, E positive, W negative. MP: meridional parts, e = ${n(e)} is the eccentricity of the WGS84 ellipsoid. S latitudes give negative MP.`), c: rl.c, s: [] };
     const dlm = [T('Hiệu kinh độ theo phút', 'DLong in minutes'), 'DLong′ = DLong° × 60', `${p(dl, 4)} × 60`, `DLong = ${sg(dL)}`];
     if (par) {
       const N = 1 / Math.sqrt(1 - Nav.E2 * sin(f1) ** 2); b.d = Math.abs(dL) * cos(f1);
@@ -53,7 +53,7 @@
       [T('Số hiệu chỉnh', 'Correction'), 'Δσ = B · sin σ · {cos 2σₘ + (B/4) · [cos σ · (2cos² 2σₘ − 1) − (B/6) · cos 2σₘ · (4sin² σ − 3)(4cos² 2σₘ − 3)]}', '', `Δσ = ${n(x.ds, 9)}`],
       [T('Khoảng cách', 'Distance'), 's = b · A · (σ − Δσ);  D = s / 1852', `6356752.3142 · ${n(x.A, 9)} · (${n(x.sg, 9)} − ${p(x.ds, 9)})`, `s = ${n(v.nm * 1852, 1)} m;  D = ${n(v.nm, 1)} NM`],
       [T('Course đầu và cuối', 'Initial and final course'), 'tan α₁ = cos U₂ · sin λ / (cos U₁ · sin U₂ − sin U₁ · cos U₂ · cos λ)\ntan α₂ = cos U₁ · sin λ / (−sin U₁ · cos U₂ + cos U₁ · sin U₂ · cos λ)', T('Chọn góc phần tư theo dấu của tử và mẫu (hàm atan2)', 'Quadrant from the signs of numerator and denominator (atan2)'), `C₁ = ${crs(v.c1)};  C₂ = ${crs(v.c2)}`]);
-    return [a, b, c];
+    return [b, a, c];
   }
   root.Steps = { steps };
   if (typeof module !== 'undefined') module.exports = root.Steps;

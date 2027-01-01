@@ -19,7 +19,7 @@ ok('giờ địa phương → UTC quanh lúc đổi giờ', Nav.fromLocal(Date.U
 ok('múi giờ của mọi cảng dùng được', P.tz.every(z => { try { return isFinite(Nav.tzOffset(z, 0)); } catch (e) { return false; } }));
 // --- Lời giải từng bước khớp số app hiện ---
 for (const a of [[10.3333, 107.0667, -33.8333, 151.3333], [35, 140, 37.75, -122.5], [40, -70, 40, -20], [10, 100, 50, 100], [-20, 57, 12, -80]]) {
-  const [g, r, w] = steps(...a, true), G = Nav.gc(...a), L = Nav.rl(...a);
+  const [r, g, w] = steps(...a, true), G = Nav.gc(...a), L = Nav.rl(...a);
   ok('lời giải GC cầu lệch WGS84 dưới 0,6%', Math.abs(g.d / G.nm - 1) < .006 && Math.abs(Nav.wrap(g.c - G.c1)) < .5, a); ok('lời giải RL lệch WGS84 dưới 0,7%', Math.abs(r.d / L.nm - 1) < .007 && near(r.c, L.c, 1e-9), a);
   ok('lời giải Vincenty', w.d === G.nm && !/NaN|undefined/.test(JSON.stringify([g, r, w])), a);
 }
