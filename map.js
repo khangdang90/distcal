@@ -96,7 +96,7 @@
     function drawSoon() { if (!raf) raf = root.requestAnimationFrame(draw); }
     function fit() {
       if (!w || !h) return;
-      if (!route.length) { cx = 110; cy = 0; scale = Math.max(w / 360, h / (2 * merc(80))); }
+      if (!route.length) { cx = 110; cy = 20; scale = Math.max(w / 360, h / (2 * merc(80))); }
       else {
         var xs = route.map(function (p) { return p.lon; }), ys = route.map(function (p) { return merc(p.lat); });
         var x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs), y0 = Math.min.apply(null, ys), y1 = Math.max.apply(null, ys);
