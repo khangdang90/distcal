@@ -50,6 +50,15 @@
     else m = Math.abs((arc(la2) - arc(la1)) / Math.cos(c));
     return { nm: m / NM, c: m ? norm360(c / D) : 0 };
   }
+  // Giữ course c (so với đáy) với speed v (so với nước), set s (hướng dạt tới), drift d, leeway lee (độ), gió thổi từ hướng w.
+  // a: góc bù dòng, trk: hướng đi trong nước, hdg: hướng lái (true). Trả về null khi dòng quá mạnh, không giữ được course.
+  // Leeway chỉ đổi hướng lái: lái về phía gió đúng bằng leeway, không trừ vào speed.
+  function drift(c, v, s, d, lee, w) {
+    const th = (s - c) * D, k = d * Math.sin(th) / v; if (Math.abs(k) >= 1) return null;
+    const a = Math.asin(k), sog = v * Math.cos(a) + d * Math.cos(th); if (sog < 0.05) return null;
+    const trk = norm360(c - a / D), x = Math.sin((w - trk) * D), side = lee && Math.abs(x) > 1e-9 ? Math.sign(x) : 0; // 1: gió từ mạn phải, −1: mạn trái
+    return { a: a / D, trk, side, hdg: norm360(trk + side * lee), sog };
+  }
   // Điểm ở tỉ lệ t trên cung GC (hình cầu, chỉ để vẽ và chia nhỏ)
   function gcPoint(la1, lo1, la2, lo2, t) {
     const v = (a, o) => [Math.cos(a * D) * Math.cos(o * D), Math.cos(a * D) * Math.sin(o * D), Math.sin(a * D)];
@@ -77,6 +86,6 @@
   function fromLocal(localMs, tz) { let u = localMs - tzOffset(tz, localMs) * 60000; return localMs - tzOffset(tz, u) * 60000; }
   const zoneOf = lo => Math.round(wrap(lo) / 15);
 
-  root.Nav = { gc, rl, mp, mpInv, gcPoint, dm, pos, wrap, norm360, tzOffset, fromLocal, zoneOf, arc, E2, D };
+  root.Nav = { gc, rl, mp, mpInv, gcPoint, drift, dm, pos, wrap, norm360, tzOffset, fromLocal, zoneOf, arc, E2, D };
   if (typeof module !== 'undefined') module.exports = root.Nav;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

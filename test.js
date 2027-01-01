@@ -1,5 +1,5 @@
 // Chạy: node test.js — phải báo "TẤT CẢ ĐẠT" trước khi đưa lên mạng
-const fs = require('fs'), Nav = require('./nav.js'), Land = require('./land-test.js'), Route = require('./route.js'), P = require('./ports.js'), { steps } = require('./steps.js');
+const fs = require('fs'), Nav = require('./nav.js'), Land = require('./land-test.js'), Route = require('./route.js'), P = require('./ports.js'), { steps, current, findDrift } = require('./steps.js');
 let bad = 0, n = 0; const ok = (name, c, info = '') => { n++; if (!c) { bad++; console.log('HỎNG:', name, info); } };
 const near = (a, b, e) => Math.abs(a - b) <= e, dms = (d, m, s) => Math.sign(d) * (Math.abs(d) + m / 60 + s / 3600);
 const OFF = ['kiel', 'corinth', 'northwest', 'northeast'];
@@ -25,6 +25,14 @@ for (const a of [[10.3333, 107.0667, -33.8333, 151.3333], [35, 140, 37.75, -122.
 }
 // MP dạng log + chuỗi e² in ra phải bằng công thức kín trong nav.js
 for (const f of [-80, -33.8333, -0.5, 10, 21.0137, 45, 60, 85]) { const m = steps(f, 100, f + 1, 103, true)[0].s.find(x => x[0] === 'MP φ₁')[3], v = +m.replace('−', '-').match(/= (-?[\d.]+)/)[1]; ok('MP dạng log khớp', Math.abs(v - Nav.mp(f) * 10800 / Math.PI) < .0051, [f, m]); }
+// --- Set, Drift, leeway ---
+{ const x = Nav.drift(0, 10, 90, 2, 0, 0); ok('dòng ngang 2 kn, tàu 10 kn', near(x.a, 11.5370, 1e-4) && near(x.hdg, 348.4630, 1e-4) && near(x.sog, Math.sqrt(96), 1e-9), x); }
+ok('dòng xuôi, ngược', near(Nav.drift(45, 10, 45, 2, 0, 0).sog, 12, 1e-9) && near(Nav.drift(45, 10, 225, 2, 0, 0).sog, 8, 1e-9)); ok('dòng quá mạnh', Nav.drift(0, 2, 90, 3, 0, 0) === null && Nav.drift(0, 2, 180, 3, 0, 0) === null);
+ok('leeway lái về phía gió', near(Nav.drift(0, 10, 0, 0, 5, 90).hdg, 5, 1e-9) && near(Nav.drift(0, 10, 0, 0, 5, 270).hdg, 355, 1e-9) && near(Nav.drift(0, 10, 0, 0, 5, 180).hdg, 0, 1e-9) && near(Nav.drift(0, 10, 0, 0, 5, 90).sog, 10, 1e-9));
+for (let i = 0; i < 300; i++) { const r = m => (i * 7919 % 1000 * 31 + i * 17) % 997 / 997 * m, c = r(360), v = 8 + i % 12, s = i * 47 % 360, d = i % 6, x = Nav.drift(c, v, s, d, 0, 0), D = Math.PI / 180; // cộng véc-tơ: hướng trong nước + dòng = course + SOG
+  ok('cộng véc-tơ', near(v * Math.sin(x.trk * D) + d * Math.sin(s * D), x.sog * Math.sin(c * D), 1e-9) && near(v * Math.cos(x.trk * D) + d * Math.cos(s * D), x.sog * Math.cos(c * D), 1e-9), [c, v, s, d]); }
+for (const a of [[10, 107, 10.05, 107.08], [-33, 179.98, -33.06, -179.97], [60, -5, 60, -5.1], [20, 110, 19.9, 110]]) { const x = findDrift(...a, 2, true), l = Nav.rl(...a); ok('tìm Set, Drift', near(Nav.wrap(x.set - l.c), 0, .4) && Math.abs(x.m / l.nm - 1) < .007 && near(x.drift, x.m / 2, 1e-9) && !/NaN|undefined/.test(JSON.stringify(x)), [a, x.set, l.c]); }
+ok('lời giải Set, Drift không lỗi chữ', [true, false].every(vi => !/NaN|undefined/.test(JSON.stringify([current(350, 14, 300, 20, 2, 3, 90, vi), current(0, 14, 0, 0, 0, 0, 0, vi)]))) && current(0, 2, 10, 90, 3, 0, 0, true) === null);
 // --- Tuyến ---
 const plan = (a, b, off = []) => Route.plan([a, b], [...OFF, ...off]), sin = port('Keppel'), rtm = port('Rotterdam');
 const s1 = plan(sin, rtm), s2 = plan(sin, rtm, ['suez']);

@@ -253,10 +253,10 @@
   /* PC: cả phần làm việc nằm gọn trong một màn hình, ba cột, cột nào dài thì cuộn riêng bên trong */
   @media (min-width:1100px) and (min-height:600px){
     header,footer.sign{max-width:1920px} header{height:64px;padding:8px 20px} header h1{flex:none;margin-right:auto}
-    #tabs{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:400px;padding:0} #tabs button{min-height:44px;font-size:14px}
+    #tabs{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:500px;padding:0} #tabs button{min-height:44px;font-size:14px}
     main{max-width:1920px;box-sizing:border-box;height:calc(100vh - 64px);padding:0 16px 12px;gap:12px;grid-template-columns:clamp(330px,25vw,420px) minmax(0,1fr) clamp(330px,24vw,420px);grid-template-rows:minmax(0,1fr);align-items:stretch}
     .col{display:flex;flex-direction:column;gap:10px;min-height:0} .col.left{grid-row:auto;overflow:auto} .col>*{flex:none}
-    :is(.col,#wpList,.side details,#solo section){scrollbar-width:thin;scrollbar-color:var(--fg2) transparent}
+    :is(.col,#wpList,.side details,:is(#solo,#cur) section){scrollbar-width:thin;scrollbar-color:var(--fg2) transparent}
     main section.card{padding:12px 14px;border-radius:20px} section.card:has(> details.inst:not([open])){padding-top:0;padding-bottom:0} .card h2{margin-bottom:8px;font-size:13px} .row + .row{margin-top:8px}
     #c-map{flex:1;display:flex;flex-direction:column;min-height:0;box-sizing:border-box} #map{flex:1;min-height:0;height:0!important} #c-map .mapbar,#c-map .status,#c-map .note{flex:none} #c-map .note,#c-map .status{margin:6px 0 0!important;min-height:0} :is(#mapMsg,#wpMsg):empty,#mapMsg:not(:empty) + .note{display:none}
     #c-map #eta{flex:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px} #c-map #eta>*{grid-column:auto;padding:6px 12px} #c-map #eta>.wide:last-child:not(:first-child){grid-column:1/-1} #c-map #eta .v{font-size:14px!important;line-height:1.35}
@@ -264,7 +264,7 @@
     .side details[open]{flex:1;min-height:0;display:flex;flex-direction:column} .side details[open]::details-content{flex:1;min-height:0;display:flex;flex-direction:column;overflow:auto}
     .side details>*{flex:none} .side #wpList{flex:1 1 0;min-height:160px;overflow:auto;padding-right:6px} #wpList li{padding:7px 0} #wpList .p,#wpList .c{font-size:12.5px} .side{gap:6px!important} .side summary{min-height:36px!important} .side .mapbar{margin-top:6px} .side .mapbar button{min-height:40px;padding:6px 12px;font-size:14px}
     .total{margin-top:10px;padding:8px 14px} .total .v{font-size:32px} .total .s{font-size:12.5px} .alts{gap:5px;margin-top:8px;max-height:max(104px,calc(100vh - 680px));overflow:auto;scrollbar-width:thin;scrollbar-color:var(--fg2) transparent} .alts button{width:100%;text-align:left;justify-content:flex-start;font-size:12.5px;line-height:1.3;min-height:32px;padding:4px 12px;border-radius:12px} .eta{gap:8px;margin-top:8px} .eta .kpi{padding:8px 12px} .eta .kpi .v{font-size:16px}
-    main #solo{height:100%;min-height:0;grid-template-rows:minmax(0,1fr);align-items:stretch;gap:12px} #solo section{overflow:auto;min-height:0;box-sizing:border-box}
+    main :is(#solo,#cur){height:100%;min-height:0;grid-template-rows:minmax(0,1fr);align-items:stretch;gap:12px} :is(#solo,#cur) section{overflow:auto;min-height:0;box-sizing:border-box}
     footer.sign{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 18px;padding:12px 16px} footer.sign br{display:none} #apps{flex:1 0 100%} #themesLbl,#themes{margin:0} }
   @media (min-width:1100px) and (min-height:600px) and (max-height:850px){ .left :is(input,select,button){min-height:36px;padding-top:4px;padding-bottom:4px} .left .alts button{min-height:30px} main section.card{padding:8px 12px} .left .row + .row,.pmid,.prow + .prow,.pmid + .prow{margin-top:4px} .left .total{margin-top:8px;padding:6px 12px} .left .total .v{font-size:28px} #c-map .mapbar{margin-top:6px} #c-map .mapbar button{min-height:36px;padding:4px 12px;font-size:14px} .left .card h2,#c-map h2{margin-bottom:4px} }
   .card,.card .suggest{overflow:visible} #c-port{position:relative;z-index:4}
@@ -277,13 +277,15 @@
   .total .s{font-size:13.5px;color:var(--fg2);margin-top:4px} .total.err .v{font-size:16px;font-family:var(--sans);color:var(--err);line-height:1.4}
     .total .v,#pinNm{word-spacing:-.3em} .total .v small{margin-left:.2em;word-spacing:0}
   #tabs{max-width:620px;margin:0 auto;padding:0 16px} #tabs{flex-wrap:nowrap} #tabs button{flex:1 1 auto;min-height:48px;padding:8px 6px;font-family:var(--sans);font-size:15px;white-space:nowrap} #tabs [aria-selected="true"]{background:var(--pri,var(--accent));color:var(--accent-fg);border-color:rgba(255,255,255,.45);font-weight:700} body.night #tabs [aria-selected="true"]{background:var(--accent);border-color:var(--accent)}
+  @media (max-width:430px){ #tabs{padding:0 10px} #tabs button{font-size:13px;padding:8px 4px} }
+  #curBox .row,#cur .row.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px} #curBox .field input,#cur .g2 input{width:100%} #cuMode{margin-bottom:12px} #cuMode button{flex:1;min-height:44px;font-family:var(--sans)} #cuMode [aria-pressed="true"]{background:var(--pri,var(--accent));color:var(--accent-fg);font-weight:700}
   body.pp .col,body.pp #pin{display:none!important}
-  #solo{display:grid;gap:16px;min-width:0} @media (min-width:900px){ #solo{grid-column:1/-1;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start} }
-  .pph{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px} #ppOut small{font-size:14px;color:var(--fg2)}
-  #ppHow summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600;color:var(--accent-tx,var(--accent))} #ppHow summary::before{content:'▸';margin-right:8px} #ppHow[open] summary::before{content:'▾'}
-  #ppSteps h3{font-size:16px;margin:20px 0 4px} #ppSteps ol{margin:8px 0 0;padding:0;list-style:none;counter-reset:s} #ppSteps li{counter-increment:s;padding:10px 0;border-bottom:1px solid var(--border)} #ppSteps li>b::before{content:counter(s) '. '}
-  #ppSteps li div{font-family:var(--mono);font-size:13.5px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:4px} #ppSteps .fx{color:var(--accent-tx,var(--accent))} #ppSteps .su{color:var(--fg2)} #ppSteps .re{font-weight:700;font-size:15px}
-  #ppSteps li :is(.fx,.su){font-family:'Cambria Math',Cambria,'STIX Two Math','STIX Two Text',Georgia,'Times New Roman',serif;font-size:17px;line-height:1.7} #ppSteps li .su{font-size:16px} #ppSteps .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.35;max-width:100%;margin:2px 3px} #ppSteps .tm{display:inline-block;max-width:100%} #ppSteps .fr span+span{border-top:1.5px solid currentColor} @media (max-width:480px){ #ppSteps li .su{font-size:14px} }
+  :is(#solo,#cur){display:grid;gap:16px;min-width:0} @media (min-width:900px){ :is(#solo,#cur){grid-column:1/-1;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start} }
+  .pph{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px} :is(#ppOut,#cuOut) small{font-size:14px;color:var(--fg2)}
+  :is(#ppHow,#cuHow) summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600;color:var(--accent-tx,var(--accent))} :is(#ppHow,#cuHow) summary::before{content:'▸';margin-right:8px} :is(#ppHow,#cuHow)[open] summary::before{content:'▾'}
+  :is(#ppSteps,#cuSteps) h3{font-size:16px;margin:20px 0 4px} :is(#ppSteps,#cuSteps) ol{margin:8px 0 0;padding:0;list-style:none;counter-reset:s} :is(#ppSteps,#cuSteps) li{counter-increment:s;padding:10px 0;border-bottom:1px solid var(--border)} :is(#ppSteps,#cuSteps) li>b::before{content:counter(s) '. '}
+  :is(#ppSteps,#cuSteps) li div{font-family:var(--mono);font-size:13.5px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:4px} :is(#ppSteps,#cuSteps) .fx{color:var(--accent-tx,var(--accent))} :is(#ppSteps,#cuSteps) .su{color:var(--fg2)} :is(#ppSteps,#cuSteps) .re{font-weight:700;font-size:15px}
+  :is(#ppSteps,#cuSteps) li :is(.fx,.su){font-family:'Cambria Math',Cambria,'STIX Two Math','STIX Two Text',Georgia,'Times New Roman',serif;font-size:17px;line-height:1.7} :is(#ppSteps,#cuSteps) li .su{font-size:16px} :is(#ppSteps,#cuSteps) .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.35;max-width:100%;margin:2px 3px} :is(#ppSteps,#cuSteps) .tm{display:inline-block;max-width:100%} :is(#ppSteps,#cuSteps) .fr span+span{border-top:1.5px solid currentColor} @media (max-width:480px){ :is(#ppSteps,#cuSteps) li .su{font-size:14px} }
   .alts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px} .alts button{font-size:13.5px;min-height:40px;padding:6px 14px}
   .eta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px} .eta .kpi .v{font-size:19px;overflow-wrap:anywhere} .eta .wide{grid-column:span 2}
   #map{display:block;width:100%;height:330px;border-radius:16px;cursor:grab} #map.tap{cursor:crosshair;outline:2px solid var(--accent)} .mapbar{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px} .mapbar button{min-width:44px;padding:8px 14px} .mapbar button[aria-pressed="true"]{background:var(--pri,var(--accent));color:var(--accent-fg);font-weight:700}
@@ -432,7 +434,7 @@ if (GOOGLE_CLIENT_ID && !gateAuthed()) {
   <div class="pk"><i>Course</i><span id="pinC">—</span></div>
   <div class="pk" style="grid-column:span 2"><i id="pinL">ETA</i><span id="pinEta">—</span></div>
 </div>
-<div class="seg" id="tabs" role="tablist"><button id="tabRoute" role="tab" aria-selected="true" aria-controls="route" data-i18n="tab_route"></button><button id="tabPp" role="tab" aria-selected="false" aria-controls="solo" data-i18n="tab_pp"></button></div>
+<div class="seg" id="tabs" role="tablist"><button id="tabRoute" role="tab" aria-selected="true" aria-controls="route" data-i18n="tab_route"></button><button id="tabPp" role="tab" aria-selected="false" aria-controls="solo" data-i18n="tab_pp"></button><button id="tabCur" role="tab" aria-selected="false" aria-controls="cur">Set &amp; Drift</button></div>
 <main id="route">
  <div class="col left">
   <section class="card" id="c-port" aria-labelledby="h-port">
@@ -452,6 +454,12 @@ if (GOOGLE_CLIENT_ID && !gateAuthed()) {
       <button id="nowBtn" data-i18n="now"></button>
     </div>
     <div id="depLine" class="hint"></div>
+    <details class="more" id="curBox"><summary id="curSum"></summary>
+      <div class="row g2"><div class="field"><label for="cS" data-i18n="cu_set"></label><input id="cS" type="number" inputmode="decimal" min="0" max="360" step="1"></div><div class="field"><label for="cD">Drift (kn)</label><input id="cD" type="number" inputmode="decimal" min="0" max="20" step="0.1"></div></div>
+      <div class="row g2"><div class="field"><label for="cL">Leeway (°)</label><input id="cL" type="number" inputmode="decimal" min="0" max="45" step="1"></div><div class="field"><label for="cW" data-i18n="cu_wind"></label><input id="cW" type="number" inputmode="decimal" min="0" max="360" step="1"></div></div>
+      <p class="note" data-i18n="cu_note"></p>
+      <div class="mapbar"><button type="button" id="curClr" data-i18n="cu_clr"></button></div>
+    </details>
     <div id="eta" class="eta"></div>
   </section>
  </div>
@@ -526,6 +534,49 @@ if (GOOGLE_CLIENT_ID && !gateAuthed()) {
       <details id="ppHow"><summary data-i18n="pp_how"></summary><div id="ppSteps"></div></details>
   </section>
  </div>
+ <div id="cur" role="tabpanel" aria-labelledby="tabCur" hidden>
+  <section class="card" aria-labelledby="h-cur">
+    <h2 id="h-cur">Set &amp; Drift</h2>
+    <div class="seg" id="cuMode"><button type="button" data-i18n="cu_m0"></button><button type="button" data-i18n="cu_m1"></button></div>
+    <div id="cuA">
+      <div class="row g2"><div class="field"><label for="kC">Course (°)</label><input id="kC" type="number" inputmode="decimal" min="0" max="360" step="1"></div><div class="field"><label for="kV">Speed (kn)</label><input id="kV" type="number" inputmode="decimal" min="0.1" max="60" step="0.1"></div></div>
+      <div class="row g2"><div class="field"><label for="kN" data-i18n="cu_nm"></label><input id="kN" type="number" inputmode="decimal" min="0" max="30000" step="1"></div></div>
+      <div class="row g2"><div class="field"><label for="kS" data-i18n="cu_set"></label><input id="kS" type="number" inputmode="decimal" min="0" max="360" step="1"></div><div class="field"><label for="kD">Drift (kn)</label><input id="kD" type="number" inputmode="decimal" min="0" max="20" step="0.1"></div></div>
+      <div class="row g2"><div class="field"><label for="kL">Leeway (°)</label><input id="kL" type="number" inputmode="decimal" min="0" max="45" step="1"></div><div class="field"><label for="kW" data-i18n="cu_wind"></label><input id="kW" type="number" inputmode="decimal" min="0" max="360" step="1"></div></div>
+    </div>
+    <div id="cuB" hidden>
+        <div class="pph"><b data-i18n="cu_dr"></b></div>
+        <div class="row">
+          <div class="field"><label for="kAaD">Latitude °</label><input id="kAaD" class="w-deg" type="number" inputmode="decimal" min="0" max="90"></div>
+          <div class="field"><label for="kAaM" data-i18n="min"></label><input id="kAaM" class="w-min" type="number" inputmode="decimal" min="0" max="59.99" step="0.1"></div>
+          <div class="field"><label for="kAaH">N/S</label><select id="kAaH" class="w-hem"><option>N</option><option>S</option></select></div>
+        </div>
+        <div class="row">
+          <div class="field"><label for="kAoD">Longitude °</label><input id="kAoD" class="w-deg" type="number" inputmode="decimal" min="0" max="180"></div>
+          <div class="field"><label for="kAoM" data-i18n="min"></label><input id="kAoM" class="w-min" type="number" inputmode="decimal" min="0" max="59.99" step="0.1"></div>
+          <div class="field"><label for="kAoH">E/W</label><select id="kAoH" class="w-hem"><option>E</option><option>W</option></select></div>
+        </div>
+        <div class="pph"><b data-i18n="cu_fix"></b></div>
+        <div class="row">
+          <div class="field"><label for="kBaD">Latitude °</label><input id="kBaD" class="w-deg" type="number" inputmode="decimal" min="0" max="90"></div>
+          <div class="field"><label for="kBaM" data-i18n="min"></label><input id="kBaM" class="w-min" type="number" inputmode="decimal" min="0" max="59.99" step="0.1"></div>
+          <div class="field"><label for="kBaH">N/S</label><select id="kBaH" class="w-hem"><option>N</option><option>S</option></select></div>
+        </div>
+        <div class="row">
+          <div class="field"><label for="kBoD">Longitude °</label><input id="kBoD" class="w-deg" type="number" inputmode="decimal" min="0" max="180"></div>
+          <div class="field"><label for="kBoM" data-i18n="min"></label><input id="kBoM" class="w-min" type="number" inputmode="decimal" min="0" max="59.99" step="0.1"></div>
+          <div class="field"><label for="kBoH">E/W</label><select id="kBoH" class="w-hem"><option>E</option><option>W</option></select></div>
+        </div>
+        <div class="row g2"><div class="field"><label for="kHh" data-i18n="cu_hh"></label><input id="kHh" type="number" inputmode="decimal" min="0" max="240" step="1"></div><div class="field"><label for="kHm" data-i18n="cu_mm"></label><input id="kHm" type="number" inputmode="decimal" min="0" max="59" step="1"></div></div>
+    </div>
+    <div id="cuOut" class="eta" aria-live="polite"></div>
+    <div class="mapbar"><button type="button" id="cuUse" class="primary" data-i18n="cu_use" hidden></button></div>
+    <p class="note" id="cuNote"></p>
+  </section>
+  <section class="card">
+      <details id="cuHow"><summary data-i18n="pp_how"></summary><div id="cuSteps"></div></details>
+  </section>
+ </div>
 </main>
 <footer class="sign">
 <div id="apps"><h2>More apps by Khang Dang</h2>
@@ -540,7 +591,7 @@ if (GOOGLE_CLIENT_ID && !gateAuthed()) {
   <button data-theme="t2"><i style="background:linear-gradient(90deg,#B3DEE9 34%,#002740 34% 67%,#FD6A6D 67%)"></i><span data-i18n="th_2"></span></button>
   <button data-theme="t3"><i style="background:linear-gradient(90deg,#FAECD4 34%,#75102A 34% 67%,#FDC009 67%)"></i><span data-i18n="th_3"></span></button>
 </div>
-<label class="sw"><input type="checkbox" role="switch" id="fx" checked><i></i><span data-i18n="fx"></span></label><br>© 2027 Khang Dang &middot; v1.7<br><button id="sheetEdit" hidden></button></footer>
+<label class="sw"><input type="checkbox" role="switch" id="fx" checked><i></i><span data-i18n="fx"></span></label><br>© 2027 Khang Dang &middot; v1.8<br><button id="sheetEdit" hidden></button></footer>
 <button id="updBar" data-i18n="upd" hidden></button>
 <dialog id="dlg" aria-labelledby="dlgT"><form method="dialog" id="dlgF" novalidate>
   <h2 id="dlgT"></h2>
@@ -564,16 +615,16 @@ if (GOOGLE_CLIENT_ID && !gateAuthed()) {
 </form></dialog>
 <dialog id="io" aria-labelledby="ioT"><h2 id="ioT" data-i18n="mine_io"></h2><p class="note" style="margin-top:0" data-i18n="io_note"></p><textarea id="ioTxt" spellcheck="false"></textarea><div id="ioMsg" class="status" role="status"></div>
   <div class="row" style="justify-content:flex-end"><button id="ioClose" data-i18n="close"></button><button id="ioCopy" data-i18n="io_copy"></button><button id="ioLoad" class="primary" data-i18n="io_load"></button></div></dialog>
-<script src="nav.js?v=8"></script>
-<script src="land.js?v=8"></script>
-<script src="land-test.js?v=8"></script>
-<script src="net.js?v=8"></script>
-<script src="grid.js?v=8"></script>
-<script src="marks.js?v=8"></script>
-<script src="ports.js?v=8"></script>
-<script src="route.js?v=8"></script>
-<script src="map.js?v=8"></script>
-<script src="steps.js?v=8"></script>
-<script src="app.js?v=8"></script>
+<script src="nav.js?v=9"></script>
+<script src="land.js?v=9"></script>
+<script src="land-test.js?v=9"></script>
+<script src="net.js?v=9"></script>
+<script src="grid.js?v=9"></script>
+<script src="marks.js?v=9"></script>
+<script src="ports.js?v=9"></script>
+<script src="route.js?v=9"></script>
+<script src="map.js?v=9"></script>
+<script src="steps.js?v=9"></script>
+<script src="app.js?v=9"></script>
 </body>
 </html>

@@ -29,6 +29,9 @@
       d_port: 'Thêm cảng', d_portE: 'Sửa cảng', d_wp: 'Thêm waypoint', d_wpE: 'Sửa waypoint', name: 'Tên', min: '′ (phút)', tz: 'Múi giờ (UTC±)', gps: 'Lấy GPS', cancel: 'Huỷ', save: 'Lưu',
       e_name: 'Nhập tên cảng.', e_pos: 'Toạ độ chưa đúng: Lat 0–90°, Long 0–180°, phút 0–59.99.', e_tz: 'Múi giờ từ −12 đến +14.', e_save: 'Máy không cho lưu (bộ nhớ trình duyệt bị khoá hoặc đầy).', g_wait: 'Đang dò vị trí…', g_ok: m => `Đã lấy vị trí, sai số khoảng ${m} m.`, g_no: 'Máy không hỗ trợ GPS.', g_deny: 'Chưa có quyền vị trí. Hãy nhập tay.', g_time: 'Chưa bắt được GPS. Hãy thử lại hoặc nhập tay.',
       h_pp: 'Khoảng cách 2 điểm', tab_route: 'Giữa 2 cảng', tab_pp: 'Khoảng cách 2 điểm', solo_note: 'Nhập hai vị trí bất kỳ, không liên quan đến tuyến giữa hai cảng.', pp_a: 'Điểm 1', pp_b: 'Điểm 2', pp_how: 'Công thức và cách tính từng bước', pp_cmp: (a, b, c, d) => `So sánh: RL 1′ = 1 NM cho ${a} NM, WGS84 ${b} NM. GC hình cầu ${c} NM, WGS84 ${d} NM. Lệch nhau vì Trái Đất dẹt ở hai cực.`, pp_fill: 'Nhập Lat/Long của hai điểm.', pp_note: 'Nối thẳng hai điểm nên có thể cắt qua đất liền. GC ngắn nhất nhưng course đổi dọc đường; RL giữ một course.', c2: 'Course cuối',
+      cu_h: 'Set, Drift và gió', cu_off: 'chưa nhập', cu_set: 'Set (°), dạt về hướng', cu_wind: 'Gió thổi từ (°)', cu_clr: 'Xoá Set, Drift và gió', cu_nm: 'Quãng đường (NM)', cu_note: 'Set và Drift là hướng và tốc độ dạt do dòng chảy, áp cho cả tuyến. Leeway là góc dạt do gió: chỉ đổi hướng lái, không trừ vào speed. Gió, sóng làm tàu chậm lại thì giảm ô Speed. Hướng đều là hướng thật (true).',
+      cu_bad: 'Kiểm tra lại: Set và hướng gió 0–360°, Drift 0–20 kn, Leeway 0–45°. Có Drift phải có Set, có Leeway phải có hướng gió.', cu_no: n => `Dòng quá mạnh so với speed: chặng tới WP ${n} không giữ được course.`, cu_no1: 'Dòng quá mạnh so với speed, không giữ được course này.', cu_badC: 'Kiểm tra lại: Course 0–360°, quãng đường không âm.', cu_badH: 'Kiểm tra lại thời gian: phút từ 0 đến 59.', cu_sog: 'SOG trung bình', cu_sog1: 'SOG', cu_hdg: 'Hướng lái', cu_hdg1: 'Hướng lái chặng đầu', cu_less: d => `giảm ${d} kn`, cu_more: d => `tăng ${d} kn`, cu_same: 'không đổi', cu_late: 'muộn hơn', cu_early: 'sớm hơn', cu_eta: 'ETA thay đổi', cu_was: e => `không có dòng: ${e} UTC`, cu_t0: 'Thời gian khi không có dòng', cu_st: 'HL',
+      cu_m0: 'Ảnh hưởng tới tàu', cu_m1: 'Tìm Set và Drift', cu_dr: 'Vị trí dự đoán (DR)', cu_fix: 'Vị trí thật (fix)', cu_hh: 'Chạy được (giờ)', cu_mm: '(phút)', cu_use: 'Dùng cho tuyến 2 cảng', cu_fillA: 'Nhập Course, Speed, Set và Drift.', cu_fillB: 'Nhập hai vị trí và thời gian đã chạy.', cu_zero: 'Hai vị trí trùng nhau: không bị dạt.', cu_big: 'Drift tính ra trên 20 kn. Kiểm tra lại vị trí và thời gian.', cu_d: 'Quãng dạt', cu_noteB: 'DR và fix phải cùng một thời điểm. Nếu DR chưa tính leeway thì Set và Drift này đã gồm cả gió, đừng nhập thêm leeway.', cu_tA: 'Tam giác dòng chảy', cu_tB: 'Set và Drift từ DR và fix', cu_nB: 'Điểm 1 là DR, điểm 2 là fix. Dùng vĩ độ trung bình φm, 1′ vĩ độ = 1 NM. Đủ chính xác cho quãng dạt ngắn.', cu_nA: 'V: speed so với nước. C: course muốn giữ so với đáy.',
       theme: 'Màu giao diện', th_0: 'Gốc', th_1: 'Đen', th_2: 'Xanh', th_3: 'Kem', fx: 'Hiệu ứng kính', azimuth: 'Phương vị thiên thể và sai số la bàn', colreg: 'Tra cứu quy tắc phòng ngừa đâm va, song ngữ, có hình minh họa', navidict: 'Từ điển hàng hải Anh – Việt, dịch câu, đoạn văn và hình ảnh', upd: 'Có bản mới. Bấm để cập nhật', updating: 'Đang cập nhật…',
       x_no: 'Số', x_leg: 'NM chặng', x_cum: 'NM cộng dồn', x_end: 'Tham khảo, không dùng để hành hải',
       inst_body: `<ol><li><b>Android (Chrome):</b> mở <a href="${LINK}">${LINK.slice(8, -1)}</a> → menu <b>⋮</b> → <b>Install app</b>.</li><li><b>iPhone (Safari):</b> mở link → <b>Chia sẻ</b> → <b>Add to Home Screen</b>.</li><li><b>PC (Chrome, Edge):</b> mở link → biểu tượng cài đặt ở thanh địa chỉ.</li><li>Mở app một lần khi có mạng, đợi khoảng 10 giây. Sau đó tắt mạng và mở lại để thử offline.</li></ol>`
@@ -53,6 +56,9 @@
       d_port: 'Add port', d_portE: 'Edit port', d_wp: 'Add waypoint', d_wpE: 'Edit waypoint', name: 'Name', min: '′ (minutes)', tz: 'Time zone (UTC±)', gps: 'Use GPS', cancel: 'Cancel', save: 'Save',
       e_name: 'Enter the port name.', e_pos: 'Check the position: Lat 0–90°, Long 0–180°, minutes 0–59.99.', e_tz: 'Time zone from −12 to +14.', e_save: 'This device refused to save (browser storage is blocked or full).', g_wait: 'Getting position…', g_ok: m => `Position found, accuracy about ${m} m.`, g_no: 'GPS is not supported.', g_deny: 'No location permission. Enter it by hand.', g_time: 'No GPS fix yet. Try again or enter it by hand.',
       h_pp: 'Distance between 2 points', tab_route: 'Between 2 ports', tab_pp: 'Between 2 points', solo_note: 'Enter any two positions. Not related to the port route.', pp_a: 'Point 1', pp_b: 'Point 2', pp_how: 'Formulas and step-by-step working', pp_cmp: (a, b, c, d) => `Compare: RL with 1′ = 1 NM gives ${a} NM, on WGS84 ${b} NM. GC on a sphere ${c} NM, on WGS84 ${d} NM. They differ because the Earth is flattened at the poles.`, pp_fill: 'Enter Lat/Long of both points.', pp_note: 'Joins the two points directly, so it may cross land. GC is the shortest but its course changes; RL keeps one course.', c2: 'Final course',
+      cu_h: 'Set, drift and wind', cu_off: 'not entered', cu_set: 'Set (°), towards', cu_wind: 'Wind from (°)', cu_clr: 'Clear set, drift and wind', cu_nm: 'Distance (NM)', cu_note: 'Set and drift are the direction and speed of the current, applied to the whole route. Leeway is the angle caused by wind: it changes the heading only, not the speed. If wind and sea slow the ship, lower the Speed box. All directions are true.',
+      cu_bad: 'Check: set and wind 0–360°, drift 0–20 kn, leeway 0–45°. Drift needs a set, leeway needs a wind direction.', cu_no: n => `Current too strong for this speed: the leg to WP ${n} cannot hold its course.`, cu_no1: 'Current too strong for this speed: the course cannot be held.', cu_badC: 'Check: course 0–360°, distance not negative.', cu_badH: 'Check the time: minutes from 0 to 59.', cu_sog: 'Average SOG', cu_sog1: 'SOG', cu_hdg: 'Course to steer', cu_hdg1: 'Course to steer, first leg', cu_less: d => `${d} kn slower`, cu_more: d => `${d} kn faster`, cu_same: 'no change', cu_late: 'later', cu_early: 'earlier', cu_eta: 'Change of ETA', cu_was: e => `without current: ${e} UTC`, cu_t0: 'Time without current', cu_st: 'CTS',
+      cu_m0: 'Effect on the ship', cu_m1: 'Find set and drift', cu_dr: 'Dead reckoning (DR)', cu_fix: 'Actual position (fix)', cu_hh: 'Time run (hours)', cu_mm: '(minutes)', cu_use: 'Use for the port route', cu_fillA: 'Enter course, speed, set and drift.', cu_fillB: 'Enter both positions and the time run.', cu_zero: 'Both positions are the same: no drift.', cu_big: 'Drift comes out above 20 kn. Check the positions and the time.', cu_d: 'Distance of drift', cu_noteB: 'DR and fix must be at the same time. If the DR ignored leeway, this set and drift already include the wind, so do not add leeway again.', cu_tA: 'Current triangle', cu_tB: 'Set and drift from DR and fix', cu_nB: 'Point 1 is the DR, point 2 the fix. Uses mean latitude φm and 1′ of latitude = 1 NM. Accurate enough for short drift.', cu_nA: 'V: speed through the water. C: course to make good over the ground.',
       theme: 'Colour theme', th_0: 'Original', th_1: 'Black', th_2: 'Blue', th_3: 'Cream', fx: 'Glass effect', azimuth: 'Celestial azimuth and compass error', colreg: 'Look up the collision regulations, English and Vietnamese, illustrated', navidict: 'English – Vietnamese maritime dictionary; translates sentences, paragraphs and images', upd: 'New version. Tap to update', updating: 'Updating…',
       x_no: 'No', x_leg: 'Leg NM', x_cum: 'Total NM', x_end: 'For reference only, not for navigation',
       inst_body: `<ol><li><b>Android (Chrome):</b> open <a href="${LINK}">${LINK.slice(8, -1)}</a> → menu <b>⋮</b> → <b>Install app</b>.</li><li><b>iPhone (Safari):</b> open the link → <b>Share</b> → <b>Add to Home Screen</b>.</li><li><b>PC (Chrome, Edge):</b> open the link → the install icon in the address bar.</li><li>Open the app once online and wait about 10 seconds. Then go offline and reopen it to test.</li></ol>`
@@ -184,7 +190,28 @@
   function off(tz, ms) { const m = Nav.tzOffset(tz, ms), a = Math.abs(m); return 'UTC' + (m < 0 ? '−' : '+') + Math.floor(a / 60) + (a % 60 ? ':' + pad(a % 60) : ''); }
   const round = ms => Math.round(ms / 60000) * 60000;
   const spdOk = () => S.spd >= 0.1 && S.spd <= 60;
-  const etaAt = nm => round(depMs + nm / S.spd * 3600000);
+  const etaAt = p => round(depMs + p.t * 3600000);
+  const dur = m => { const D = Math.floor(m / 1440); return `${D ? D + ' ' + t('d') + ' ' : ''}${Math.floor(m % 1440 / 60)} ${t('h')} ${pad(m % 60)} ${t('m')}`; };
+  // Set, Drift, leeway ở 4 ô có tiền tố p. Trả về null (không có gì), 'bad' hoặc {s, d, l, w}
+  function readCur(p) {
+    const e = ['S', 'D', 'L', 'W'].map(k => $(p + k)), [s, d, l, w] = e.map(x => +x.value), no = i => e[i].value === '';
+    if (e.some(x => x.validity.badInput) || ![s, w].every(v => v >= 0 && v <= 360) || !(d >= 0 && d <= 20) || !(l >= 0 && l <= 45) || d && no(0) || l && no(3)) return 'bad';
+    return d || l ? { s, d, l, w } : null;
+  }
+  let cur = null, curOn = false, curNo = 0; // curNo: waypoint đầu tiên không tới được vì dòng quá mạnh
+  // Giờ chạy tới từng waypoint (p.t), hướng lái và SOG từng chặng (p.hdg, p.sog)
+  function timing() {
+    cur = readCur('c'); curNo = 0; let T = 0;
+    $('curSum').textContent = t('cu_h') + ': ' + (cur === 'bad' ? '⚠' : cur ? [cur.d && `${pad(Math.round(cur.s) % 360, 3)}° ${cur.d} kn`, cur.l && `leeway ${cur.l}°`].filter(Boolean).join(', ') : t('cu_off'));
+    if (ok()) R.pts.forEach((p, i, l) => {
+      const q = l[i + 1]; p.hdg = p.sog = undefined; if (!cur) { p.t = p.cum / S.spd; return; } p.t = T; if (!q || cur === 'bad') return;
+      const a = [p, ...(p.gc && p.arc || []), q]; let h = 0; // chặng GC: course đổi dần nên tính từng đoạn nhỏ
+      a.slice(1).forEach((z, k) => { const x = Nav.drift(a.length > 2 ? Nav.rl(a[k].lat, a[k].lon, z.lat, z.lon).c : p.c, S.spd, cur.s, cur.d, cur.l, cur.w); if (!k && x) p.hdg = x.hdg; h += x ? p.nm / (a.length - 1) / x.sog : NaN; });
+      p.sog = p.nm / h; T += h; if (isNaN(h) && !curNo) curNo = i + 2;
+    });
+  }
+  const change = (now, was) => { const d = (Math.round(now * 10) - Math.round(was * 10)) / 10; return d ? t(d < 0 ? 'cu_less' : 'cu_more')(nf(Math.abs(d), 1)) : t('cu_same'); };
+  const shift = m => m ? `${dur(Math.abs(m))} ${t(m > 0 ? 'cu_late' : 'cu_early')}` : t('cu_same');
   function showDep() { const e = $('dep'); if (document.activeElement === e && !depAuto) return; e.value = new Date(depMs + Nav.tzOffset(zoneTz(), depMs) * 60000).toISOString().slice(0, 16); }
   function tick() { const n = Math.floor(Date.now() / 60000) * 60000; if (!depAuto || n === depMs) return; depMs = n; showDep(); renderEta(); renderWp(); }
 
@@ -209,22 +236,25 @@
   function renderEta() {
     const good = isFinite(depMs) && depMs; let h = '';
     $('depLine').textContent = good ? `UTC ${when(depMs, 'UTC')} · ${off(zoneTz(), depMs)}${depAuto ? ' · ' + t('auto') : ''}` : t('badDep');
-    $('pinEta').textContent = '—';
+    $('pinEta').textContent = '—'; timing();
     if (ok() && !spdOk()) h = `<div class="status err wide">${t('badSpd')}</div>`;
+    else if (ok() && (cur === 'bad' || curNo)) h = `<div class="status err wide">${cur === 'bad' ? t('cu_bad') : t('cu_no')(curNo)}</div>`;
     else if (ok() && good) {
-      const m = Math.round(R.total / S.spd * 60), e = etaAt(R.total), D = Math.floor(m / 1440);
-      h = kpi(t('dur'), `${D ? D + ' ' + t('d') + ' ' : ''}${Math.floor(m % 1440 / 60)} ${t('h')} ${pad(m % 60)} ${t('m')}`, true) + kpi(t('etaU'), when(e, 'UTC')) + kpi(t('etaL')(S.to.n), `${when(e, S.to.tz)}<br><small>${off(S.to.tz, e)}</small>`);
+      const end = R.pts[R.pts.length - 1], m = Math.round(end.t * 60), e = etaAt(end), m0 = Math.round(R.total / S.spd * 60);
+      h = kpi(t('dur'), dur(m), true) + kpi(t('etaU'), when(e, 'UTC')) + kpi(t('etaL')(S.to.n), `${when(e, S.to.tz)}<br><small>${off(S.to.tz, e)}</small>`);
+      if (cur) h += kpi(t('cu_sog'), `${nf(R.total / end.t, 1)} kn<br><small>${change(R.total / end.t, S.spd)}</small>`) + kpi(t('cu_hdg1'), `${deg1(R.pts[0].hdg)}<br><small>course ${deg1(R.pts[0].c)}</small>`) + kpi(t('cu_eta'), `${shift(m - m0)}<br><small>${t('cu_was')(when(round(depMs + R.total / S.spd * 3600000), 'UTC', false))}</small>`, true);
       $('pinEta').textContent = when(e, S.to.tz, false);
     }
     if (ok()) h += kpi(t('pass'), `<span style="font-size:15px;font-family:var(--sans)">${R.pass.length ? esc(R.pass.join(' → ')) : t('none')}</span>`, true);
     $('eta').innerHTML = h;
+    if (curOn !== !!cur) { curOn = !!cur; if (wide.matches) setTimeout(() => map.fit(), 80); } // PC: ô kết quả cao thêm làm bản đồ thấp đi, canh lại tuyến
   }
   let openRow = -1;
   function renderWp() {
     $('h-wp').textContent = ok() ? t('wpView')(R.pts.length) : t('wpNone'); $('wpReset').hidden = !(S.fromDirect || gcLegs().length || S.mid.some(x => x.kind === 'via' || x.direct));
     for (const id of ['wpAdd', 'wpPort', 'csvBtn', 'copyBtn', 'tapBtn']) $(id).disabled = !ok();
     if (!$('wpBox').open) return;
-    const good = spdOk() && depMs, L = ok() ? R.pts : [];
+    const good = spdOk() && depMs && cur !== 'bad', L = ok() ? R.pts : [];
     $('wpList').innerHTML = L.map((p, i) => {
       const last = i === L.length - 1, mine = p.kind === 'via' || p.kind === 'guide', nx = L.slice(i + 1).find(q => q.src >= 0), acts = [];
       if (p.kind !== 'port') acts.push(p.kind !== 'guide' && `<button data-a="edit">${t('edit')}</button>`);
@@ -232,7 +262,7 @@
       if (p.src >= 0 && !last) acts.push(`<button data-a="direct" aria-pressed="${!!(p.ref ? p.ref.direct : S.fromDirect)}">${esc(t('direct')(nx.label))}</button>`);
       if (!last) acts.push(`<span class="leg" role="group" aria-label="${t('leg')(i + 2)}"><span>${t('leg')(i + 2)}</span><button data-a="rl" aria-pressed="${!p.gc}">RL</button><button data-a="gc" aria-pressed="${!!p.gc}">GC</button></span>`);
       return `<li data-i="${i}" class="${mine ? 'me' : ''}"><span class="n">${i + 1}</span><span class="t">${esc(p.label)}</span><span class="d">${nf(p.cum, 1)}</span><span class="p">${Nav.pos(p.lat, p.lon)}</span>${acts.filter(Boolean).length ? `<button data-a="open" class="dots" aria-expanded="${openRow === i}" aria-label="${t('more')} ${i + 1}">⋯</button>` : ''}
-        <span class="c">${good ? (i ? 'ETA ' : 'ETD ') + when(etaAt(p.cum), 'UTC', false) + ' UTC' : ''}${last ? '' : `<br>→ ${p.gc ? 'GC ' : 'RL '}${deg1(p.c)}${p.gc ? ' … ' + deg1(p.c2) : ''} · ${nf(p.nm, 1)} NM`}${p.bad ? ` <span class="bad">${t('badWp')}</span>` : ''}</span>${openRow === i ? `<div class="a">${acts.filter(Boolean).join('')}</div>` : ''}</li>`;
+        <span class="c">${good && isFinite(p.t) ? (i ? 'ETA ' : 'ETD ') + when(etaAt(p), 'UTC', false) + ' UTC' : ''}${last ? '' : `<br>→ ${p.gc ? 'GC ' : 'RL '}${deg1(p.c)}${p.gc ? ' … ' + deg1(p.c2) : ''} · ${nf(p.nm, 1)} NM${good && p.sog ? `<br>${t('cu_st')} ${deg1(p.hdg)} · SOG ${nf(p.sog, 1)} kn` : ''}`}${p.bad ? ` <span class="bad">${t('badWp')}</span>` : ''}</span>${openRow === i ? `<div class="a">${acts.filter(Boolean).join('')}</div>` : ''}</li>`;
     }).join('');
   }
   const deg1 = v => pad((Math.round(v * 10) / 10 % 360).toFixed(1), 5) + '°';
@@ -420,6 +450,11 @@
   });
 
   /* ---------- Khoảng cách 2 điểm (nối thẳng, không tìm đường) ---------- */
+  // Vẽ các bước lời giải của steps.js
+  function working(x) {
+    const fr = s => esc(s).replace(/\{([^{}|]*)\|([^{}|]*)\}/g, '<span class="fr"><span>$1</span><span>$2</span></span>').replace(/ (−\u00a0[^\n]*?)(?= −\u00a0|\n|$)/g, ' <span class="tm">$1</span>'); // {tử|mẫu} → phân số; '−' + dấu cách cứng: số hạng đi liền dấu trừ khi xuống dòng
+    return x.map(s => `<h3>${esc(s.t)}</h3><p class="note" style="margin:0">${esc(s.note)}</p><ol>${s.s.map(r => `<li><b>${esc(r[0])}</b><div class="fx">${fr(r[1])}</div>${r[2] ? `<div class="su">= ${fr(r[2].replace(/^= /, ''))}</div>` : ''}<div class="re">${esc(r[3])}</div></li>`).join('')}</ol>`).join('');
+  }
   const PP = ['pAaD', 'pAaM', 'pAaH', 'pAoD', 'pAoM', 'pAoH', 'pBaD', 'pBaM', 'pBaH', 'pBoD', 'pBoM', 'pBoH'];
   function renderPp() {
     const v = ['pAa', 'pAo', 'pBa', 'pBo'].map((p, i) => readDeg(p + 'D', p + 'M', p + 'H', i % 2 ? 180 : 90)), deg = x => pad((Math.round(x * 10) / 10 % 360).toFixed(1), 5) + '°';
@@ -429,31 +464,56 @@
     $('ppOut').innerHTML = kpi(t('rl'), `${nf(l.nm, 1)} NM<br><small>${t('c')} ${deg(l.c)}</small>`) + kpi(t('gc'), `${nf(g.nm, 1)} NM<br><small>${g.approx ? t('anti') : `${t('c1')} ${deg(g.c1)}<br>${t('c2')} ${deg(g.c2)}`}</small>`);
     if (!$('ppHow').open) return;
     const x = Steps.steps(...v, lang === 'vi');
-    const fr = s => esc(s).replace(/\{([^{}|]*)\|([^{}|]*)\}/g, '<span class="fr"><span>$1</span><span>$2</span></span>').replace(/ (−\u00a0[^\n]*?)(?= −\u00a0|\n|$)/g, ' <span class="tm">$1</span>'); // {tử|mẫu} → phân số; '−' + dấu cách cứng: số hạng đi liền dấu trừ khi xuống dòng
-    $('ppSteps').innerHTML = x.map(s => `<h3>${esc(s.t)}</h3><p class="note" style="margin:0">${esc(s.note)}</p><ol>${s.s.map(r => `<li><b>${esc(r[0])}</b><div class="fx">${fr(r[1])}</div>${r[2] ? `<div class="su">= ${fr(r[2].replace(/^= /, ''))}</div>` : ''}<div class="re">${esc(r[3])}</div></li>`).join('')}</ol>`).join('') + (x.length > 1 ? `<p class="note">${t('pp_cmp')(...[x[0].d, l.nm, x[1].d, g.nm].map(k => nf(k, 1)))}</p>` : '');
+    $('ppSteps').innerHTML = working(x) + (x.length > 1 ? `<p class="note">${t('pp_cmp')(...[x[0].d, l.nm, x[1].d, g.nm].map(k => nf(k, 1)))}</p>` : '');
   }
   $('ppHow').addEventListener('toggle', renderPp);
   PP.forEach((id, i) => { const v = get('pp', [])[i]; if (v !== undefined) $(id).value = v; $(id).addEventListener('input', () => { say('ppMsg', '', ''); set('pp', PP.map(k => $(k).value)); renderPp(); }); });
   document.querySelectorAll('[data-pp]').forEach(b => b.addEventListener('click', () => gps('ppMsg', () => true, (la, lo) => { const p = 'p' + b.dataset.pp; putDeg(la, p + 'aD', p + 'aM', p + 'aH', 'N', 'S'); putDeg(lo, p + 'oD', p + 'oM', p + 'oH', 'E', 'W'); set('pp', PP.map(k => $(k).value)); renderPp(); })));
+
+  /* ---------- Tab Set & Drift ---------- */
+  const KA = ['kC', 'kV', 'kN', 'kS', 'kD', 'kL', 'kW'], KB = ['kAaD', 'kAaM', 'kAaH', 'kAoD', 'kAoM', 'kAoH', 'kBaD', 'kBaM', 'kBaH', 'kBoD', 'kBoM', 'kBoH', 'kHh', 'kHm'], KK = [...KA, ...KB];
+  let mode = 0, found = null;
+  function renderCur() {
+    [...$('cuMode').children].forEach((b, i) => b.setAttribute('aria-pressed', i === mode)); $('cuA').hidden = mode !== 0; $('cuB').hidden = mode !== 1; $('cuNote').textContent = t(mode ? 'cu_noteB' : 'cu_note'); found = null;
+    const msg = (k, c) => `<div class="status ${c} wide">${t(k)}</div>`, v = id => +$(id).value, full = l => l.every(id => $(id).value !== ''); let h, x = null, title, note;
+    if (!mode) {
+      const c = readCur('k'), C = v('kC'), V = v('kV'), N = v('kN'); title = 'cu_tA'; note = 'cu_nA';
+      if (!full(['kC', 'kV'])) h = msg('cu_fillA', 'info'); else if (!(V >= .1 && V <= 60)) h = msg('badSpd', 'err'); else if (!(C >= 0 && C <= 360) || !(N >= 0) || c === 'bad') h = msg(c === 'bad' ? 'cu_bad' : 'cu_badC', 'err'); else if (!c) h = msg('cu_fillA', 'info');
+      else if (!(x = Steps.current(C, V, N, c.s, c.d, c.l, c.w, lang === 'vi'))) h = msg('cu_no1', 'err');
+      else { h = kpi(t('cu_hdg'), deg1(x.hdg)) + kpi(t('cu_sog1'), `${nf(x.sog, 1)} kn<br><small>${change(x.sog, V)}</small>`); if (N) { const a = Math.round(x.t0 * 60), b = Math.round(x.t1 * 60); h += kpi(t('dur'), `${dur(b)}<br><small>${t('cu_t0')}: ${dur(a)}</small>`, true) + kpi(t('cu_eta'), shift(Math.round((x.t1 - x.t0) * 60)), true); } }
+    } else {
+      const p = ['kAa', 'kAo', 'kBa', 'kBo'].map((q, i) => readDeg(q + 'D', q + 'M', q + 'H', i % 2 ? 180 : 90)), H = v('kHh') + v('kHm') / 60; title = 'cu_tB'; note = 'cu_nB';
+      if (!full(['kAaD', 'kAoD', 'kBaD', 'kBoD']) || !H) h = msg('cu_fillB', 'info'); else if (p.some(isNaN)) h = msg('e_pos', 'err'); else if (!(v('kHh') >= 0 && v('kHm') >= 0 && v('kHm') < 60)) h = msg('cu_badH', 'err');
+      else { x = Steps.findDrift(...p, H, lang === 'vi'); if (!x.m) { h = msg('cu_zero', 'ok'); x = null; } else { h = kpi('Set', deg1(x.set)) + kpi('Drift', `${nf(x.drift, 1)} kn<br><small>${t('cu_d')} ${nf(x.m, 1)} NM</small>`); if (x.drift > 20) h += msg('cu_big', 'err'); else found = x; } }
+    }
+    $('cuOut').innerHTML = h; $('cuUse').hidden = !found; $('cuHow').hidden = !x; if (x) $('cuSteps').innerHTML = working([{ t: t(title), note: t(note), s: x.s }]);
+  }
+  KK.forEach((id, i) => { const v = get('cur', [])[i]; if (v !== undefined) $(id).value = v; $(id).addEventListener('input', () => { set('cur', KK.map(k => $(k).value)); renderCur(); }); });
+  [...$('cuMode').children].forEach((b, i) => b.addEventListener('click', () => { mode = i; renderCur(); }));
+  $('cuUse').addEventListener('click', () => { $('cS').value = +(Math.round(found.set * 10) / 10 % 360).toFixed(1); $('cD').value = +found.drift.toFixed(1); $('curBox').open = true; setTab(0); renderEta(); renderWp(); $('curBox').scrollIntoView({ block: 'center' }); });
+  // Set, Drift của tuyến: không lưu lại, vì dòng chảy và gió đổi theo chuyến
+  for (const k of ['cS', 'cD', 'cL', 'cW']) { $(k).value = ''; $(k).addEventListener('input', () => { renderEta(); renderWp(); }); }
+  $('curClr').addEventListener('click', () => { for (const k of ['cS', 'cD', 'cL', 'cW']) $(k).value = ''; renderEta(); renderWp(); });
 
   /* ---------- Xuất ---------- */
   async function copy(s, msg) {
     try { await navigator.clipboard.writeText(s); say(msg, 'ok', t('copied')); } catch (e) { // máy cũ hoặc trang không an toàn
       const a = document.createElement('textarea'); a.value = s; (document.querySelector('dialog[open]') || document.body).append(a); a.select(); const k = document.execCommand('copy'); a.remove(); say(msg, k ? 'ok' : 'err', t(k ? 'copied' : 'copyFail')); }
   }
+  const timed = () => spdOk() && depMs && cur !== 'bad' && !curNo;
   function head() {
     const h = [[t('from'), S.from.n + (S.from.c ? ', ' + S.from.c : '')], [t('to'), S.to.n + (S.to.c ? ', ' + S.to.c : '')], [t('dist') + ' (NM)', R.total]];
-    if (spdOk() && depMs) { const e = etaAt(R.total); h.push(['Speed (kn)', S.spd], ['ETD (UTC)', when(depMs, 'UTC')], ['ETA (UTC)', when(e, 'UTC')], [t('etaL')(S.to.n), when(e, S.to.tz) + ' ' + off(S.to.tz, e)]); }
+    if (timed()) { const e = etaAt(R.pts[R.pts.length - 1]); h.push(['Speed (kn)', S.spd], ...(cur ? [['Set / Drift', `${cur.s}° / ${cur.d} kn`], ['Leeway', cur.l ? `${cur.l}° (${t('cu_wind')}: ${cur.w}°)` : '0°']] : []), ['ETD (UTC)', when(depMs, 'UTC')], ['ETA (UTC)', when(e, 'UTC')], [t('etaL')(S.to.n), when(e, S.to.tz) + ' ' + off(S.to.tz, e)]); }
     return h;
   }
-  const rows = () => R.pts.map((p, i, l) => [i + 1, p.label, Nav.dm(p.lat, 'N', 'S'), Nav.dm(Nav.wrap(p.lon), 'E', 'W'), i < l.length - 1 ? (p.gc ? 'GC' : 'RL') : '', i < l.length - 1 ? p.c : '', i < l.length - 1 ? p.nm : '', p.cum, spdOk() && depMs ? when(etaAt(p.cum), 'UTC') : '']);
+  const rows = () => R.pts.map((p, i, l) => [i + 1, p.label, Nav.dm(p.lat, 'N', 'S'), Nav.dm(Nav.wrap(p.lon), 'E', 'W'), i < l.length - 1 ? (p.gc ? 'GC' : 'RL') : '', i < l.length - 1 ? p.c : '', i < l.length - 1 ? p.nm : '', p.cum, timed() ? when(etaAt(p), 'UTC') : '', ...(cur && timed() ? [i < l.length - 1 ? p.hdg : '', i < l.length - 1 ? p.sog : ''] : [])]);
   function csv() {
     const dec = (1.5).toLocaleString(navigator.language).charAt(1) === ',' ? ',' : '.', sep = dec === ',' ? ';' : ','; // Excel bản Việt: số dùng dấu phẩy, cột ngăn bằng ;
     const c = v => typeof v === 'number' ? String(Number.isInteger(v) ? v : v.toFixed(1)).replace('.', dec) : '"' + (/^[=+\-@]/.test(v) ? "'" : '') + String(v).replace(/"/g, '""') + '"';
-    return '\ufeff' + [...head(), [], [t('x_no'), t('name'), 'Latitude', 'Longitude', 'GC/RL', 'Course', t('x_leg'), t('x_cum'), 'ETA (UTC)'], ...rows(), [], [t('x_end')]].map(r => r.map(c).join(sep)).join('\r\n') + '\r\n';
+    return '\ufeff' + [...head(), [], [t('x_no'), t('name'), 'Latitude', 'Longitude', 'GC/RL', 'Course', t('x_leg'), t('x_cum'), 'ETA (UTC)', ...(cur && timed() ? [t('cu_hdg'), 'SOG (kn)'] : [])], ...rows(), [], [t('x_end')]].map(r => r.map(c).join(sep)).join('\r\n') + '\r\n';
   }
   function plain() {
-    return [...head().map(([k, v]) => `${k}: ${typeof v === 'number' ? +v.toFixed(1) : v}`), '', ...rows().map(r => `${r[0]}. ${r[1]} | ${r[2]} ${r[3]}${r[4] === '' ? '' : ` | ${r[4]} ${pad(r[5].toFixed(1), 5)}° ${r[6].toFixed(1)} NM`} | ${r[7].toFixed(1)} NM${r[8] ? ' | ' + r[8] + ' UTC' : ''}`), '', t('x_end')].join('\n');
+    return [...head().map(([k, v]) => `${k}: ${typeof v === 'number' ? +v.toFixed(1) : v}`), '', ...rows().map(r => `${r[0]}. ${r[1]} | ${r[2]} ${r[3]}${r[4] === '' ? '' : ` | ${r[4]} ${pad(r[5].toFixed(1), 5)}° ${r[6].toFixed(1)} NM`} | ${r[7].toFixed(1)} NM${r[8] ? ' | ' + r[8] + ' UTC' : ''}${r[9] ? ` | ${t('cu_st')} ${deg1(r[9])} SOG ${r[10].toFixed(1)} kn` : ''}`), '', t('x_end')].join('\n');
   }
   $('csvBtn').addEventListener('click', async () => {
     const name = `DistCal_${fold(S.from.n)}_${fold(S.to.n)}.csv`.replace(/ /g, '-'), f = new File([csv()], name, { type: 'text/csv' });
@@ -493,13 +553,13 @@
     document.documentElement.lang = lang; $('langBtn').textContent = lang === 'vi' ? 'EN' : 'VI';
     for (const e of document.querySelectorAll('[data-i18n]')) { const v = t(e.dataset.i18n); if (e.dataset.i18n === 'inst_body') e.innerHTML = v; else e.textContent = v; }
     $('zone').innerHTML = [['dev', 'z_dev'], ['utc', 'z_utc'], ['port', 'z_port']].map(([v, k]) => `<option value="${v}">${t(k)}</option>`).join(''); $('zone').value = zone;
-    $('wpFind').hidden = true; tapMode(false); say('wpMsg', 'info', ''); buildRows(); renderOpts(); renderMine(); renderPp(); if (ok()) extra(); render();
+    $('wpFind').hidden = true; tapMode(false); say('wpMsg', 'info', ''); buildRows(); renderOpts(); renderMine(); renderPp(); renderCur(); if (ok()) extra(); render();
   }
   $('langBtn').addEventListener('click', () => { lang = lang === 'vi' ? 'en' : 'vi'; try { localStorage.setItem('dist_lang', lang); } catch (e) {} applyLang(); if (!$('userCount').hidden) showUserCount(); });
-  const TABS = [$('tabRoute'), $('tabPp')];
-  function setTab(i, focus) { document.body.classList.toggle('pp', i === 1); $('solo').hidden = i !== 1; TABS.forEach((b, k) => { b.setAttribute('aria-selected', k === i); b.tabIndex = k === i ? 0 : -1; }); if (focus) TABS[i].focus(); scrollTo(0, 0); }
-  TABS.forEach((b, i) => { b.addEventListener('click', () => setTab(i)); b.addEventListener('keydown', e => { if (/^Arrow(Left|Right)$/.test(e.key)) setTab(1 - i, true); }); });
-  setTab(0); $('ppHow').open = matchMedia('(min-width:900px)').matches; // màn rộng có chỗ bên phải nên mở sẵn lời giải
+  const TABS = [$('tabRoute'), $('tabPp'), $('tabCur')];
+  function setTab(i, focus) { document.body.classList.toggle('pp', i > 0); $('solo').hidden = i !== 1; $('cur').hidden = i !== 2; TABS.forEach((b, k) => { b.setAttribute('aria-selected', k === i); b.tabIndex = k === i ? 0 : -1; }); if (focus) TABS[i].focus(); scrollTo(0, 0); }
+  TABS.forEach((b, i) => { b.addEventListener('click', () => setTab(i)); b.addEventListener('keydown', e => { if (/^Arrow(Left|Right)$/.test(e.key)) setTab((i + (e.key === 'ArrowRight' ? 1 : 2)) % 3, true); }); });
+  setTab(0); $('ppHow').open = $('cuHow').open = matchMedia('(min-width:900px)').matches; // màn rộng có chỗ bên phải nên mở sẵn lời giải
   const updatePin = () => { $('pin').hidden = document.querySelector('header').getBoundingClientRect().bottom >= 0; };
   addEventListener('scroll', updatePin, { passive: true }); addEventListener('resize', updatePin); updatePin();
   $('pinName').addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
@@ -509,7 +569,7 @@
 
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     navigator.serviceWorker.register('sw.js').catch(() => {});
-    const APP_VER = 'dist-v8'; // luôn tăng cùng VERSION trong sw.js và ?v= trong index.html
+    const APP_VER = 'dist-v9'; // luôn tăng cùng VERSION trong sw.js và ?v= trong index.html
     const checkUpdate = async () => {
       if (!navigator.onLine || document.hidden) return;
       try { const v = ((await (await fetch('sw.js?t=' + Date.now(), { cache: 'no-store' })).text()).match(/VERSION = '([^']+)'/) || [])[1]; if (v && v !== APP_VER) $('updBar').hidden = false; } catch (e) {} // mạng lỗi: lần sau kiểm tra lại

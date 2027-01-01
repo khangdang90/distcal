@@ -59,6 +59,33 @@
       [T('Course đầu và cuối', 'Initial and final course'), 'tan α₁ = {cos U₂ · sin λ|cos U₁ · sin U₂ − sin U₁ · cos U₂ · cos λ}\ntan α₂ = {cos U₁ · sin λ|−sin U₁ · cos U₂ + cos U₁ · sin U₂ · cos λ}', T('Chọn góc phần tư theo dấu của tử và mẫu (hàm atan2)', 'Quadrant from the signs of numerator and denominator (atan2)'), `C₁ = ${crs(v.c1)};  C₂ = ${crs(v.c2)}`]);
     return [b, a, c];
   }
-  root.Steps = { steps };
+  // Ảnh hưởng của Set, Drift, leeway lên một chặng: course c, speed v, quãng đường nm. Trả về null khi không giữ được course
+  function current(c, v, nm, s, d, lee, w, vi) {
+    const T = (a, b) => vi ? a : b, x = Nav.drift(c, v, s, d, lee, w); if (!x) return null;
+    const u = v => String(+v.toFixed(4)), th = Nav.wrap(s - c), t0 = nm / v, t1 = nm / x.sog, r = [
+      [T('Góc giữa Set và course', 'Angle between Set and course'), 'θ = Set − C', `${u(s)}° − ${u(c)}°${Math.abs(s - c) > 180 ? (s > c ? ' − 360°' : ' + 360°') : ''}`, `θ = ${n(th, 4)}°`],
+      [T('Góc bù dòng', 'Current correction angle'), 'sin α = {Drift · sin θ|V}', `{${u(d)} · sin ${p(+th.toFixed(4), 4).replace(/\.?0+(?=\)?$)/, '')}°|${u(v)}} = ${n(d * sin(th) / v, 4)}`, `α = ${n(x.a, 4)}°`],
+      [T('Hướng đi trong nước', 'Water track'), 'WT = C − α', `${u(c)}° − ${g(x.a)}`, `WT = ${crs(x.trk)}`],
+      [T('Tốc độ so với đáy', 'Speed over ground'), 'SOG = V · cos α + Drift · cos θ', `${u(v)} · cos ${g(x.a)} + ${u(d)} · cos ${p(+th.toFixed(4), 4).replace(/\.?0+(?=\)?$)/, '')}°`, `SOG = ${n(x.sog, 2)} kn`]];
+    r.push(lee ? [T('Hướng lái (bù thêm gió)', 'Course to steer (wind allowed for)'), x.side < 0 ? T('Gió từ mạn trái: HL = WT − leeway', 'Wind on the port side: CTS = WT − leeway') : x.side ? T('Gió từ mạn phải: HL = WT + leeway', 'Wind on the starboard side: CTS = WT + leeway') : T('Gió đúng mũi hoặc lái: HL = WT', 'Wind dead ahead or astern: CTS = WT'), `${n(x.trk, 1)}°${x.side ? (x.side < 0 ? ' − ' : ' + ') + u(lee) + '°' : ''}`, `${T('HL', 'CTS')} = ${crs(x.hdg)}`]
+      : [T('Hướng lái', 'Course to steer'), T('Không có leeway: HL = WT', 'No leeway: CTS = WT'), '', `${T('HL', 'CTS')} = ${crs(x.hdg)}`]);
+    r.push([T('Tốc độ thay đổi', 'Change of speed'), 'ΔV = SOG − V', `${n(x.sog, 4)} − ${u(v)}`, `ΔV = ${n(x.sog - v, 2)} kn`]);
+    if (nm > 0) r.push([T('Thời gian chạy', 'Steaming time'), 'T₀ = {d|V};  T = {d|SOG}', `{${u(nm)}|${u(v)}};  {${u(nm)}|${n(x.sog, 4)}}`, `T₀ = ${n(t0, 4)} h;  T = ${n(t1, 4)} h`],
+      [T('ETA thay đổi', 'Change of ETA'), 'ΔT = T − T₀', `${n(t1, 4)} − ${n(t0, 4)}`, `ΔT = ${n(t1 - t0, 4)} h = ${n((t1 - t0) * 60, 1)} min`]);
+    return Object.assign(x, { t0, t1, s: r });
+  }
+  // Tìm Set và Drift từ vị trí dự đoán (DR) và vị trí thật (fix) cùng lúc, sau h giờ chạy. Vĩ độ trung bình, 1′ = 1 NM: đủ cho quãng dạt ngắn
+  function findDrift(f1, l1, f2, l2, h, vi) {
+    const T = (a, b) => vi ? a : b, y = (f2 - f1) * 60, dl = Nav.wrap(l2 - l1) * 60, fm = (f1 + f2) / 2, e = dl * cos(fm), m = Math.hypot(y, e); if (m < 1e-3) return { set: 0, drift: 0, m: 0, s: [] };
+    const A = Math.atan2(Math.abs(e), Math.abs(y)) / R, set = Nav.norm360(Math.atan2(e, y) / R), q = (y < 0 ? 'S' : 'N') + ' ' + n(A, 4) + '° ' + (e < 0 ? 'W' : 'E');
+    return { set, drift: m / h, m, s: [
+      [T('Hiệu vĩ độ', 'Difference of latitude'), 'DLat = (φ₂ − φ₁) · 60', `(${p(f2, 4)}° − ${p(f1, 4)}°) · 60`, `DLat = ${n(y, 4)}′ (${y < 0 ? 'S' : 'N'})`],
+      [T('Hiệu kinh độ', 'Difference of longitude'), 'DLong = (λ₂ − λ₁) · 60', `(${p(l2, 4)}° − ${p(l1, 4)}°${Math.abs(l2 - l1) > 180 ? (l2 > l1 ? ' − 360°' : ' + 360°') : ''}) · 60`, `DLong = ${n(dl, 4)}′ (${dl < 0 ? 'W' : 'E'})`],
+      [T('Khoảng đông tây (departure)', 'Departure'), 'φm = {φ₁ + φ₂|2};  Dep = DLong · cos φm', `${p(dl, 4)} · cos ${g(fm)}`, `Dep = ${n(e, 4)} NM`],
+      ['Set', T('tan A = {Dep|DLat}  (bỏ dấu, A đặt theo góc phần tư)', 'tan A = {Dep|DLat}  (signs dropped, A named by quadrant)'), Math.abs(y) < 1e-9 ? '' : `{${n(Math.abs(e), 4)}|${n(Math.abs(y), 4)}} = ${n(Math.abs(e / y), 4)}`, `A = ${q}  →  Set = ${crs(set)}`],
+      [T('Quãng dạt', 'Distance of drift'), 'd = √(DLat² + Dep²)', `√(${p(y, 4)}² + ${p(e, 4)}²)`, `d = ${n(m, 4)} NM`],
+      ['Drift', 'Drift = {d|t}', `{${n(m, 4)}|${n(h, 4)}}`, `Drift = ${n(m / h, 2)} kn`]] };
+  }
+  root.Steps = { current, findDrift, steps };
   if (typeof module !== 'undefined') module.exports = root.Steps;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
