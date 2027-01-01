@@ -2,7 +2,7 @@
 (function (root) {
   'use strict';
   const req = f => require(f), Nav = root.Nav || req('./nav.js'), Land = root.Land && root.Land.landNM ? root.Land : req('./land-test.js');
-  const CANAL = { suez: 1, panama: 1, kiel: 1, corinth: 1 }, TOL = 4; // TOL: lệch tối đa (NM) khi bỏ bớt điểm
+  const CANAL = { suez: 1, panama: 1, kiel: 1, corinth: 1 }, TOL = 4; // TOL: lệch tối đa (NM) khi bỏ bớt điểm; tuyến dài cho lệch tới 12 NM để danh sách waypoint không quá dài
   // Lưới biển hở 1° (grid.js): nút số N + hàng×360 + cột; 8 hướng, chiều ngược lấy từ nút bên kia
   const DIR = [[0, 1], [1, 0], [1, 1], [1, -1], [1, 2], [2, 1], [2, -1], [1, -2]];
   let X, N, head, next, to, wt, river, passOf, at, G, gw, back;
@@ -76,12 +76,14 @@
     const k = 3437.75 * Math.cos(p.lat * Nav.D), q = z => Nav.mp(z.lat), ax = 0, ay = 0, bx = Nav.wrap(b.lon - a.lon) * Nav.D, by = q(b) - q(a), px = Nav.wrap(p.lon - a.lon) * Nav.D, py = q(p) - q(a), L = bx * bx + by * by;
     const t = L ? Math.max(0, Math.min(1, (px * bx + py * by) / L)) : 0; return Math.hypot(px - ax - t * bx, py - ay - t * by) * k;
   }
+  // Khung quanh Suez, Panama Canal: giữ sát trục kênh (1 NM), và để ghi tên waypoint
+  const canalAt = p => { const lo = Nav.wrap(p.lon); return p.lat > 29.93 && p.lat < 31.27 && lo > 32.25 && lo < 32.65 ? 'Suez Canal' : p.lat > 8.9 && p.lat < 9.38 && lo > -80 && lo < -79.5 ? 'Panama Canal' : ''; };
   // Bỏ bớt điểm: mỗi lần đi thẳng xa nhất mà không lệch quá TOL và không cắt thêm đất
-  function thin(p) {
+  function thin(p, tol) {
     const o = [p[0]], l = [0]; for (let i = 1; i < p.length; i++) l.push(l[i - 1] + land(p[i - 1], p[i]));
     for (let i = 0; i < p.length - 1;) {
       let j = i + 1;
-      for (let k = i + 2; k < p.length; k++) { let m = 0; for (let t = i + 1; t < k && m <= TOL; t++) m = Math.max(m, off(p[t], p[i], p[k])); if (m > TOL) { if (k > i + 6 && m > 4 * TOL) break; continue; } if (land(p[i], p[k]) <= l[k] - l[i] + 1e-6) j = k; if (k - i > 160) break; }
+      for (let k = i + 2; k < p.length; k++) { let m = 0; for (let t = i + 1; t < k && m <= tol; t++) m = Math.max(m, off(p[t], p[i], p[k]) * (canalAt(p[t]) ? tol : 1)); if (m > tol) { if (k > i + 6 && m > 4 * tol) break; continue; } if (land(p[i], p[k]) <= l[k] - l[i] + 1e-6) j = k; if (k - i > 160) break; }
       o.push(p[j]); i = j;
     }
     return o;
@@ -116,7 +118,7 @@
     if (clean && (!r || d <= r.cost)) return { pts: [a, b], passes: [], river: 0 };
     if (!r) return { fail: 'path' };
     let p = r.path; if (nm(a, p[0]) > .05) p = [a, ...p]; else p[0] = a; if (nm(b, p[p.length - 1]) > .05) p = [...p, b]; else p[p.length - 1] = b;
-    return { pts: thin(ocean(p)), passes: [...new Set(r.passes)], river: r.river.reduce((x, y) => x + y, 0) };
+    return { pts: thin(ocean(p), Math.max(TOL, Math.min(12, d / 500))), passes: [...new Set(r.passes)], river: r.river.reduce((x, y) => x + y, 0) };
   }
   // Điểm trên mạng biển gần một cảng giữa (để đi ngang qua, không vào cảng)
   function offing(p) {
@@ -148,17 +150,22 @@
   function straitAt(la, lo) { const M = root.MARKS || req('./marks.js'); for (const [n, r] of M.poly) if (inPoly(r, la, Nav.wrap(lo))) return n; return ''; }
   // → {name, nm, dir, type} hoặc null. Ưu tiên: eo biển → mũi đất → đảo, hải đăng
   function nameAt(p) {
+    const canal = canalAt(p); if (canal) return { name: canal, nm: 0, dir: '', type: 's' };
     const M = root.MARKS || req('./marks.js'), best = {};
-    for (const m of M.m) { const dy = Math.abs(m[2] - p.lat); if (dy > .55) continue; const dx = Math.abs(Nav.wrap(m[3] - p.lon)) * Math.cos(p.lat * Nav.D); if (dx > .55) continue; const d = Nav.rl(m[2], m[3], p.lat, p.lon), k = m[0]; if (d.nm <= (k === 's' ? 8 : RANGE) && !(best[k] && best[k].nm <= d.nm) && Land.landNM(p.lat, p.lon, m[2], m[3]) < 2) best[k] = { name: m[1], nm: d.nm, dir: C8[Math.round(d.c / 45) % 8], type: k }; }
+    for (const m of M.m) { const dy = Math.abs(m[2] - p.lat); if (dy > 1.01) continue; const dx = Math.abs(Nav.wrap(m[3] - p.lon)) * Math.cos(p.lat * Nav.D); if (dx > 1.01) continue; const d = Nav.rl(m[2], m[3], p.lat, p.lon), k = m[0]; if (d.nm <= (k === 's' ? 8 : k === 'c' ? 60 : RANGE) && !(best[k] && best[k].nm <= d.nm) && Land.landNM(p.lat, p.lon, m[2], m[3]) < 2) best[k] = { name: m[1], nm: d.nm, dir: C8[Math.round(d.c / 45) % 8], type: k }; }
     const s = best.s || (n => n ? { name: n, nm: 0, dir: '', type: 's' } : null)(straitAt(p.lat, p.lon)); if (s) return s;
-    return best.c || (best.i && best.l ? (best.i.nm <= best.l.nm ? best.i : best.l) : best.i || best.l) || null;
+    const far = best.c && best.c.nm > RANGE; // mũi đất cách 30–60 NM chỉ dùng khi gần đó không có gì khác
+    return (!far && best.c) || (best.i && best.l ? (best.i.nm <= best.l.nm ? best.i : best.l) : best.i || best.l) || best.c || null;
   }
-  // Các kênh, eo biển tuyến đi qua, theo thứ tự. passes: nhãn lấy từ mạng tuyến (plan().passes)
-  const PASS = { suez: ['Suez Canal', 30.5, 32.35], panama: ['Panama Canal', 9.1, -79.7], gibraltar: ['Strait of Gibraltar', 35.95, -5.5], dover: ['Dover Strait', 51, 1.45], kiel: ['Kiel Canal', 54.2, 9.6], corinth: ['Corinth Canal', 37.93, 22.98], bering: ['Bering Strait', 65.9, -169], magellan: ['Strait of Magellan', -53.5, -70.8] };
+  // Các kênh, eo biển tuyến đi qua, theo thứ tự. Kênh đào lấy từ nhãn mạng tuyến (plan().passes); GATE: [tên, lat, lon, cách tối đa (độ)], toạ độ gần đúng
+  const PASS = { suez: ['Suez Canal', 30.5, 32.35], panama: ['Panama Canal', 9.1, -79.7], kiel: ['Kiel Canal', 54.2, 9.6], corinth: ['Corinth Canal', 37.93, 22.98] };
+  const GATE = [['Strait of Gibraltar', 35.95, -5.5, .25], ['Dover Strait', 51, 1.45, .3], ['Strait of Hormuz', 26.5, 56.5, .4], ['Sunda Strait', -5.95, 105.75, .25], ['Lombok Strait', -8.6, 115.8, .3], ['Bering Strait', 65.8, -169, 1], ['Bab el Mandeb', 12.6, 43.35, .3], ['Strait of Magellan', -53.5, -70.8, .8]];
   function straits(pts, passes) {
     const o = [], ps = (passes || []).filter(p => PASS[p]).map(p => ({ n: PASS[p][0], la: PASS[p][1], lo: PASS[p][2], d: 1e9, k: 0 })); let c = 0;
+    const add = n => { if (n && n !== 'Estrecho de Magellanes' && !o.some(x => x.n === n)) o.push({ n, k: c }); };
     for (let i = 0; i + 1 < pts.length; i++) { const a = pts[i], b = pts[i + 1], n = Math.max(1, Math.ceil(a.nm / 8)), q1 = Nav.mp(a.lat), q2 = Nav.mp(b.lat), d = Nav.wrap(b.lon - a.lon);
-      for (let k = 0; k <= n; k++, c++) { const la = Nav.mpInv(q1 + (q2 - q1) * k / n), lo = a.lon + d * k / n, s = straitAt(la, lo); if (s && s !== 'Estrecho de Magellanes' && !o.some(x => x.n === s)) o.push({ n: s, k: c });
+      for (let k = 0; k <= n; k++, c++) { const la = Nav.mpInv(q1 + (q2 - q1) * k / n), lo = a.lon + d * k / n; add(straitAt(la, lo));
+        for (const g of GATE) if (Math.hypot(la - g[1], Nav.wrap(lo - g[2]) * Math.cos(la * Nav.D)) < g[3]) add(g[0]);
         for (const p of ps) { const e = Math.hypot(la - p.la, Nav.wrap(lo - p.lo)); if (e < p.d) { p.d = e; p.k = c; } } } }
     return o.concat(ps).sort((x, y) => x.k - y.k).map(x => x.n);
   }

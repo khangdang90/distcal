@@ -224,8 +224,9 @@
   body:is(.t1,.t2,.t3):not(.night) .tabs button:is([aria-selected="true"],[aria-pressed="true"]){color:var(--pill-fg)}
   /* nền sáng: báo vượt giới hạn bằng ô đỏ chữ trắng, không lẫn với chữ đỏ rượu */
   body:is(.t2,.t3):not(.night) :is(.kpi .s .over,#pin .pk span.bad){background:var(--err);color:#fff;border-radius:6px;padding:0 5px}
-  .applink{display:block;margin:0 0 18px;padding:12px 16px;border:1px solid var(--line,rgba(255,255,255,.24));border-radius:18px;background:var(--btn,linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.07)));color:var(--fg);text-decoration:none;letter-spacing:0;line-height:1.4}
-  .applink b{display:block;font-size:16px} .applink:active{opacity:.65} body.night .applink{background:#120000;border-color:#4a0d0d}
+  #apps{border:solid var(--line,rgba(255,255,255,.24));border-width:1px 0;margin:8px 0 18px;padding:18px 0} #apps h2{margin:0 0 12px;font-size:15px;color:var(--fg)} body.night #apps{border-color:#4a0d0d}
+  #apps a{display:block;padding:12px 16px;border:1px solid var(--line,rgba(255,255,255,.24));border-radius:18px;background:var(--btn,linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.07)));color:var(--fg);text-decoration:none;letter-spacing:0;line-height:1.4}
+  #apps a + a{margin-top:10px} #apps b{display:block;font-size:16px} #apps a:active{opacity:.65} body.night #apps a{background:#120000;border-color:#4a0d0d}
   #sheetEdit{margin-top:12px;font-size:14px} #sheetEdit[hidden]{display:none}
   #themes{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:6px 0 10px}
   #themes button{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;font-size:14px}
@@ -246,18 +247,27 @@
   main section.card{min-width:0}
   @media (min-width:900px){ main{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start;max-width:1320px} .col{display:grid;gap:16px;min-width:0} .col.right{position:sticky;top:16px} #map{height:min(56vh,620px)!important} #pin{display:none!important} }
   .card,.card .suggest{overflow:visible} #c-port{position:relative;z-index:4}
-  .prow{display:flex;gap:8px;align-items:flex-end} .prow .suggest{flex:1;min-width:0} .prow input{width:100%;font-family:var(--sans);text-overflow:ellipsis} .prow + .prow,.pmid{margin-top:8px}
+  .prow{display:flex;gap:8px;align-items:flex-end} .prow .suggest{flex:1;min-width:0} .prow input{width:100%;font-family:var(--sans);text-overflow:ellipsis} .prow + .prow,.pmid,.pmid + .prow{margin-top:8px}
   .prow button{min-width:44px;padding:8px;justify-content:center;display:inline-flex;align-items:center}
   .pmid{display:flex;gap:8px;align-items:center;flex-wrap:wrap} .pmid button{font-size:14px}
   .sug{max-height:min(330px,46vh);overflow:auto;overscroll-behavior:contain;z-index:9!important} .sug small{overflow:hidden;text-overflow:ellipsis;text-align:right} .sug span{min-width:0;overflow:hidden;text-overflow:ellipsis} .sug .h{min-height:30px;font-size:12.5px;color:var(--fg2);cursor:default} .sug .h button{min-height:30px;padding:2px 12px;font-size:12.5px} .sug .mine::before{content:'★';color:var(--accent-tx,var(--accent));margin-right:-4px} .sug .add{color:var(--accent-tx,var(--accent));font-weight:600}
   .total{margin-top:14px;padding:12px 14px;border-radius:18px;background:var(--in,#0a1124);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)} body.night .total{background:#120000;box-shadow:none}
   .total .v{font-family:var(--mono);font-size:38px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--accent-tx,var(--accent))} .total .v small{font-size:18px;color:var(--fg2);font-weight:600}
   .total .s{font-size:13.5px;color:var(--fg2);margin-top:4px} .total.err .v{font-size:16px;font-family:var(--sans);color:var(--err);line-height:1.4}
+    .total .v,#pinNm{word-spacing:-.3em} .total .v small{margin-left:.2em;word-spacing:0}
+  #tabs{max-width:620px;margin:0 auto;padding:0 16px} #tabs{flex-wrap:nowrap} #tabs button{flex:1 1 auto;min-height:48px;padding:8px 6px;font-family:var(--sans);font-size:15px;white-space:nowrap} #tabs [aria-selected="true"]{background:var(--pri,var(--accent));color:var(--accent-fg);border-color:rgba(255,255,255,.45);font-weight:700} body.night #tabs [aria-selected="true"]{background:var(--accent);border-color:var(--accent)}
+  body.pp .col,body.pp #pin{display:none!important}
+  #solo{display:grid;gap:16px;min-width:0} @media (min-width:900px){ #solo{grid-column:1/-1;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start} }
+  .pph{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px} #ppOut small{font-size:14px;color:var(--fg2)}
+  #ppHow summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600;color:var(--accent-tx,var(--accent))} #ppHow summary::before{content:'▸';margin-right:8px} #ppHow[open] summary::before{content:'▾'}
+  #ppSteps h3{font-size:16px;margin:20px 0 4px} #ppSteps ol{margin:8px 0 0;padding:0;list-style:none;counter-reset:s} #ppSteps li{counter-increment:s;padding:10px 0;border-bottom:1px solid var(--border)} #ppSteps li>b::before{content:counter(s) '. '}
+  #ppSteps li div{font-family:var(--mono);font-size:13.5px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:4px} #ppSteps .fx{color:var(--accent-tx,var(--accent))} #ppSteps .su{color:var(--fg2)} #ppSteps .re{font-weight:700;font-size:15px}
   .alts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px} .alts button{font-size:13.5px;min-height:40px;padding:6px 14px}
   .eta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px} .eta .kpi .v{font-size:19px;overflow-wrap:anywhere} .eta .wide{grid-column:span 2}
   #map{display:block;width:100%;height:330px;border-radius:16px;cursor:grab} #map.tap{cursor:crosshair;outline:2px solid var(--accent)} .mapbar{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px} .mapbar button{min-width:44px;padding:8px 14px} .mapbar button[aria-pressed="true"]{background:var(--pri,var(--accent));color:var(--accent-fg);font-weight:700}
   #wpList{list-style:none;margin:10px 0 0;padding:0} #wpList li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:2px 8px;padding:10px 0;border-bottom:1px solid var(--border)} #wpList .n{font-family:var(--mono);color:var(--fg2)} #wpList .t{font-weight:600;overflow-wrap:anywhere} #wpList .me .t::after{content:' ●';color:var(--accent-tx,var(--accent))}
-  #wpList .p,#wpList .c{font-family:var(--mono);font-size:13.5px;color:var(--fg2);font-variant-numeric:tabular-nums} #wpList .p{grid-column:2} #wpList .c{grid-column:2/4} #wpList .d{font-family:var(--mono);text-align:right} #wpList .bad{color:var(--err);font-weight:600}
+  #wpList .p,#wpList .c{font-family:var(--mono);font-size:13.5px;color:var(--fg2);font-variant-numeric:tabular-nums} #wpList .p{grid-column:2} #wpList .c{grid-column:2} #wpList .d{font-family:var(--mono);text-align:right} #wpList .bad{color:var(--err);font-weight:600}
+  #wpList .dots{grid-column:3;grid-row:2/4;align-self:start;min-height:36px;min-width:44px;padding:0 10px;justify-self:end} #wpList .c{line-height:1.5}
   #wpList .a{grid-column:2/4;display:flex;flex-wrap:wrap;gap:6px;margin-top:6px} #wpList .a button{min-height:40px;padding:4px 12px;font-size:13.5px} #wpList .a button[aria-pressed="true"]{background:var(--pri,var(--accent));color:var(--accent-fg);font-weight:700}
   .chk{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;color:var(--fg);font-size:15px;margin:0}
   .mine{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--border)} .mine div{flex:1;min-width:0;overflow-wrap:anywhere} .mine small{display:block;color:var(--fg2);font-family:var(--mono)}
@@ -399,7 +409,8 @@ if (GOOGLE_CLIENT_ID && !gateAuthed()) {
   <div class="pk"><i>Course</i><span id="pinC">—</span></div>
   <div class="pk" style="grid-column:span 2"><i id="pinL">ETA</i><span id="pinEta">—</span></div>
 </div>
-<main>
+<div class="seg" id="tabs" role="tablist"><button id="tabRoute" role="tab" aria-selected="true" aria-controls="route" data-i18n="tab_route"></button><button id="tabPp" role="tab" aria-selected="false" aria-controls="solo" data-i18n="tab_pp"></button></div>
+<main id="route">
  <div class="col left">
   <section class="card" id="c-port" aria-labelledby="h-port">
     <h2 id="h-port" data-i18n="h_port"></h2>
@@ -455,9 +466,47 @@ if (GOOGLE_CLIENT_ID && !gateAuthed()) {
     <details class="more inst"><summary><h2 id="h-inst" data-i18n="h_inst"></h2></summary><div class="install" data-i18n="inst_body"></div></details>
   </section>
  </div>
+ <div id="solo" role="tabpanel" aria-labelledby="tabPp" hidden>
+  <section class="card" aria-labelledby="h-pp">
+    <h2 id="h-pp" data-i18n="h_pp"></h2>
+    <p class="note" style="margin:0" data-i18n="solo_note"></p>
+      <div class="pph"><b data-i18n="pp_a"></b><button type="button" class="icon" data-pp="A"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7"/></svg><span data-i18n="gps"></span></button></div>
+      <div class="row">
+        <div class="field"><label for="pAaD">Latitude °</label><input id="pAaD" class="w-deg" type="number" inputmode="decimal" min="0" max="90"></div>
+        <div class="field"><label for="pAaM" data-i18n="min"></label><input id="pAaM" class="w-min" type="number" inputmode="decimal" min="0" max="59.99" step="0.1"></div>
+        <div class="field"><label for="pAaH">N/S</label><select id="pAaH" class="w-hem"><option>N</option><option>S</option></select></div>
+      </div>
+      <div class="row">
+        <div class="field"><label for="pAoD">Longitude °</label><input id="pAoD" class="w-deg" type="number" inputmode="decimal" min="0" max="180"></div>
+        <div class="field"><label for="pAoM" data-i18n="min"></label><input id="pAoM" class="w-min" type="number" inputmode="decimal" min="0" max="59.99" step="0.1"></div>
+        <div class="field"><label for="pAoH">E/W</label><select id="pAoH" class="w-hem"><option>E</option><option>W</option></select></div>
+      </div>
+      <div class="pph"><b data-i18n="pp_b"></b><button type="button" class="icon" data-pp="B"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7"/></svg><span data-i18n="gps"></span></button></div>
+      <div class="row">
+        <div class="field"><label for="pBaD">Latitude °</label><input id="pBaD" class="w-deg" type="number" inputmode="decimal" min="0" max="90"></div>
+        <div class="field"><label for="pBaM" data-i18n="min"></label><input id="pBaM" class="w-min" type="number" inputmode="decimal" min="0" max="59.99" step="0.1"></div>
+        <div class="field"><label for="pBaH">N/S</label><select id="pBaH" class="w-hem"><option>N</option><option>S</option></select></div>
+      </div>
+      <div class="row">
+        <div class="field"><label for="pBoD">Longitude °</label><input id="pBoD" class="w-deg" type="number" inputmode="decimal" min="0" max="180"></div>
+        <div class="field"><label for="pBoM" data-i18n="min"></label><input id="pBoM" class="w-min" type="number" inputmode="decimal" min="0" max="59.99" step="0.1"></div>
+        <div class="field"><label for="pBoH">E/W</label><select id="pBoH" class="w-hem"><option>E</option><option>W</option></select></div>
+      </div>
+      <div id="ppMsg" class="status" role="status"></div>
+      <div id="ppOut" class="eta" aria-live="polite"></div>
+      <p class="note" data-i18n="pp_note"></p>
+  </section>
+  <section class="card">
+      <details id="ppHow"><summary data-i18n="pp_how"></summary><div id="ppSteps"></div></details>
+  </section>
+ </div>
 </main>
 <footer class="sign">
-<a class="applink" href="https://khangdang90.github.io/celestial-azimuth/" target="_blank" rel="noopener"><b>Celestial Azimuth ↗</b><span data-i18n="azimuth"></span></a>
+<div id="apps"><h2>More apps by Khang Dang</h2>
+<a href="https://khangdang90.github.io/celestial-azimuth/" target="_blank" rel="noopener"><b>Celestial Azimuth ↗</b><span data-i18n="azimuth"></span></a>
+<a href="https://lak-colreg72.github.io/" target="_blank" rel="noopener"><b>COLREG 72 ↗</b><span data-i18n="colreg"></span></a>
+<a href="https://khangdang90.github.io/navidict/" target="_blank" rel="noopener"><b>NaviDict ↗</b><span data-i18n="navidict"></span></a>
+</div>
 <div id="themesLbl" data-i18n="theme"></div>
 <div id="themes" role="group" aria-labelledby="themesLbl">
   <button data-theme=""><i style="background:linear-gradient(90deg,#0a1f45 34%,#174d8f 34% 67%,#22C55E 67%)"></i><span data-i18n="th_0"></span></button>
@@ -498,6 +547,7 @@ if (GOOGLE_CLIENT_ID && !gateAuthed()) {
 <script src="ports.js?v=1"></script>
 <script src="route.js?v=1"></script>
 <script src="map.js?v=1"></script>
+<script src="steps.js?v=1"></script>
 <script src="app.js?v=1"></script>
 </body>
 </html>

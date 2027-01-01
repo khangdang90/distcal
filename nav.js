@@ -6,7 +6,8 @@
   const wrap = x => { const y = norm360(x + 180) - 180; return y === -180 && x > 0 ? 180 : y; }; // về −180…180
 
   // Great Circle trên ellipsoid: Vincenty inverse. Hai điểm gần đối cực không hội tụ → hình cầu, approx = true.
-  function gc(la1, lo1, la2, lo2) {
+  // full = true: kèm các số trung gian (d) để trình bày lời giải
+  function gc(la1, lo1, la2, lo2, full) {
     const L = wrap(lo2 - lo1) * D, U1 = Math.atan((1 - F) * Math.tan(la1 * D)), U2 = Math.atan((1 - F) * Math.tan(la2 * D));
     const s1 = Math.sin(U1), c1 = Math.cos(U1), s2 = Math.sin(U2), c2 = Math.cos(U2);
     let l = L, i = 0, ss, cs, sg, sa, c2a, c2m, lp;
@@ -27,7 +28,9 @@
     const u2 = c2a * (A * A - B * B) / (B * B), k = 1 + u2 / 16384 * (4096 + u2 * (-768 + u2 * (320 - 175 * u2))), b = u2 / 1024 * (256 + u2 * (-128 + u2 * (74 - 47 * u2)));
     const ds = b * ss * (c2m + b / 4 * (cs * (2 * c2m * c2m - 1) - b / 6 * c2m * (4 * ss * ss - 3) * (4 * c2m * c2m - 3)));
     const sl = Math.sin(l), cl = Math.cos(l);
-    return { nm: B * k * (sg - ds) / NM, c1: norm360(Math.atan2(c2 * sl, c1 * s2 - s1 * c2 * cl) / D), c2: norm360(Math.atan2(c1 * sl, -s1 * c2 + c1 * s2 * cl) / D) };
+    const o = { nm: B * k * (sg - ds) / NM, c1: norm360(Math.atan2(c2 * sl, c1 * s2 - s1 * c2 * cl) / D), c2: norm360(Math.atan2(c1 * sl, -s1 * c2 + c1 * s2 * cl) / D) };
+    if (full) o.d = { U1, U2, L, l, i: i + 1, sg, sa, c2a, c2m, u2, A: k, B: b, ds };
+    return o;
   }
 
   // Vĩ độ tiến (meridional parts) theo radian, và ngược lại
@@ -74,6 +77,6 @@
   function fromLocal(localMs, tz) { let u = localMs - tzOffset(tz, localMs) * 60000; return localMs - tzOffset(tz, u) * 60000; }
   const zoneOf = lo => Math.round(wrap(lo) / 15);
 
-  root.Nav = { gc, rl, mp, mpInv, gcPoint, dm, pos, wrap, norm360, tzOffset, fromLocal, zoneOf, D };
+  root.Nav = { gc, rl, mp, mpInv, gcPoint, dm, pos, wrap, norm360, tzOffset, fromLocal, zoneOf, arc, E2, D };
   if (typeof module !== 'undefined') module.exports = root.Nav;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

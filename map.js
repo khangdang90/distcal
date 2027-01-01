@@ -73,9 +73,9 @@
       var placed = [];
       function label(p, x, y) {
         if (!p.name) return;
-        ctx.font = '12px system-ui'; var tw = ctx.measureText(p.name).width, box = [x + 8, y - 16, x + 12 + tw, y + 2];
+        ctx.font = '12px system-ui'; var tw = ctx.measureText(p.name).width, left = x + 12 + tw > w, lx = left ? x - 10 - tw : x + 10, box = [lx - 2, y - 16, lx + tw + 2, y + 2];
         if (p.kind !== 'port' && placed.some(function (b) { return box[0] < b[2] && box[2] > b[0] && box[1] < b[3] && box[3] > b[1]; })) return;
-        placed.push(box); ctx.lineJoin = 'round'; ctx.lineWidth = 3; ctx.strokeStyle = c.halo || '#fff'; ctx.strokeText(p.name, x + 10, y - 5); ctx.fillStyle = c.text || '#222'; ctx.fillText(p.name, x + 10, y - 5);
+        placed.push(box); ctx.lineJoin = 'round'; ctx.lineWidth = 3; ctx.strokeStyle = c.halo || '#fff'; ctx.strokeText(p.name, lx, y - 5); ctx.fillStyle = c.text || '#222'; ctx.fillText(p.name, lx, y - 5);
       }
       function xy(p) { return [w / 2 + (p.lon - cx) * scale, h / 2 - (merc(p.lat) - cy) * scale]; }
       for (var q = 0; q < route.length - 1; q++) {
@@ -88,8 +88,10 @@
         ctx.beginPath();
         if (p.kind === 'via') { ctx.moveTo(x, y - 6); ctx.lineTo(x + 6, y); ctx.lineTo(x, y + 6); ctx.lineTo(x - 6, y); ctx.closePath(); }
         else ctx.arc(x, y, p.kind === 'wp' ? 3 : 6, 0, Math.PI * 2);
-        ctx.fill(); ctx.stroke(); label(p, x, y);
+        ctx.fill(); ctx.stroke(); p.x = x; p.y = y;
       });
+      // Tên cảng ghi trước, rồi điểm tự thêm, rồi waypoint còn chỗ
+      ['port', 'via', 'wp'].forEach(function (k) { route.forEach(function (p) { if (p.kind === k) label(p, p.x, p.y); }); });
     }
     function drawSoon() { if (!raf) raf = root.requestAnimationFrame(draw); }
     function fit() {

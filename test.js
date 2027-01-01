@@ -1,0 +1,53 @@
+// Chạy: node test.js — phải báo "TẤT CẢ ĐẠT" trước khi đưa lên mạng
+const fs = require('fs'), Nav = require('./nav.js'), Land = require('./land-test.js'), Route = require('./route.js'), P = require('./ports.js'), { steps } = require('./steps.js');
+let bad = 0, n = 0; const ok = (name, c, info = '') => { n++; if (!c) { bad++; console.log('HỎNG:', name, info); } };
+const near = (a, b, e) => Math.abs(a - b) <= e, dms = (d, m, s) => Math.sign(d) * (Math.abs(d) + m / 60 + s / 3600);
+const OFF = ['kiel', 'corinth', 'northwest', 'northeast'];
+const port = (q, co) => { const p = P.p.find(x => x[0].startsWith(q) && (!co || P.co[x[2]].startsWith(co))); if (!p) throw Error('không có cảng ' + q); return { lat: p[3], lon: p[4], name: p[0], kind: 'port' }; };
+
+// --- Công thức ---
+// Flinders Peak – Buninyong: ví dụ chuẩn của phương pháp Vincenty (ellipsoid GRS80, trùng WGS84 tới dưới 1 mm)
+const v = Nav.gc(dms(-37, 57, 3.72030), dms(144, 25, 29.52440), dms(-37, 39, 10.15610), dms(143, 55, 35.38390));
+ok('Vincenty khoảng cách', near(v.nm * 1852, 54972.271, .002), v.nm * 1852); ok('Vincenty azimuth', near(v.c1, dms(306, 52, 5.37), 1e-5), v.c1);
+ok('RL cùng kinh tuyến = GC', near(Nav.rl(10, 100, 50, 100).nm, Nav.gc(10, 100, 50, 100).nm, 1e-3));
+ok('RL dọc xích đạo 60°', near(Nav.rl(0, 0, 0, 60).nm * 1852, 6378137 * Math.PI / 3, .01)); ok('RL qua kinh tuyến 180°', near(Nav.rl(10, 179, 10, -179).c, 90, 1e-6));
+for (const la of [-70, -5, 0, 33, 80]) ok('vĩ độ tiến đi và về ' + la, near(Nav.mpInv(Nav.mp(la)), la, 1e-9));
+ok('đổi toạ độ', Nav.pos(-33.99999, 179.99999) === '34°00.0′S 180°00.0′E', Nav.pos(-33.99999, 179.99999));
+// --- Giờ ---
+ok('giờ mùa đông Rotterdam', Nav.tzOffset('Europe/Amsterdam', Date.UTC(2027, 0, 1)) === 60); ok('giờ mùa hè Rotterdam', Nav.tzOffset('Europe/Amsterdam', Date.UTC(2027, 6, 1)) === 120);
+ok('giờ địa phương → UTC quanh lúc đổi giờ', Nav.fromLocal(Date.UTC(2027, 2, 28, 12), 'Europe/Amsterdam') === Date.UTC(2027, 2, 28, 10)); ok('múi giờ nhập số', Nav.fromLocal(Date.UTC(2027, 0, 1, 7), 7) === Date.UTC(2027, 0, 1));
+ok('múi giờ của mọi cảng dùng được', P.tz.every(z => { try { return isFinite(Nav.tzOffset(z, 0)); } catch (e) { return false; } }));
+// --- Lời giải từng bước khớp số app hiện ---
+for (const a of [[10.3333, 107.0667, -33.8333, 151.3333], [35, 140, 37.75, -122.5], [40, -70, 40, -20], [10, 100, 50, 100], [-20, 57, 12, -80]]) {
+  const [g, r, w] = steps(...a, true), G = Nav.gc(...a), L = Nav.rl(...a);
+  ok('lời giải GC cầu lệch WGS84 dưới 0,6%', Math.abs(g.d / G.nm - 1) < .006 && Math.abs(Nav.wrap(g.c - G.c1)) < .5, a); ok('lời giải RL lệch WGS84 dưới 0,7%', Math.abs(r.d / L.nm - 1) < .007 && near(r.c, L.c, 1e-9), a);
+  ok('lời giải Vincenty', w.d === G.nm && !/NaN|undefined/.test(JSON.stringify([g, r, w])), a);
+}
+// --- Tuyến ---
+const plan = (a, b, off = []) => Route.plan([a, b], [...OFF, ...off]), sin = port('Keppel'), rtm = port('Rotterdam');
+const s1 = plan(sin, rtm), s2 = plan(sin, rtm, ['suez']);
+ok('Singapore – Rotterdam qua Suez', s1.passes.includes('suez') && s1.total > 8200 && s1.total < 8450, s1.total);
+ok('tắt Suez thì dài hơn và vòng Hảo Vọng', s2.total > s1.total + 3000 && s2.pts.some(p => p.lat < -33.5 && p.lon > 14 && p.lon < 30), s2.total);
+ok('tên waypoint ở mũi Nam Phi', s2.pts.some(p => { const m = Route.nameAt(p); return m && /Good Hope|Agulhas|Cape/.test(m.name); }));
+ok('tên eo biển đi qua', ['Strait of Malacca', 'Bab el Mandeb', 'Suez Canal', 'Strait of Gibraltar', 'Dover Strait'].every(x => Route.straits(s1.pts, s1.passes).includes(x)), Route.straits(s1.pts, s1.passes));
+const guide = Route.plan([port('Thanh Ho'), Object.assign({}, sin, { kind: 'guide' }), port('Hai Phong')], OFF), direct = plan(port('Thanh Ho'), port('Hai Phong'));
+ok('thêm cảng giữa không ngắn hơn', guide.total > direct.total); ok('cảng trong đất liền báo lỗi', Route.plan([{ lat: 15, lon: 20, kind: 'port', user: true }, sin], OFF).fail === 'link');
+const cut = Route.plan([Object.assign({}, port('Colombo'), { direct: true }), port('Hong Kong')], OFF); ok('đi thẳng cắt đất báo đỏ', cut.pts[0].bad === true);
+// Cặp cảng ngẫu nhiên: luôn có đường, đi = về, tổng = tổng chặng, không ngắn hơn GC, ngoài biển không cắt đất
+let seed = 20270101; const rnd = k => (seed = seed * 16807 % 2147483647) % k, CAN = p => p.lat > 29.5 && p.lat < 31.8 && p.lon > 31.5 && p.lon < 33.2 || p.lat > 8.3 && p.lat < 10 && p.lon > -80.5 && p.lon < -79, big = P.p.filter(p => p[6] >= 2);
+let worst = 0, legs = 0;
+for (let i = 0; i < 120; i++) {
+  const [a, b] = [0, 1].map(() => { const p = big[rnd(big.length)]; return { lat: p[3], lon: p[4], name: p[0], kind: 'port' }; }), r = plan(a, b), q = plan(b, a), t = `${a.name} – ${b.name}`;
+  ok('có đường ' + t, !r.fail); if (r.fail) continue;
+  ok('đi = về ' + t, near(r.total, q.total, .01)); ok('tổng chặng ' + t, near(r.pts.slice(0, -1).reduce((s, p) => s + p.nm, 0), r.total, 1e-6)); ok('không ngắn hơn GC ' + t, r.total >= Nav.gc(a.lat, a.lon, b.lat, b.lon).nm - .01);
+  if (!r.river) r.pts.slice(1, -2).forEach((p, k) => { const z = r.pts[k + 2]; if (CAN(p) || CAN(z)) return; const l = Land.landNM(p.lat, p.lon, z.lat, z.lon); legs++; if (l > worst) worst = l; ok('cắt đất ' + t, l < 7, `${l.toFixed(1)} NM: ${Nav.pos(p.lat, p.lon)} – ${Nav.pos(z.lat, z.lon)}`); });
+}
+console.log(`Cắt đất: ${legs} chặng ngoài biển, chạm đất nhiều nhất ${worst.toFixed(1)} NM (nét bờ 1:50m)`);
+// --- Phiên bản và file ---
+const sw = fs.readFileSync('sw.js', 'utf8'), html = fs.readFileSync('index.html', 'utf8'), app = fs.readFileSync('app.js', 'utf8'), ver = sw.match(/VERSION = '(dist-v(\d+))'/);
+ok('APP_VER = VERSION', app.includes(`APP_VER = '${ver[1]}'`)); const js = [...html.matchAll(/<script src="([\w-]+)\.js\?v=(\d+)"/g)];
+ok('?v= đúng số', js.length > 0 && js.every(m => m[2] === ver[2])); ok('mọi file js có trong sw.js', js.every(m => sw.includes(`'${m[1]}'`) && fs.existsSync(m[1] + '.js')), js.map(m => m[1]));
+ok('khoá lưu có tiền tố dist_', ![...(html + app).matchAll(/(?:local|session)Storage\.\w+\('([^']*)'/g)].some(m => !m[1].startsWith('dist_')));
+ok('đủ chữ hai ngôn ngữ', (() => { const k = s => new Set([...s.matchAll(/(?:^|[{,]\s*)([a-zA-Z_0-9]+): (?:'|`|\()/gm)].map(m => m[1])), a = app.indexOf('    vi: {'), b = app.indexOf('    en: {'), e = app.indexOf("let lang = 'en'"), vi = k(app.slice(a, b)), en = k(app.slice(b, e)), miss = [...html.matchAll(/data-i18n="(\w+)"/g)].map(m => m[1]).filter(x => !vi.has(x) || !en.has(x)); if (miss.length) console.log('thiếu chữ:', miss); return !miss.length; })());
+ok('không có link Sheet trong mã', !/docs\.google\.com\/spreadsheets\/d\//.test(html + app));
+console.log(bad ? `${bad}/${n} KHÔNG ĐẠT` : `TẤT CẢ ĐẠT (${n} phép thử)`); process.exit(bad ? 1 : 0);
