@@ -67,6 +67,13 @@ for (const row of extra.slice(1)) {
   if (old > 0) rows[old] = add; else rows.push(add);
 }
 
+// tên gọi khác (ports-alias.csv): nối vào alternate_name để gõ tên quen dùng cũng tìm ra
+for (const [name, country, alias] of parseCsv(fs.readFileSync(require('path').join(__dirname, 'ports-alias.csv'), 'utf8')).slice(1)) {
+  const col = n => rows[0].findIndex(h => h.trim() === n), row = rows.find(r => r[col('port_name')].trim() === name && r[col('country')].trim() === country);
+  if (!row) throw new Error('Không có cảng để thêm tên: ' + name);
+  row[col('alternate_name')] = [row[col('alternate_name')], alias].filter(Boolean).join('; ');
+}
+
 const headers = rows[0].map(header => header.trim());
 const index = name => headers.indexOf(name);
 const portNameIndex = index('port_name');

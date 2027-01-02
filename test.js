@@ -33,6 +33,7 @@ for (let i = 0; i < 300; i++) { const r = m => (i * 7919 % 1000 * 31 + i * 17) %
   ok('cộng véc-tơ', near(v * Math.sin(x.trk * D) + d * Math.sin(s * D), x.sog * Math.sin(c * D), 1e-9) && near(v * Math.cos(x.trk * D) + d * Math.cos(s * D), x.sog * Math.cos(c * D), 1e-9), [c, v, s, d]); }
 for (const a of [[10, 107, 10.05, 107.08], [-33, 179.98, -33.06, -179.97], [60, -5, 60, -5.1], [20, 110, 19.9, 110]]) { const x = findDrift(...a, 2, true), l = Nav.rl(...a); ok('tìm Set, Drift', near(Nav.wrap(x.set - l.c), 0, .4) && Math.abs(x.m / l.nm - 1) < .007 && near(x.drift, x.m / 2, 1e-9) && !/NaN|undefined/.test(JSON.stringify(x)), [a, x.set, l.c]); }
 ok('lời giải Set, Drift không lỗi chữ', [true, false].every(vi => !/NaN|undefined/.test(JSON.stringify([current(350, 14, 300, 20, 2, 3, 90, vi), current(0, 14, 0, 0, 0, 0, 0, vi)]))) && current(0, 2, 10, 90, 3, 0, 0, true) === null);
+for (const q of ['Huanghua', 'Yangshan', 'Dongjiakou', 'Kemen', 'Bunati', 'Shulanghu', 'Kaohsiung', 'Saint Petersburg', 'Zhangjiagang', 'Ponta da Madeira', 'Cigading', 'Fangcheng']) ok('tìm ra cảng ' + q, P.p.some(p => (p[0] + '; ' + p[1]).includes(q)));
 // --- Cảng sửa vị trí ---
 { const q = P.p.filter(x => x[0] === 'Thanh Hoa'); ok('Thanh Hoa ở Lễ Môn, không trùng', q.length === 1 && near(q[0][3], 19.8, .02) && near(q[0][4], 105.8167, .02), q); }
 // --- Tuyến ---
