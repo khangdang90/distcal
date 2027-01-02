@@ -18,7 +18,7 @@
       diff: d => `${d} NM so với tuyến ngắn nhất.`, nvia: n => `Tuyến có ${n} waypoint bạn tự thêm.`, river: 'Đoạn sông và luồng vào cảng là gần đúng.', badLeg: 'Có chặng đi thẳng cắt qua đất (vạch đỏ).', ref: 'Số tham khảo, không dùng để hành hải.',
       a_short: 'Ngắn nhất', a_via: s => 'Qua ' + s, a_no: s => 'Không qua ' + s,
       zone: 'Nhập giờ theo', z_dev: 'Giờ máy', z_utc: 'UTC', z_port: 'Giờ cảng đi', dep: 'Giờ khởi hành', now: 'Bây giờ', auto: 'đang chạy theo đồng hồ máy', dur: 'Thời gian chạy', etaU: 'ETA (UTC)', etaL: n => `ETA giờ ${n}`, pass: 'Kênh, eo biển đi qua', none: 'Không có', badSpd: 'Nhập speed từ 0.1 đến 60 kn.', badDep: 'Nhập giờ khởi hành.', d: 'ngày', h: 'giờ', m: 'phút',
-      wpView: n => `Xem waypoint (${n})`, wpNone: 'Waypoint', wp_add: '+ Toạ độ', wp_port: '+ Cảng / điểm đã lưu', wp_reset: 'Về tuyến tự động', wp_find: 'Tìm cảng hoặc điểm đã lưu', direct: n => `Đi thẳng tới ${n}`, leg: n => `Chặng tới WP ${n}:`, badWp: 'Cắt qua đất', start: 'Xuất phát',
+      wpView: n => `Xem waypoint (${n})`, wpNone: 'Waypoint', wp_ref: 'Waypoint và tuyến chỉ để tham khảo, không dùng để hành hải.', wp_add: '+ Toạ độ', wp_port: '+ Cảng / điểm đã lưu', wp_reset: 'Về tuyến tự động', wp_find: 'Tìm cảng hoặc điểm đã lưu', direct: n => `Đi thẳng tới ${n}`, leg: n => `Chặng tới WP ${n}:`, badWp: 'Cắt qua đất', start: 'Xuất phát',
       csv: 'Xuất CSV', copy: 'Chép dạng chữ', copied: 'Đã chép.', copyFail: 'Không chép được. Trình duyệt chưa cho quyền.', saved: f => `Đã tạo file ${f}.`, wpFail: 'Không nối được điểm này vào tuyến biển. Chọn điểm khác trên biển.', wpOn: n => `Đã thêm ${n}.`,
       fit: 'Vừa khung', tap: 'Chạm để thêm waypoint', tapOn: 'Chạm vào chỗ muốn đi qua', map_note: 'Hình minh hoạ, không phải hải đồ. Không dùng để hành hải. Kéo chấm waypoint để dời tuyến. Kéo chỗ trống để di chuyển, chụm hai ngón hoặc lăn chuột để phóng to.', undo: 'Hoàn tác', moved: (n, p, d) => `Đã dời ${n} tới ${p}. Tổng ${d} NM.`,
       gc_note: 'GC (Great Circle: cung tròn lớn) và RL (Rhumb Line: course không đổi) nối thẳng hai cảng nên có thể cắt qua đất liền. Chỉ để so sánh.', gc: 'Great Circle', rl: 'Rhumb Line', sea: 'Đường biển', c1: 'Course đầu', c: 'Course', anti: 'gần đúng, hai điểm gần đối cực',
@@ -45,7 +45,7 @@
       diff: d => `${d} NM against the shortest route.`, nvia: n => `The route has ${n} waypoint(s) you added.`, river: 'River and port approach legs are approximate.', badLeg: 'A direct leg crosses land (red line).', ref: 'For reference only, not for navigation.',
       a_short: 'Shortest', a_via: s => 'Via ' + s, a_no: s => 'Avoid ' + s,
       zone: 'Enter time in', z_dev: 'Device time', z_utc: 'UTC', z_port: 'Departure port time', dep: 'Departure', now: 'Now', auto: 'following the device clock', dur: 'Steaming time', etaU: 'ETA (UTC)', etaL: n => `ETA, ${n} time`, pass: 'Canals and straits', none: 'None', badSpd: 'Enter a speed from 0.1 to 60 kn.', badDep: 'Enter the departure time.', d: 'd', h: 'h', m: 'min',
-      wpView: n => `View waypoints (${n})`, wpNone: 'Waypoints', wp_add: '+ Coordinates', wp_port: '+ Port / saved point', wp_reset: 'Back to automatic route', wp_find: 'Find a port or saved point', direct: n => `Go direct to ${n}`, leg: n => `Leg to WP ${n}:`, badWp: 'Crosses land', start: 'Departure',
+      wpView: n => `View waypoints (${n})`, wpNone: 'Waypoints', wp_ref: 'Waypoints and route are for reference only, not for navigation.', wp_add: '+ Coordinates', wp_port: '+ Port / saved point', wp_reset: 'Back to automatic route', wp_find: 'Find a port or saved point', direct: n => `Go direct to ${n}`, leg: n => `Leg to WP ${n}:`, badWp: 'Crosses land', start: 'Departure',
       csv: 'Export CSV', copy: 'Copy as text', copied: 'Copied.', copyFail: 'Could not copy. The browser did not allow it.', saved: f => `Created ${f}.`, wpFail: 'This point cannot be joined to the sea route. Choose another point at sea.', wpOn: n => `Added ${n}.`,
       fit: 'Fit', tap: 'Tap to add a waypoint', tapOn: 'Tap where the route should pass', map_note: 'A sketch, not a chart. Not for navigation. Drag a waypoint dot to shift the route. Drag elsewhere to move the map, pinch or scroll to zoom.', undo: 'Undo', moved: (n, p, d) => `Moved ${n} to ${p}. Total ${d} NM.`,
       gc_note: 'GC (Great Circle) and RL (Rhumb Line, constant course) join the two ports directly and may cross land. For comparison only.', gc: 'Great Circle', rl: 'Rhumb Line', sea: 'Sea route', c1: 'Initial course', c: 'Course', anti: 'approximate, nearly antipodal points',
@@ -572,7 +572,7 @@
 
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     navigator.serviceWorker.register('sw.js').catch(() => {});
-    const APP_VER = 'dist-v14'; // luôn tăng cùng VERSION trong sw.js và ?v= trong index.html
+    const APP_VER = 'dist-v15'; // luôn tăng cùng VERSION trong sw.js và ?v= trong index.html
     const checkUpdate = async () => {
       if (!navigator.onLine || document.hidden) return;
       try { const v = ((await (await fetch('sw.js?t=' + Date.now(), { cache: 'no-store' })).text()).match(/VERSION = '([^']+)'/) || [])[1]; if (v && v !== APP_VER) $('updBar').hidden = false; } catch (e) {} // mạng lỗi: lần sau kiểm tra lại
