@@ -74,6 +74,7 @@ ok('thông tin cảng cùng thứ tự với ports.js', PI.i.length === P.p.leng
 const seen = (a, b, off) => { const r = plan(a, b, off); return Notes.scan(r.pts); }, names = L => L.map(x => x.z.k + ' ' + x.z.n).join('; '), hasAll = (L, k) => k.every(n => L.some(x => x.z.n.startsWith(n)));
 { const L = seen(sin, rtm); ok('Singapore – Rotterdam: đủ vùng báo cáo', hasAll(L, ['STRAITREP', 'UKMTO', 'Suez', 'GIBREP', 'FINREP', 'OUESSREP', 'MANCHEREP', 'CALDOVREP']), names(L)); ok('theo thứ tự đi, trong tuyến', L.every((x, i) => x.nm >= 0 && x.nm <= s1.total + 1 && (!i || x.nm >= L[i - 1].nm)) && L[0].nm === 0);
   const g = L.find(x => x.z.n.startsWith('GIBREP')); ok('vào GIBREP ở 005°15′W', near(g.lon, -5.25, .03), g); }
+for (const [a, b] of [[sin, rtm], [sin, bri], [hou, val], [san, sha]]) { const r = plan(a, b); ok('NM tới vùng đúng bằng NM dọc tuyến', Notes.scan(r.pts).every(x => { const i = r.pts.findIndex((p, j) => j + 1 === r.pts.length || r.pts[j + 1].cum > x.nm), p = r.pts[i]; return near(p.cum + Nav.rl(p.lat, p.lon, x.lat, x.lon).nm, x.nm, .01); })); }
 ok('vòng Hảo Vọng không báo Suez', !hasAll(seen(sin, rtm, ['suez']), ['Suez']), names(seen(sin, rtm, ['suez'])));
 ok('Hải Phòng – Hong Kong qua Qiongzhou', hasAll(seen(port('Hai Phong'), port('Hong Kong')), ['Qiongzhou']), names(seen(port('Hai Phong'), port('Hong Kong'))));
 ok('Singapore – Brisbane qua Torres, REEFREP', hasAll(seen(sin, bri), ['Torres', 'REEFREP']), names(seen(sin, bri))); ok('Houston – Valparaiso qua Panama', hasAll(seen(hou, val), ['Panama']), names(seen(hou, val)));
