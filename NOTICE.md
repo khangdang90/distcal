@@ -13,6 +13,9 @@ Quãng đường chỉ để tham khảo, không dùng để hành hải.
 | Mũi đất, đảo, hải đăng trong `marks.js` | Wikidata: https://www.wikidata.org | CC0 | Chỉ giữ điểm gần mạng tuyến |
 | Múi giờ cảng trong `ports.js` | timezone-boundary-builder, qua thư viện geo-tz (MIT): https://github.com/evansiroky/timezone-boundary-builder | ODbL 1.0, dữ liệu © OpenStreetMap contributors | |
 | Danh sách gợi ý khi tìm cảng | Lucian UX/UI #429: https://lucianlabs.dev/uxui-prompt/ | MIT | Có |
+| Bộ tính triều trong `tide-data.js` | Neaps tide predictor: https://github.com/openwatersio/neaps | MIT (`licenses/NEAPS-MIT.txt`) | Không sửa |
+| Trạm triều và dòng triều của Mỹ trong `tide-data.js` | NOAA CO-OPS, qua Slackwater database: https://github.com/openwatersio/slackwater-database | Public domain | Rút gọn, làm tròn |
+| Trạm triều nước khác trong `tide-data.js` | Hart-Davis, M., Dettmering, D., Seitz, F. (2025), TICON-4: TIdal CONstants based on GESLA-4 sea-level records, SEANOE, https://doi.org/10.17882/109129; Kartverket (Na Uy); đều qua Slackwater database | CC BY 4.0; riêng 280 trạm là CC BY-NC 4.0 (chỉ dùng phi thương mại, app ghi rõ ở từng trạm) | Rút gọn, làm tròn; thay số Hong Kong bằng bản nguồn gốc đã sửa giờ; bỏ 4 trạm sai pha |
 
 Quãng đường được đối chiếu với NGA Pub. 151 "Distances Between Ports". Bảng này không nằm trong app.
 

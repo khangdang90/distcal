@@ -66,10 +66,20 @@ for (let i = 0; i < 120; i++) {
   if (!r.river) r.pts.slice(1, -2).forEach((p, k) => { const z = r.pts[k + 2]; if (CAN(p) || CAN(z)) return; const l = Land.landNM(p.lat, p.lon, z.lat, z.lon); legs++; if (l > worst) worst = l; ok('cắt đất ' + t, l < 7, `${l.toFixed(1)} NM: ${Nav.pos(p.lat, p.lon)} – ${Nav.pos(z.lat, z.lon)}`); });
 }
 console.log(`Cắt đất: ${legs} chặng ngoài biển, chạm đất nhiều nhất ${worst.toFixed(1)} NM (nét bờ 1:50m)`);
+// --- Thủy triều ---
+globalThis.Nav = Nav; const TD = require('./tide-data.js'), Tide = require('./tide.js'), HR = 36e5, st = (n, k = 0) => TD.S.findIndex(s => s[0] === n && s[5] === k);
+{ // Hòn Dấu: số chạy từ bản gốc trong FX-8586; 24 h từ 00:00 ngày 02/01/2027 giờ VN
+  const f = Date.UTC(2027, 0, 1, 17), r = Tide.predict(st('Hon Dau'), f, f + 24 * HR), e = r.ev;
+  ok('Hòn Dấu HW, LW', r.datum === 'LAT' && e.length === 2 && e[0].k === 'HW' && near(e[0].t, Date.UTC(2027, 0, 1, 18, 2, 24), 6e4) && near(e[0].v, 2.30, .01) && e[1].k === 'LW' && near(e[1].t, Date.UTC(2027, 0, 2, 5, 42, 25), 6e4) && near(e[1].v, 1.53, .01), e);
+  ok('độ cao lúc HW = trị số HW', near(r.at(e[0].t), e[0].v, .005)); }
+ok('mốc thời gian trạm triều dùng được', TD.tz.every(z => isFinite(Nav.tzOffset(z, 0)))); ok('trạm gần Vũng Tàu', Tide.nearest(10.34, 107.07, 0, 60, 1)[0].s[0] === 'Vung Tau');
+ok('trạm phụ trỏ tới trạm chính cùng loại', TD.S.every(s => typeof s[8] !== 'number' || Array.isArray(TD.S[s[8]][8]) && TD.S[s[8]][5] === s[5]));
+for (let i = 0; i < TD.S.length; i += 7) { const f = Date.UTC(2027, 5, 1), r = Tide.predict(i, f, f + 48 * HR), e = r.ev; // thứ tự giờ đúng, không NaN, đường cong nằm trong hai đầu HW/LW
+  ok('dự báo ' + TD.S[i][0], e.every((x, j) => isFinite(x.v) && isFinite(x.t) && (!j || x.t >= e[j - 1].t)) && [0, 13, 29, 47].every(h => isFinite(r.at(f + h * HR))), e.length); }
 // --- Phiên bản và file ---
 const sw = fs.readFileSync('sw.js', 'utf8'), html = fs.readFileSync('index.html', 'utf8'), app = fs.readFileSync('app.js', 'utf8'), ver = sw.match(/VERSION = '(dist-v(\d+))'/);
 ok('APP_VER = VERSION', app.includes(`APP_VER = '${ver[1]}'`)); const js = [...html.matchAll(/<script src="([\w-]+)\.js\?v=(\d+)"/g)];
-ok('?v= đúng số', js.length > 0 && js.every(m => m[2] === ver[2])); ok('mọi file js có trong sw.js', js.every(m => sw.includes(`'${m[1]}'`) && fs.existsSync(m[1] + '.js')), js.map(m => m[1]));
+ok('?v= đúng số', js.length > 0 && js.every(m => m[2] === ver[2])); ok('mọi file js có trong sw.js', js.every(m => sw.includes(`'${m[1]}'`) && fs.existsSync(m[1] + '.js')), js.map(m => m[1])); ok('file triều có trong sw.js', ['tide-data', 'tide'].every(f => sw.includes(`'${f}'`)));
 ok('khoá lưu có tiền tố dist_', ![...(html + app).matchAll(/(?:local|session)Storage\.\w+\('([^']*)'/g)].some(m => !m[1].startsWith('dist_')));
 ok('đủ chữ hai ngôn ngữ', (() => { const k = s => new Set([...s.matchAll(/(?:^|[{,]\s*)([a-zA-Z_0-9]+): (?:'|`|\()/gm)].map(m => m[1])), a = app.indexOf('    vi: {'), b = app.indexOf('    en: {'), e = app.indexOf("let lang = 'en'"), vi = k(app.slice(a, b)), en = k(app.slice(b, e)), miss = [...html.matchAll(/data-i18n="(\w+)"/g)].map(m => m[1]).filter(x => !vi.has(x) || !en.has(x)); if (miss.length) console.log('thiếu chữ:', miss); return !miss.length; })());
 ok('không có link Sheet trong mã', !/docs\.google\.com\/spreadsheets\/d\//.test(html + app));

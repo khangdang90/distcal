@@ -1,6 +1,7 @@
 // app.js — giao diện: chọn cảng, tuyến, ETA, waypoint, xuất file. Công thức ở nav.js, tìm đường ở route.js.
 (() => {
   'use strict';
+  const QV = '?' + document.currentScript.src.split('?')[1]; // ?v= của file nạp sau
   const $ = id => document.getElementById(id), pad = (n, w = 2) => String(n).padStart(w, '0');
   const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
   const get = (k, d) => { try { const v = JSON.parse(localStorage.getItem('dist_' + k)); return v === null ? d : v; } catch (e) { return d; } };
@@ -10,6 +11,8 @@
   const LINK = 'https://khangdang90.github.io/distcal/';
   const I18N = {
     vi: {
+      tab_tide: 'Thủy triều', td_st: 'Trạm gần cảng', td_date: 'Ngày (giờ địa phương của trạm)', td_g0: 'Độ cao triều', td_g1: 'Dòng triều (tidal stream)', td_load: 'Đang nạp dữ liệu triều…', td_err: 'Không nạp được dữ liệu triều. Mở app khi có mạng một lần rồi thử lại.', td_pick: 'Chọn cảng để xem trạm triều gần nhất.', td_none: 'Không có trạm triều trong bán kính 60 NM. Dùng ATT hoặc bảng thủy triều của nước sở tại.', td_far: n => `Trạm cách cảng ${n} NM: giờ và độ cao tại cảng có thể khác nhiều.`, td_sub: 'Trạm phụ: tính từ trạm chính bằng hiệu số giờ và độ cao.', td_HW: 'HW (nước lớn)', td_LW: 'LW (nước ròng)', td_SLACK: 'Slack water (nước đứng)', td_FLOOD: 'Max flood (dòng lên)', td_EBB: 'Max ebb (dòng xuống)', td_datum: d => `Độ cao tính từ ${d}. Mốc này có thể khác Chart Datum của hải đồ.`, td_hr: 'Từng giờ', td_src: 'Nguồn', td_mod: 'qua Neaps/Slackwater, đã rút gọn', td_prev: 'Ngày trước', td_next: 'Ngày sau',
+      td_note: 'Dự báo thiên văn để tham khảo, chưa tính gió, khí áp và nước sông. Tính UKC phải dùng ATT hoặc bảng thủy triều chính thức (SOLAS V/27).',
       subtitle: 'Quãng đường biển tham khảo giữa hai cảng', h_port: '1 · Cảng', h_eta: '2 · Tốc độ và ETA', h_map: 'Bản đồ giả lập', h_opt: 'Tuỳ chọn tuyến', h_more: 'So sánh GC / RL và nguồn dữ liệu', h_inst: 'Cài app vào điện thoại',
       from: 'Cảng đi', to: 'Cảng đến', mid: 'Cảng giữa', ph: 'Gõ tên cảng', swap: 'Đảo chiều', addMid: '+ Thêm cảng giữa', up: 'Lên', down: 'Xuống', del: 'Xoá', edit: 'Sửa', more: 'Thao tác',
       recent: 'Cảng gần đây', clear: 'Xoá lịch sử', noRecent: 'Gõ tên cảng để tìm', addPort: s => `+ Thêm cảng «${s}»`,
@@ -37,6 +40,8 @@
       inst_body: `<ol><li><b>Android (Chrome):</b> mở <a href="${LINK}">${LINK.slice(8, -1)}</a> → menu <b>⋮</b> → <b>Install app</b>.</li><li><b>iPhone (Safari):</b> mở link → <b>Chia sẻ</b> → <b>Add to Home Screen</b>.</li><li><b>PC (Chrome, Edge):</b> mở link → biểu tượng cài đặt ở thanh địa chỉ.</li><li>Mở app một lần khi có mạng, đợi khoảng 10 giây. Sau đó tắt mạng và mở lại để thử offline.</li></ol>`
     },
     en: {
+      tab_tide: 'Tide', td_st: 'Station near the port', td_date: 'Date (station local time)', td_g0: 'Height of tide', td_g1: 'Tidal stream', td_load: 'Loading tide data…', td_err: 'Could not load the tide data. Open the app online once, then try again.', td_pick: 'Choose a port to see the nearest tide station.', td_none: 'No tide station within 60 NM. Use ATT or the national tide tables.', td_far: n => `Station is ${n} NM from the port: times and heights at the port may differ a lot.`, td_sub: 'Secondary port: worked from the standard port with time and height differences.', td_HW: 'HW', td_LW: 'LW', td_SLACK: 'Slack water', td_FLOOD: 'Max flood', td_EBB: 'Max ebb', td_datum: d => `Heights above ${d}. This may differ from the Chart Datum of your chart.`, td_hr: 'Hourly', td_src: 'Source', td_mod: 'via Neaps/Slackwater, condensed', td_prev: 'Previous day', td_next: 'Next day',
+      td_note: 'Astronomical prediction for reference only. Wind, pressure and river flow are not included. For UKC use ATT or the official tide tables (SOLAS V/27).',
       subtitle: 'Reference sea distance between two ports', h_port: '1 · Ports', h_eta: '2 · Speed and ETA', h_map: 'Sketch map', h_opt: 'Route options', h_more: 'GC / RL comparison and data sources', h_inst: 'Install the app',
       from: 'From', to: 'To', mid: 'Via port', ph: 'Type a port name', swap: 'Reverse', addMid: '+ Add a via port', up: 'Up', down: 'Down', del: 'Delete', edit: 'Edit', more: 'Actions',
       recent: 'Recent ports', clear: 'Clear history', noRecent: 'Type a port name to search', addPort: s => `+ Add port “${s}”`,
@@ -552,16 +557,56 @@
   $('themes').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; setTheme(b.dataset.theme); try { localStorage.setItem('dist_theme', b.dataset.theme); } catch (x) {} });
   $('fx').checked = !document.documentElement.classList.contains('noglass');
   $('fx').addEventListener('change', e => { document.documentElement.classList.toggle('noglass', !e.target.checked); try { localStorage.setItem('dist_fx', e.target.checked ? '1' : '0'); } catch (x) {} });
+  /* ---------- Tab Thủy triều ---------- */
+  // tide-data.js nặng gần 3 MB nên chỉ nạp khi mở tab lần đầu
+  let tdPort = get('tide', null), tdLoad = null;
+  const addJs = f => new Promise((ok, no) => { const s = document.createElement('script'); s.src = f + '.js' + QV; s.onload = ok; s.onerror = no; document.head.append(s); });
+  const tdSay = (k, c = 'info') => { $('tdMsg').innerHTML = k ? `<div class="status ${c}">${esc(k)}</div>` : ''; };
+  const dayOf = (ms, tz) => new Date(ms + Nav.tzOffset(tz, ms) * 60000).toISOString().slice(0, 10), hm = (ms, tz) => new Date(Math.round(ms / 60000) * 60000 + Nav.tzOffset(tz, ms) * 60000).toISOString().slice(11, 16);
+  const tzTxt = m => 'UTC' + (m < 0 ? '−' : '+') + pad(Math.floor(Math.abs(m) / 60)) + ':' + pad(Math.abs(m) % 60);
+  // Ô chọn cảng và danh sách trạm gần cảng
+  function buildTide() {
+    $('tdPort').replaceChildren(combo(t('wp_find'), () => tdPort, p => { tdPort = p; set('tide', p); listTide(); }));
+    for (const [id, k] of [['tdPrev', 'td_prev'], ['tdNext', 'td_next']]) { $(id).setAttribute('aria-label', t(k)); $(id).title = t(k); }
+    listTide();
+  }
+  function listTide() {
+    if ($('tide').hidden) return;
+    const stop = (k, c) => { $('tdPick').hidden = $('tdRes').hidden = true; tdSay(t(k), c); };
+    if (!window.TIDE) { stop('td_load'); tdLoad = tdLoad || Promise.all([addJs('tide-data'), addJs('tide')]).then(listTide, () => { tdLoad = null; stop('td_err', 'err'); }); return; }
+    if (!tdPort) return stop('td_pick');
+    const L = [0, 1].map(k => Tide.nearest(tdPort.lat, tdPort.lon, k, k ? 30 : 60, 8)); if (!L[0].length && !L[1].length) return stop('td_none', 'warn');
+    const old = $('tdSt').value; $('tdSt').innerHTML = L.map((l, k) => l.length ? `<optgroup label="${esc(t('td_g' + k))}">${l.map(x => `<option value="${x.i}" data-d="${x.d}">${esc(x.s[0])} · ${nf(x.d, x.d < 10 ? 1 : 0)} NM</option>`).join('')}</optgroup>` : '').join('');
+    if ([...$('tdSt').options].some(o => o.value === old)) $('tdSt').value = old; $('tdPick').hidden = false; renderTide();
+  }
+  function renderTide() {
+    const o = $('tdSt').selectedOptions[0], s = TIDE.S[o.value], tz = TIDE.tz[s[4]], unit = s[5] ? 'kn' : 'm', dec = s[5] ? 1 : 2; if (!$('tdDate').value) $('tdDate').value = dayOf(Date.now(), tz);
+    const d0 = Date.parse($('tdDate').value), day = i => Nav.fromLocal(d0 + i * 864e5, tz), P = Tide.predict(+o.value, day(0), day(3)), end = day(1);
+    const num = v => (Math.abs(v) < .5 * 10 ** -dec ? 0 : v).toFixed(dec).replace('-', '−');
+    tdSay(+o.dataset.d > 15 ? t('td_far')(nf(+o.dataset.d)) : '', 'warn');
+    // Đường cong 24 giờ của ngày đã chọn
+    const pt = []; for (let m = day(0); m <= end; m += 6e5) pt.push([m, P.at(m)]);
+    const ys = pt.map(p => p[1]), lo = Math.min(0, ...ys), hi = Math.max(s[5] ? 0 : -9, ...ys), X = m => 34 + (m - day(0)) / (end - day(0)) * 318, Y = v => 112 - (v - lo) / (hi - lo || 1) * 100;
+    const svg = `<svg viewBox="0 0 360 132" role="img" aria-label="${esc(t('tab_tide'))}"><g stroke="var(--border)">${[0, 6, 12, 18, 24].map(h => `<path d="M${X(day(0) + h * 36e5).toFixed(1)} 12V112"/>`).join('')}<path d="M34 ${Y(0).toFixed(1)}H352"/></g>${[0, 6, 12, 18].map(h => `<text x="${X(day(0) + h * 36e5).toFixed(1)}" y="127" text-anchor="middle">${pad(h)}</text>`).join('')}<text x="30" y="16" text-anchor="end">${num(hi)}</text><text x="30" y="114" text-anchor="end">${num(lo)}</text><path d="M${pt.map(p => X(p[0]).toFixed(1) + ' ' + Y(p[1]).toFixed(1)).join('L')}" fill="none" stroke="var(--accent-tx,var(--accent))" stroke-width="2.5"/></svg>`;
+    let rows = ''; for (let i = 0; i < 3; i++) rows += `<tr><th colspan="3">${new Date(d0 + i * 864e5).toISOString().slice(0, 10).split('-').reverse().join('/')}</th></tr>` + P.ev.filter(e => e.t >= day(i) && e.t < day(i + 1)).map(e => `<tr><td>${hm(e.t, tz)}</td><td>${t('td_' + e.k)}${P.dir && e.v ? ' ' + pad(Math.round(P.dir[e.v > 0 ? 0 : 1]), 3) + '°' : ''}</td><td>${e.k === 'SLACK' ? '' : num(Math.abs(s[5] ? e.v : 0) || e.v) + ' ' + unit}</td></tr>`).join('');
+    let hr = ''; for (let m = day(0); m < end; m += 36e5) hr += `<span><i>${hm(m, tz).slice(0, 2)}</i>${num(P.at(m))}</span>`;
+    const src = TIDE.src[s[6]], lic = src === 'NOAA' ? 'public domain' : s[7] ? 'CC BY-NC 4.0' : 'CC BY 4.0';
+    $('tdOut').innerHTML = `<h2>${esc(s[0])}</h2><p class="note" style="margin:0">${Nav.pos(s[2], s[3])} · ${tzTxt(Nav.tzOffset(tz, day(0)))}</p>${svg}<table>${rows}</table><details><summary>${t('td_hr')} (${unit})</summary><div id="tdHr">${hr}</div></details><p class="note">${s[5] ? '' : esc(t('td_datum')(P.datum)) + ' '}${s[10] ? t('td_sub') + ' ' : ''}${t('td_src')}: ${esc(src)} (${lic}), ${t('td_mod')}.</p>`;
+    $('tdRes').hidden = false;
+  }
+  $('tdSt').addEventListener('change', renderTide); $('tdDate').addEventListener('change', renderTide);
+  [['tdPrev', -1], ['tdNext', 1]].forEach(([id, n]) => $(id).addEventListener('click', () => { $('tdDate').value = new Date(Date.parse($('tdDate').value || new Date().toISOString().slice(0, 10)) + n * 864e5).toISOString().slice(0, 10); renderTide(); }));
+
   function applyLang() {
     document.documentElement.lang = lang; $('langBtn').textContent = lang === 'vi' ? 'EN' : 'VI';
     for (const e of document.querySelectorAll('[data-i18n]')) { const v = t(e.dataset.i18n); if (e.dataset.i18n === 'inst_body') e.innerHTML = v; else e.textContent = v; }
     $('zone').innerHTML = [['dev', 'z_dev'], ['utc', 'z_utc'], ['port', 'z_port']].map(([v, k]) => `<option value="${v}">${t(k)}</option>`).join(''); $('zone').value = zone;
-    $('wpFind').hidden = true; tapMode(false); say('wpMsg', 'info', ''); buildRows(); renderOpts(); renderMine(); renderPp(); renderCur(); if (ok()) extra(); render();
+    $('wpFind').hidden = true; tapMode(false); say('wpMsg', 'info', ''); buildRows(); renderOpts(); renderMine(); renderPp(); renderCur(); buildTide(); if (ok()) extra(); render();
   }
   $('langBtn').addEventListener('click', () => { lang = lang === 'vi' ? 'en' : 'vi'; try { localStorage.setItem('dist_lang', lang); } catch (e) {} applyLang(); if (!$('userCount').hidden) showUserCount(); });
-  const TABS = [$('tabRoute'), $('tabPp'), $('tabCur')];
-  function setTab(i, focus) { document.body.classList.toggle('pp', i > 0); $('solo').hidden = i !== 1; $('cur').hidden = i !== 2; TABS.forEach((b, k) => { b.setAttribute('aria-selected', k === i); b.tabIndex = k === i ? 0 : -1; }); if (focus) TABS[i].focus(); scrollTo(0, 0); }
-  TABS.forEach((b, i) => { b.addEventListener('click', () => setTab(i)); b.addEventListener('keydown', e => { if (/^Arrow(Left|Right)$/.test(e.key)) setTab((i + (e.key === 'ArrowRight' ? 1 : 2)) % 3, true); }); });
+  const TABS = [$('tabRoute'), $('tabPp'), $('tabCur'), $('tabTide')];
+  function setTab(i, focus) { document.body.classList.toggle('pp', i > 0); $('solo').hidden = i !== 1; $('cur').hidden = i !== 2; $('tide').hidden = i !== 3; if (i === 3) listTide(); TABS.forEach((b, k) => { b.setAttribute('aria-selected', k === i); b.tabIndex = k === i ? 0 : -1; }); if (focus) TABS[i].focus(); scrollTo(0, 0); }
+  TABS.forEach((b, i) => { b.addEventListener('click', () => setTab(i)); b.addEventListener('keydown', e => { if (/^Arrow(Left|Right)$/.test(e.key)) setTab((i + (e.key === 'ArrowRight' ? 1 : 3)) % 4, true); }); });
   setTab(0); $('ppHow').open = $('cuHow').open = matchMedia('(min-width:900px)').matches; // màn rộng có chỗ bên phải nên mở sẵn lời giải
   const updatePin = () => { $('pin').hidden = document.querySelector('header').getBoundingClientRect().bottom >= 0; };
   addEventListener('scroll', updatePin, { passive: true }); addEventListener('resize', updatePin); updatePin();
@@ -572,7 +617,7 @@
 
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     navigator.serviceWorker.register('sw.js').catch(() => {});
-    const APP_VER = 'dist-v15'; // luôn tăng cùng VERSION trong sw.js và ?v= trong index.html
+    const APP_VER = 'dist-v16'; // luôn tăng cùng VERSION trong sw.js và ?v= trong index.html
     const checkUpdate = async () => {
       if (!navigator.onLine || document.hidden) return;
       try { const v = ((await (await fetch('sw.js?t=' + Date.now(), { cache: 'no-store' })).text()).match(/VERSION = '([^']+)'/) || [])[1]; if (v && v !== APP_VER) $('updBar').hidden = false; } catch (e) {} // mạng lỗi: lần sau kiểm tra lại

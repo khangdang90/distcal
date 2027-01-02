@@ -12,6 +12,7 @@ App PWA chạy offline: quãng đường biển tham khảo giữa hai cảng (k
 - `nav.js`: GC (Vincenty), RL, Set/Drift/leeway, giờ. `steps.js`: lời giải từng bước. `route.js`: tìm đường, rút gọn, đặt tên waypoint. `map.js`: bản đồ. `land-test.js`: đo đoạn cắt đất.
 - Dữ liệu tạo bằng `tools/` (không sửa tay): `net.js`, `grid.js`, `ports.js`, `land.js`, `marks.js`. Đổi `net.js` thì phải tạo lại `grid.js` rồi `marks.js`. Thêm cảng: ghi vào `tools/ports-extra.csv` kèm nguồn (trùng tên, nước và mã UN/LOCODE với World Port Index thì thay vị trí cũ), rồi tạo lại `ports.js`, `net.js`, `grid.js`, `marks.js`.
 - Dữ liệu thô để ở `D:\KhangPro\DistCal-data` (ngoài kho, không đưa lên mạng). Tạo lại tất cả: `sh tools/build-all.sh D:/KhangPro/DistCal-data/raw D:/KhangPro/DistCal-data/tz/node_modules/geo-tz/dist/find-all.js`.
+- `tide.js`: dự báo thủy triều, dòng triều cho tab Thủy triều. `tide-data.js` (bộ tính Neaps + 8682 trạm, gần 3 MB) chỉ nạp khi mở tab; tạo bằng `node tools/build-tide.js <FX-8586_Marine_Navigator_PHAT_HANH.html>`.
 - `sw.js`: chạy offline. `apps-script.gs`: ghi danh sách người dùng vào Google Sheet. `test.js`, `tools/check-pub151.js`: kiểm tra.
 
 ## Khi sửa
