@@ -152,7 +152,7 @@
         setTimeout(() => { if (me === run) { extra(); renderTotal(); } }, 30); // các phương án khác tính sau, số chính hiện trước
       }
     }
-    if (keep !== true) { undo = null; $('undoBtn').hidden = true; say('mapMsg', 'info', ''); }
+    undo = null; $('undoBtn').hidden = true; say('mapMsg', 'info', ''); // dragWp đặt lại undo ngay sau khi kéo; sửa gì khác thì nút Hoàn tác không còn đúng nữa
     map.setRoute(R && !R.fail ? drawn().map(p => ({ i: p.kind === 'wp' || p.kind === 'via' ? R.pts.indexOf(p) : undefined, lat: p.lat, lon: p.lon, kind: p.kind === 'guide' ? 'via' : p.kind, name: p.kind === 'wp' ? (p.named || '').split(',')[0] : p.label })) : [], R && !R.fail ? drawn() : [], keep === true);
     render();
   }
@@ -220,7 +220,7 @@
   }
   const change = (now, was) => { const d = (Math.round(now * 10) - Math.round(was * 10)) / 10; return d ? t(d < 0 ? 'cu_less' : 'cu_more')(nf(Math.abs(d), 1)) : t('cu_same'); };
   const shift = m => m ? `${dur(Math.abs(m))} ${t(m > 0 ? 'cu_late' : 'cu_early')}` : t('cu_same');
-  function showDep() { const e = $('dep'); if (document.activeElement === e && !depAuto) return; e.value = new Date(depMs + Nav.tzOffset(zoneTz(), depMs) * 60000).toISOString().slice(0, 16); }
+  function showDep() { const e = $('dep'); if (document.activeElement === e && !depAuto) return; e.value = depMs ? new Date(depMs + Nav.tzOffset(zoneTz(), depMs) * 60000).toISOString().slice(0, 16) : ''; }
   function tick() { const n = Math.floor(Date.now() / 60000) * 60000; if (!depAuto || n === depMs) return; depMs = n; showDep(); renderEta(); renderWp(); }
 
   /* ---------- Vẽ màn hình ---------- */
@@ -355,7 +355,8 @@
   }
   function addVia(v, pos) {
     if (!ok()) return false;
-    const x = { kind: 'via', lat: v.lat, lon: Nav.wrap(v.lon), name: v.name || '' }, m = S.mid.slice(); m.splice(pos === undefined ? insertVia(x) : pos, 0, x);
+    const x = { kind: 'via', lat: v.lat, lon: Nav.wrap(v.lon), name: v.name || '' }, m = S.mid.slice(), at = pos === undefined ? insertVia(x) : pos, prev = m.slice(0, at).filter(z => z.kind === 'via' || z.p).pop();
+    x.direct = prev ? prev.direct : S.fromDirect; m.splice(at, 0, x); // chèn vào chặng đi thẳng: cả hai nửa vẫn đi thẳng
     const r = Route.plan(points(m), avoidOf(opt())); if (r.fail) { say('wpMsg', 'err', t('wpFail')); return false; }
     S.mid = m; openRow = -1; compute(true); say('wpMsg', 'ok', t('wpOn')(R.pts.find(p => p.ref === x).label)); return true;
   }
@@ -403,7 +404,7 @@
   let done = null, ask = {}, tzTouched = false;
   const putDeg = (v, d, m, h, ps, ng) => { let T = Math.round(Math.abs(v) * 6000); $(d).value = Math.floor(T / 6000); $(m).value = +(T % 6000 / 100).toFixed(2); $(h).value = v < 0 ? ng : ps; };
   function putPos(la, lo) { putDeg(la, 'dLaD', 'dLaM', 'dLaH', 'N', 'S'); putDeg(Nav.wrap(lo), 'dLoD', 'dLoM', 'dLoH', 'E', 'W'); guessTz(); }
-  const readDeg = (d, m, h, max) => { const D = $(d).value, M = $(m).value || '0', v = +D + M / 60; return D !== '' && +D >= 0 && +M >= 0 && +M < 60 && v <= max ? (/[SW]/.test($(h).value) ? -v : v) : NaN; };
+  const readDeg = (d, m, h, max) => { const D = $(d).value, M = $(m).validity.badInput ? NaN : $(m).value || '0', v = +D + M / 60; return D !== '' && +D >= 0 && +M >= 0 && +M < 60 && v <= max ? (/[SW]/.test($(h).value) ? -v : v) : NaN; };
   function guessTz() { if (tzTouched) return; const lo = readDeg('dLoD', 'dLoM', 'dLoH', 180); $('dTz').value = isNaN(lo) ? '' : Nav.zoneOf(lo); }
   // o: {port, edit, name, lat, lon, tz, my}; cb nhận {n, lat, lon, tz, my?}
   function askPoint(o, cb) {
@@ -483,7 +484,7 @@
   let mode = 0, found = null;
   function renderCur() {
     [...$('cuMode').children].forEach((b, i) => b.setAttribute('aria-pressed', i === mode)); $('cuA').hidden = mode !== 0; $('cuB').hidden = mode !== 1; $('cuNote').textContent = t(mode ? 'cu_noteB' : 'cu_note'); found = null;
-    const msg = (k, c) => `<div class="status ${c} wide">${t(k)}</div>`, v = id => +$(id).value, full = l => l.every(id => $(id).value !== ''); let h, x = null, title, note;
+    const msg = (k, c) => `<div class="status ${c} wide">${t(k)}</div>`, v = id => $(id).validity.badInput ? NaN : +$(id).value, full = l => l.every(id => $(id).value !== ''); let h, x = null, title, note;
     if (!mode) {
       const c = readCur('k'), C = v('kC'), V = v('kV'), N = v('kN'); title = 'cu_tA'; note = 'cu_nA';
       if (!full(['kC', 'kV'])) h = msg('cu_fillA', 'info'); else if (!(V >= .1 && V <= 60)) h = msg('badSpd', 'err'); else if (!(C >= 0 && C <= 360) || !(N >= 0) || c === 'bad') h = msg(c === 'bad' ? 'cu_bad' : 'cu_badC', 'err'); else if (!c) h = msg('cu_fillA', 'info');
@@ -514,14 +515,15 @@
     if (timed()) { const e = etaAt(R.pts[R.pts.length - 1]); h.push(['Speed (kn)', S.spd], ...(cur ? [['Set / Drift', `${cur.s}° / ${cur.d} kn`], ['Leeway', cur.l ? `${cur.l}° (${t('cu_wind')}: ${cur.w}°)` : '0°']] : []), ['ETD (UTC)', when(depMs, 'UTC')], ['ETA (UTC)', when(e, 'UTC')], [t('etaL')(S.to.n), when(e, S.to.tz) + ' ' + off(S.to.tz, e)]); }
     return h;
   }
-  const rows = () => R.pts.map((p, i, l) => [i + 1, p.label, Nav.dm(p.lat, 'N', 'S'), Nav.dm(Nav.wrap(p.lon), 'E', 'W'), i < l.length - 1 ? (p.gc ? 'GC' : 'RL') : '', i < l.length - 1 ? p.c : '', i < l.length - 1 ? p.nm : '', p.cum, timed() ? when(etaAt(p), 'UTC') : '', ...(cur && timed() ? [i < l.length - 1 ? p.hdg : '', i < l.length - 1 ? p.sog : ''] : [])]);
+  const r1 = v => Math.round(v * 10) / 10 % 360; // 359.96 → 0, không ghi 360.0
+  const rows = () => R.pts.map((p, i, l) => [i + 1, p.label, Nav.dm(p.lat, 'N', 'S'), Nav.dm(Nav.wrap(p.lon), 'E', 'W'), i < l.length - 1 ? (p.gc ? 'GC' : 'RL') : '', i < l.length - 1 ? r1(p.c) : '', i < l.length - 1 ? p.nm : '', p.cum, timed() ? when(etaAt(p), 'UTC') : '', ...(cur && timed() ? [i < l.length - 1 ? r1(p.hdg) : '', i < l.length - 1 ? p.sog : ''] : [])]);
   function csv() {
     const dec = (1.5).toLocaleString(navigator.language).charAt(1) === ',' ? ',' : '.', sep = dec === ',' ? ';' : ','; // Excel bản Việt: số dùng dấu phẩy, cột ngăn bằng ;
     const c = v => typeof v === 'number' ? String(Number.isInteger(v) ? v : v.toFixed(1)).replace('.', dec) : '"' + (/^[=+\-@]/.test(v) ? "'" : '') + String(v).replace(/"/g, '""') + '"';
     return '\ufeff' + [...head(), [], [t('x_no'), t('name'), 'Latitude', 'Longitude', 'GC/RL', 'Course', t('x_leg'), t('x_cum'), 'ETA (UTC)', ...(cur && timed() ? [t('cu_hdg'), 'SOG (kn)'] : [])], ...rows(), [], [t('x_end')]].map(r => r.map(c).join(sep)).join('\r\n') + '\r\n';
   }
   function plain() {
-    return [...head().map(([k, v]) => `${k}: ${typeof v === 'number' ? +v.toFixed(1) : v}`), '', ...rows().map(r => `${r[0]}. ${r[1]} | ${r[2]} ${r[3]}${r[4] === '' ? '' : ` | ${r[4]} ${pad(r[5].toFixed(1), 5)}° ${r[6].toFixed(1)} NM`} | ${r[7].toFixed(1)} NM${r[8] ? ' | ' + r[8] + ' UTC' : ''}${r[9] ? ` | ${t('cu_st')} ${deg1(r[9])} SOG ${r[10].toFixed(1)} kn` : ''}`), '', t('x_end')].join('\n');
+    return [...head().map(([k, v]) => `${k}: ${typeof v === 'number' ? +v.toFixed(1) : v}`), '', ...rows().map(r => `${r[0]}. ${r[1]} | ${r[2]} ${r[3]}${r[4] === '' ? '' : ` | ${r[4]} ${pad(r[5].toFixed(1), 5)}° ${r[6].toFixed(1)} NM`} | ${r[7].toFixed(1)} NM${r[8] ? ' | ' + r[8] + ' UTC' : ''}${r[10] ? ` | ${t('cu_st')} ${deg1(r[9])} SOG ${r[10].toFixed(1)} kn` : ''}`), '', t('x_end')].join('\n');
   }
   $('csvBtn').addEventListener('click', async () => {
     const name = `DistCal_${fold(S.from.n)}_${fold(S.to.n)}.csv`.replace(/ /g, '-'), f = new File([csv()], name, { type: 'text/csv' });
@@ -546,7 +548,7 @@
   $('opts').addEventListener('change', e => { const k = e.target.dataset.o; if (opt() !== S.opt) S.pick.o[k] = e.target.checked; S.opt[k] = e.target.checked; compute(); });
   $('spd').addEventListener('input', e => { S.spd = +e.target.value; save(); renderEta(); renderWp(); });
   $('zone').addEventListener('change', e => { zone = e.target.value; if (!depMs) return; $('dep').blur(); showDep(); renderEta(); });
-  $('dep').addEventListener('input', e => { depAuto = false; const v = e.target.value; depMs = v ? Nav.fromLocal(Date.parse(v + 'Z'), zoneTz()) : 0; renderEta(); renderWp(); });
+  $('dep').addEventListener('input', e => { depAuto = false; const v = Date.parse(e.target.value + 'Z'); depMs = e.target.value && isFinite(v) ? Nav.fromLocal(v, zoneTz()) : 0; renderEta(); renderWp(); });
   $('nowBtn').addEventListener('click', () => { depAuto = true; depMs = 0; tick(); });
   setInterval(tick, 1000); document.addEventListener('visibilitychange', tick);
 
@@ -573,14 +575,14 @@
   function listTide() {
     if ($('tide').hidden) return;
     const stop = (k, c) => { $('tdPick').hidden = $('tdRes').hidden = true; tdSay(t(k), c); };
-    if (!window.TIDE) { stop('td_load'); tdLoad = tdLoad || Promise.all([addJs('tide-data'), addJs('tide')]).then(listTide, () => { tdLoad = null; stop('td_err', 'err'); }); return; }
+    if (!window.TIDE || !window.Tide) { stop('td_load'); tdLoad = tdLoad || Promise.all([addJs('tide-data'), addJs('tide')]).then(listTide, () => { tdLoad = null; stop('td_err', 'err'); }); return; }
     if (!tdPort) return stop('td_pick');
     const L = [0, 1].map(k => Tide.nearest(tdPort.lat, tdPort.lon, k, k ? 30 : 60, 8)); if (!L[0].length && !L[1].length) return stop('td_none', 'warn');
     const old = $('tdSt').value; $('tdSt').innerHTML = L.map((l, k) => l.length ? `<optgroup label="${esc(t('td_g' + k))}">${l.map(x => `<option value="${x.i}" data-d="${x.d}">${esc(x.s[0])} · ${nf(x.d, x.d < 10 ? 1 : 0)} NM</option>`).join('')}</optgroup>` : '').join('');
     if ([...$('tdSt').options].some(o => o.value === old)) $('tdSt').value = old; $('tdPick').hidden = false; renderTide();
   }
   function renderTide() {
-    const o = $('tdSt').selectedOptions[0], s = TIDE.S[o.value], tz = TIDE.tz[s[4]], unit = s[5] ? 'kn' : 'm', dec = s[5] ? 1 : 2; if (!$('tdDate').value) $('tdDate').value = dayOf(Date.now(), tz);
+    const o = $('tdSt').selectedOptions[0], s = TIDE.S[o.value], tz = TIDE.tz[s[4]], unit = s[5] ? 'kn' : 'm', dec = s[5] ? 1 : 2; if (isNaN(Date.parse($('tdDate').value))) $('tdDate').value = dayOf(Date.now(), tz);
     const d0 = Date.parse($('tdDate').value), day = i => Nav.fromLocal(d0 + i * 864e5, tz), P = Tide.predict(+o.value, day(0), day(3)), end = day(1);
     const num = v => (Math.abs(v) < .5 * 10 ** -dec ? 0 : v).toFixed(dec).replace('-', '−');
     tdSay(+o.dataset.d > 15 ? t('td_far')(nf(+o.dataset.d)) : '', 'warn');
@@ -617,7 +619,7 @@
 
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     navigator.serviceWorker.register('sw.js').catch(() => {});
-    const APP_VER = 'dist-v17'; // luôn tăng cùng VERSION trong sw.js và ?v= trong index.html
+    const APP_VER = 'dist-v18'; // luôn tăng cùng VERSION trong sw.js và ?v= trong index.html
     const checkUpdate = async () => {
       if (!navigator.onLine || document.hidden) return;
       try { const v = ((await (await fetch('sw.js?t=' + Date.now(), { cache: 'no-store' })).text()).match(/VERSION = '([^']+)'/) || [])[1]; if (v && v !== APP_VER) $('updBar').hidden = false; } catch (e) {} // mạng lỗi: lần sau kiểm tra lại

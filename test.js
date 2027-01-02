@@ -74,6 +74,10 @@ globalThis.Nav = Nav; const TD = require('./tide-data.js'), Tide = require('./ti
   ok('Hòn Dấu HW, LW', r.datum === 'LAT' && e.length === 2 && e[0].k === 'HW' && near(e[0].t, Date.UTC(2027, 0, 1, 18, 2, 24), 6e4) && near(e[0].v, 2.30, .01) && e[1].k === 'LW' && near(e[1].t, Date.UTC(2027, 0, 2, 5, 42, 25), 6e4) && near(e[1].v, 1.53, .01), e);
   ok('độ cao lúc HW = trị số HW', near(r.at(e[0].t), e[0].v, .005)); }
 ok('mốc thời gian trạm triều dùng được', TD.tz.every(z => isFinite(Nav.tzOffset(z, 0)))); ok('trạm gần Vũng Tàu', Tide.nearest(10.34, 107.07, 0, 60, 1)[0].s[0] === 'Vung Tau');
+{ // Los Angeles 14–15/3/2027: NOAA chỉ có 5 sự kiện, không có LW giả 0.75 m lúc 15/3 01:12
+  const f = Date.UTC(2027, 2, 14), e = Tide.predict(st('Los Angeles (Outer Harbor)'), f, f + 48 * HR).ev;
+  ok('HW, LW Los Angeles khớp NOAA', e.map(x => x.k).join() === 'LW,HW,LW,HW,LW' && [.632, 1.561, .126, 1.511, .044].every((v, j) => Math.abs(e[j].v - v) < .05));
+}
 ok('trạm phụ trỏ tới trạm chính cùng loại', TD.S.every(s => typeof s[8] !== 'number' || Array.isArray(TD.S[s[8]][8]) && TD.S[s[8]][5] === s[5]));
 for (let i = 0; i < TD.S.length; i += 7) { const f = Date.UTC(2027, 5, 1), r = Tide.predict(i, f, f + 48 * HR), e = r.ev; // thứ tự giờ đúng, không NaN, đường cong nằm trong hai đầu HW/LW
   ok('dự báo ' + TD.S[i][0], e.every((x, j) => isFinite(x.v) && isFinite(x.t) && (!j || x.t >= e[j - 1].t)) && [0, 13, 29, 47].every(h => isFinite(r.at(f + h * HR))), e.length); }

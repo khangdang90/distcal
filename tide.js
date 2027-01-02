@@ -14,7 +14,8 @@
     const s = D().S[i], m = main(s), o = s[10], a = new Date(from - 1.5 * DAY), b = new Date(to + 1.5 * DAY); let ev, at;
     if (!s[5]) {
       const p = model(m, m[9] ? m[9][1] : 0), offsets = o ? { time: { high: o[0], low: o[1] }, height: { high: o[2], low: o[3], type: o[4] ? 'ratio' : 'fixed' } } : undefined;
-      ev = p.getExtremesPrediction({ start: a, end: b, offsets }).map(e => ({ t: +e.time, v: e.level, k: e.high ? 'HW' : 'LW' }));
+      ev = p.getExtremesPrediction({ start: a, end: b, offsets }).map(e => ({ t: +e.time, v: e.level, k: e.high ? 'HW' : 'LW' }))
+        .reduce((l, e) => { const q = l[l.length - 1]; if (!q || q.k !== e.k) l.push(e); else if (e.k === 'HW' ? e.v > q.v : e.v < q.v) l[l.length - 1] = e; return l; }, []); // thư viện bỏ gợn nhỏ dưới 1 cm nhưng có khi chừa lại một nửa: hai LW liền nhau thì giữ LW thấp hơn, hai HW thì giữ HW cao hơn
       if (!o) at = t => p.getWaterLevelAtTime({ time: new Date(t) }).level;
     } else {
       const l = model(m, m[9] ? m[9][2] || 0 : 0).getTimelinePrediction({ start: a, end: b, timeFidelity: 300 }).map(e => ({ t: +e.time, v: e.level })); ev = [];
