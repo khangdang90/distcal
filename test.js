@@ -67,8 +67,22 @@ for (let i = 0; i < 120; i++) {
   if (!r.river) r.pts.slice(1, -2).forEach((p, k) => { const z = r.pts[k + 2]; if (CAN(p) || CAN(z)) return; const l = Land.landNM(p.lat, p.lon, z.lat, z.lon); legs++; if (l > worst) worst = l; ok('cắt đất ' + t, l < 7, `${l.toFixed(1)} NM: ${Nav.pos(p.lat, p.lon)} – ${Nav.pos(z.lat, z.lon)}`); });
 }
 console.log(`Cắt đất: ${legs} chặng ngoài biển, chạm đất nhiều nhất ${worst.toFixed(1)} NM (nét bờ 1:50m)`);
+// --- Thông tin cảng, lưu ý trên tuyến ---
+globalThis.Nav = Nav; const PI = require('./port-info.js'), Notes = require('./notes.js'), idx = n => P.p.findIndex(p => p[0] === n);
+ok('thông tin cảng cùng thứ tự với ports.js', PI.i.length === P.p.length && PI.i.filter(Boolean).length > 3800 && PI.i.every(x => !x || x[0].split(',').length === PI.num.length && x[1].split(',').length === PI.txt.length && x[2].length === PI.yn.length && x[1].split(',').every((v, k) => v === '' || PI.tx[k][v])));
+{ const x = PI.i[idx('Port Hedland')]; ok('Port Hedland đúng số WPI', x[0].startsWith('6,,14,') && x[0].split(',')[9] === '11.8' && x[2][0] === '1', x); } // CSV: triều 6, luồng 14, mớn 11,8 m, hoa tiêu bắt buộc
+const seen = (a, b, off) => { const r = plan(a, b, off); return Notes.scan(r.pts); }, names = L => L.map(x => x.z.k + ' ' + x.z.n).join('; '), hasAll = (L, k) => k.every(n => L.some(x => x.z.n.startsWith(n)));
+{ const L = seen(sin, rtm); ok('Singapore – Rotterdam: đủ vùng báo cáo', hasAll(L, ['STRAITREP', 'UKMTO', 'Suez', 'GIBREP', 'FINREP', 'OUESSREP', 'MANCHEREP', 'CALDOVREP']), names(L)); ok('theo thứ tự đi, trong tuyến', L.every((x, i) => x.nm >= 0 && x.nm <= s1.total + 1 && (!i || x.nm >= L[i - 1].nm)) && L[0].nm === 0);
+  const g = L.find(x => x.z.n.startsWith('GIBREP')); ok('vào GIBREP ở 005°15′W', near(g.lon, -5.25, .03), g); }
+ok('vòng Hảo Vọng không báo Suez', !hasAll(seen(sin, rtm, ['suez']), ['Suez']), names(seen(sin, rtm, ['suez'])));
+ok('Hải Phòng – Hong Kong qua Qiongzhou', hasAll(seen(port('Hai Phong'), port('Hong Kong')), ['Qiongzhou']), names(seen(port('Hai Phong'), port('Hong Kong'))));
+ok('Singapore – Brisbane qua Torres, REEFREP', hasAll(seen(sin, bri), ['Torres', 'REEFREP']), names(seen(sin, bri))); ok('Houston – Valparaiso qua Panama', hasAll(seen(hou, val), ['Panama']), names(seen(hou, val)));
+ok('Bắc Kinh: qua Chengshan Jiao', hasAll(seen(port('Tianjin'), sha), ['Chengshan']), names(seen(port('Tianjin'), sha))); ok('Vũng Tàu – Singapore chỉ có STRAITREP và deep draught', names(seen(vt, sin)) === 'm STRAITREP – Malacca & Singapore; d Malacca & Singapore – deep draught', names(seen(vt, sin)));
+ok('qua 180° không lỗi', Notes.scan([{ lat: 0, lon: 170 }, { lat: 0, lon: 190 }]).length === 0);
+{ const z = n => Notes.Z.find(x => x.k === 'd' && x.n.startsWith(n)); ok('so mớn nước', [[z('Torres'), 12.5, 'near'], [z('Torres'), 12.6, 'over'], [z('Torres'), 10, 'ok'], [z('Torres'), 0, ''], [z('Yangtze'), 12.5, 'over'], [z('Malacca'), 15, 'near'], [z('Malacca'), 14.9, 'ok'], [z('Panama'), 15, 'over']].every(([a, d, w]) => Notes.level(a, d) === w)); }
+ok('mỗi vùng đủ nguồn, hai ngôn ngữ', Notes.Z.every(z => z.how.length === 2 && (z.src || z.un) && (z.k === 'd' ? z.from > 0 : z.who.length === 2) && z.b.every(isFinite)));
 // --- Thủy triều ---
-globalThis.Nav = Nav; const TD = require('./tide-data.js'), Tide = require('./tide.js'), HR = 36e5, st = (n, k = 0) => TD.S.findIndex(s => s[0] === n && s[5] === k);
+const TD = require('./tide-data.js'), Tide = require('./tide.js'), HR = 36e5, st = (n, k = 0) => TD.S.findIndex(s => s[0] === n && s[5] === k);
 { // Hòn Dấu: số chạy từ bản gốc trong FX-8586; 24 h từ 00:00 ngày 02/01/2027 giờ VN
   const f = Date.UTC(2027, 0, 1, 17), r = Tide.predict(st('Hon Dau'), f, f + 24 * HR), e = r.ev;
   ok('Hòn Dấu HW, LW', r.datum === 'LAT' && e.length === 2 && e[0].k === 'HW' && near(e[0].t, Date.UTC(2027, 0, 1, 18, 2, 24), 6e4) && near(e[0].v, 2.30, .01) && e[1].k === 'LW' && near(e[1].t, Date.UTC(2027, 0, 2, 5, 42, 25), 6e4) && near(e[1].v, 1.53, .01), e);

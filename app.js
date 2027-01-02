@@ -11,6 +11,12 @@
   const LINK = 'https://khangdang90.github.io/distcal/';
   const I18N = {
     vi: {
+      h_note: (n, o) => `Lưu ý trên tuyến (${n})` + (o ? ` ⚠ ${o} chỗ quá mớn` : ''), nt_draft: 'Mớn nước lớn nhất (m)', nt_none: 'Tuyến không đi qua vùng nào trong danh sách của app.', nt_pick: 'Chọn cảng đi và cảng đến để xem.', nt_bad: 'Mớn nước phải từ 0,1 đến 30 m.', nt_m: 'Báo cáo bắt buộc', nt_v: 'Báo cáo tự nguyện', nt_d: 'Mớn nước', nt_from: 'Từ cảng đi', nt_lim: v => `Mớn tối đa ${v} m.`, nt_dep: v => `Độ sâu ${v} m.`, nt_over: v => `Mớn ${v} m: vượt giới hạn.`, nt_near: v => `Mớn ${v} m: cần chú ý.`, nt_ok: v => `Mớn ${v} m: dưới mức phải chú ý.`, nt_un: 'Chưa đối chiếu được với văn bản gốc.', nt_ap: 'Ranh giới vùng vẽ gần đúng.',
+      nt_note: 'Danh sách chưa đủ mọi vùng trên thế giới. Không thấy ở đây không có nghĩa là không phải báo cáo hay đủ nước. Đối chiếu ngày 02/01/2027; kiểm tra lại bằng ALRS Vol.6, Sailing Directions, hải đồ và Notices to Mariners đã cập nhật.',
+      h_info: 'Thông tin cảng', pi_none: 'Không có trong World Port Index.', pi_pick: 'Chọn cảng để xem.', pi_yes: 'Có', pi_no: 'Không có', pi_over: v => `Mớn ${v} m lớn hơn số này`, pi_note: 'Nguồn: NGA World Port Index (Pub. 150). Số liệu có thể cũ, độ sâu thường đã làm tròn và không theo từng cầu. Mục không có số liệu thì app không hiện. Kiểm tra lại với đại lý, Guide to Port Entry và hải đồ.',
+      pi: { type: 'Loại cảng', shelter: 'Che chắn', tide: 'Biên độ triều (m)', entr: 'Bề rộng lối vào (m)', chan: 'Độ sâu luồng (m)', anch: 'Độ sâu khu neo (m)', cargo: 'Độ sâu cầu hàng (m)', oil: 'Độ sâu bến dầu (m)', lng: 'Độ sâu bến LNG (m)', loa: 'LOA tối đa (m)', beam: 'Beam tối đa (m)', draft: 'Mớn tối đa (m)', oloa: 'LOA tối đa, bến ngoài khơi (m)', odraft: 'Mớn tối đa, bến ngoài khơi (m)', repairs: 'Sửa chữa', dock: 'Dry dock', nav: 'NAVAREA', sd: 'Sailing Directions', chart: 'Hải đồ NGA' },
+      pg: ['Vào cảng', 'Hạn chế lối vào', 'Khu nước', 'Loại hàng', 'Cung ứng, dịch vụ'],
+      py: ['hoa tiêu bắt buộc', 'có hoa tiêu', 'nên lấy hoa tiêu', 'người địa phương dẫn đường', 'tàu lai hỗ trợ', 'tàu lai cứu hộ', 'VTS', 'TSS', 'phải báo ETA', 'kiểm dịch (pratique)', 'cảng nhập cảnh đầu tiên', 'triều', 'sóng lừng', 'băng', 'khác', 'giới hạn tĩnh không', 'đáy bám neo tốt', 'vũng quay trở', 'container', 'hàng rời rắn', 'hàng lỏng', 'bách hóa', 'ro-ro', 'bến dầu', 'bến LNG', 'thực phẩm', 'nước ngọt', 'FO', 'DO', 'vật tư boong', 'vật tư máy', 'nhận rác', 'nhận ballast bẩn', 'y tế'],
       tab_tide: 'Thủy triều', td_st: 'Trạm gần cảng', td_date: 'Ngày (giờ địa phương của trạm)', td_g0: 'Độ cao triều', td_g1: 'Dòng triều (tidal stream)', td_load: 'Đang nạp dữ liệu triều…', td_err: 'Không nạp được dữ liệu triều. Mở app khi có mạng một lần rồi thử lại.', td_pick: 'Chọn cảng để xem trạm triều gần nhất.', td_none: 'Không có trạm triều trong bán kính 60 NM. Dùng ATT hoặc bảng thủy triều của nước sở tại.', td_far: n => `Trạm cách cảng ${n} NM: giờ và độ cao tại cảng có thể khác nhiều.`, td_sub: 'Trạm phụ: tính từ trạm chính bằng hiệu số giờ và độ cao.', td_HW: 'HW (nước lớn)', td_LW: 'LW (nước ròng)', td_SLACK: 'Slack water (nước đứng)', td_FLOOD: 'Max flood (dòng lên)', td_EBB: 'Max ebb (dòng xuống)', td_datum: d => `Độ cao tính từ ${d}. Mốc này có thể khác Chart Datum của hải đồ.`, td_hr: 'Từng giờ', td_src: 'Nguồn', td_mod: 'qua Neaps/Slackwater, đã rút gọn', td_prev: 'Ngày trước', td_next: 'Ngày sau',
       td_note: 'Dự báo thiên văn để tham khảo, chưa tính gió, khí áp và nước sông. Tính UKC phải dùng ATT hoặc bảng thủy triều chính thức (SOLAS V/27).',
       subtitle: 'Quãng đường biển tham khảo giữa hai cảng', h_port: '1 · Cảng', h_eta: '2 · Tốc độ và ETA', h_map: 'Bản đồ giả lập', h_opt: 'Tuỳ chọn tuyến', h_more: 'So sánh GC / RL và nguồn dữ liệu', h_inst: 'Cài app vào điện thoại',
@@ -25,7 +31,7 @@
       csv: 'Xuất CSV', copy: 'Chép dạng chữ', copied: 'Đã chép.', copyFail: 'Không chép được. Trình duyệt chưa cho quyền.', saved: f => `Đã tạo file ${f}.`, wpFail: 'Không nối được điểm này vào tuyến biển. Chọn điểm khác trên biển.', wpOn: n => `Đã thêm ${n}.`,
       fit: 'Vừa khung', tap: 'Chạm để thêm waypoint', tapOn: 'Chạm vào chỗ muốn đi qua', map_note: 'Hình minh hoạ, không phải hải đồ. Không dùng để hành hải. Kéo chấm waypoint để dời tuyến. Kéo chỗ trống để di chuyển, chụm hai ngón hoặc lăn chuột để phóng to.', undo: 'Hoàn tác', moved: (n, p, d) => `Đã dời ${n} tới ${p}. Tổng ${d} NM.`,
       gc_note: 'GC (Great Circle: cung tròn lớn) và RL (Rhumb Line: course không đổi) nối thẳng hai cảng nên có thể cắt qua đất liền. Chỉ để so sánh.', gc: 'Great Circle', rl: 'Rhumb Line', sea: 'Đường biển', c1: 'Course đầu', c: 'Course', anti: 'gần đúng, hai điểm gần đối cực',
-      note: 'Quãng đường là tổng các chặng RL trên ellipsoid WGS84. App không xét độ sâu, mớn nước, TSS, vùng cấm, băng và thời tiết. Tuyến thật lập theo passage plan (SOLAS V/34).',
+      note: 'Quãng đường là tổng các chặng RL trên ellipsoid WGS84. Đường đi không xét độ sâu, mớn nước, TSS, vùng cấm, băng và thời tiết; thẻ Lưu ý trên tuyến chỉ nhắc một số chỗ đã biết. Tuyến thật lập theo passage plan (SOLAS V/34).',
       src: 'Nguồn: mạng tuyến Eurostat SeaRoute (EUPL-1.2, đã sửa); cảng: NGA World Port Index, bổ sung 535 và sửa vị trí 1 cảng từ © OpenStreetMap contributors (ODbL) và Wikidata, đối chiếu UN/LOCODE; bờ biển: Natural Earth 1:50m; tên mũi đất, đảo, hải đăng: Natural Earth, Wikidata; múi giờ: timezone-boundary-builder (ODbL); thủy triều: NOAA, TICON-4, Kartverket qua Neaps/Slackwater.',
       mine_t: n => `Cảng của tôi (${n})`, mine_add: '+ Thêm cảng', mine_io: 'Chép ra / dán vào', mine_note: 'Chỉ lưu trên máy này. Xoá dữ liệu trình duyệt hoặc đổi máy là mất, nên hãy chép danh sách ra để giữ lại.', mine_none: 'Chưa có cảng nào.', delQ: n => `Xoá «${n}» khỏi danh sách?`,
       io_note: 'Mỗi dòng một cảng: Tên | Lat | Long | múi giờ. Ví dụ: Cai Mep | 10°32.0′N | 107°02.0′E | +7', io_copy: 'Chép', io_load: 'Nhập vào', io_ok: (n, b) => `Đã nhập ${n} cảng.` + (b.length ? ` Dòng không đọc được: ${b.join(', ')}.` : ''), close: 'Đóng',
@@ -40,6 +46,12 @@
       inst_body: `<ol><li><b>Android (Chrome):</b> mở <a href="${LINK}">${LINK.slice(8, -1)}</a> → menu <b>⋮</b> → <b>Install app</b>.</li><li><b>iPhone (Safari):</b> mở link → <b>Chia sẻ</b> → <b>Add to Home Screen</b>.</li><li><b>PC (Chrome, Edge):</b> mở link → biểu tượng cài đặt ở thanh địa chỉ.</li><li>Mở app một lần khi có mạng, đợi khoảng 10 giây. Sau đó tắt mạng và mở lại để thử offline.</li></ol>`
     },
     en: {
+      h_note: (n, o) => `Notes along the route (${n})` + (o ? ` ⚠ ${o} over draught` : ''), nt_draft: 'Deepest draught (m)', nt_none: 'The route does not enter any area in the app list.', nt_pick: 'Choose both ports to see the notes.', nt_bad: 'Draught must be 0.1 to 30 m.', nt_m: 'Mandatory reporting', nt_v: 'Voluntary reporting', nt_d: 'Draught', nt_from: 'From departure', nt_lim: v => `Maximum draught ${v} m.`, nt_dep: v => `Depth ${v} m.`, nt_over: v => `Draught ${v} m: over the limit.`, nt_near: v => `Draught ${v} m: needs attention.`, nt_ok: v => `Draught ${v} m: below the caution level.`, nt_un: 'Not checked against the original text.', nt_ap: 'Area limits are approximate.',
+      nt_note: 'The list does not cover every area in the world. If an area is not shown, reporting may still be required and the water may still be shallow. Checked on 2 Jan 2027; verify with ALRS Vol.6, Sailing Directions, corrected charts and Notices to Mariners.',
+      h_info: 'Port information', pi_none: 'Not in the World Port Index.', pi_pick: 'Choose a port to see its data.', pi_yes: 'Yes', pi_no: 'No', pi_over: v => `Draught ${v} m is greater`, pi_note: 'Source: NGA World Port Index (Pub. 150). Data may be old; depths are usually rounded and not per berth. Items without data are not shown. Check with the agent, Guide to Port Entry and the chart.',
+      pi: { type: 'Harbour type', shelter: 'Shelter', tide: 'Tidal range (m)', entr: 'Entrance width (m)', chan: 'Channel depth (m)', anch: 'Anchorage depth (m)', cargo: 'Cargo pier depth (m)', oil: 'Oil terminal depth (m)', lng: 'LNG terminal depth (m)', loa: 'Max LOA (m)', beam: 'Max beam (m)', draft: 'Max draught (m)', oloa: 'Max LOA, offshore (m)', odraft: 'Max draught, offshore (m)', repairs: 'Repairs', dock: 'Dry dock', nav: 'NAVAREA', sd: 'Sailing Directions', chart: 'NGA chart' },
+      pg: ['Entry', 'Entrance restrictions', 'Water area', 'Cargo', 'Supplies and services'],
+      py: ['pilotage compulsory', 'pilot available', 'pilot advisable', 'local assistance', 'tug assistance', 'salvage tugs', 'VTS', 'TSS', 'ETA message required', 'quarantine pratique', 'first port of entry', 'tide', 'heavy swell', 'ice', 'other', 'overhead limits', 'good holding ground', 'turning area', 'container', 'solid bulk', 'liquid bulk', 'breakbulk', 'ro-ro', 'oil terminal', 'LNG terminal', 'provisions', 'potable water', 'FO', 'DO', 'deck stores', 'engine stores', 'garbage reception', 'dirty ballast reception', 'medical'],
       tab_tide: 'Tide', td_st: 'Station near the port', td_date: 'Date (station local time)', td_g0: 'Height of tide', td_g1: 'Tidal stream', td_load: 'Loading tide data…', td_err: 'Could not load the tide data. Open the app online once, then try again.', td_pick: 'Choose a port to see the nearest tide station.', td_none: 'No tide station within 60 NM. Use ATT or the national tide tables.', td_far: n => `Station is ${n} NM from the port: times and heights at the port may differ a lot.`, td_sub: 'Secondary port: worked from the standard port with time and height differences.', td_HW: 'HW', td_LW: 'LW', td_SLACK: 'Slack water', td_FLOOD: 'Max flood', td_EBB: 'Max ebb', td_datum: d => `Heights above ${d}. This may differ from the Chart Datum of your chart.`, td_hr: 'Hourly', td_src: 'Source', td_mod: 'via Neaps/Slackwater, condensed', td_prev: 'Previous day', td_next: 'Next day',
       td_note: 'Astronomical prediction for reference only. Wind, pressure and river flow are not included. For UKC use ATT or the official tide tables (SOLAS V/27).',
       subtitle: 'Reference sea distance between two ports', h_port: '1 · Ports', h_eta: '2 · Speed and ETA', h_map: 'Sketch map', h_opt: 'Route options', h_more: 'GC / RL comparison and data sources', h_inst: 'Install the app',
@@ -54,7 +66,7 @@
       csv: 'Export CSV', copy: 'Copy as text', copied: 'Copied.', copyFail: 'Could not copy. The browser did not allow it.', saved: f => `Created ${f}.`, wpFail: 'This point cannot be joined to the sea route. Choose another point at sea.', wpOn: n => `Added ${n}.`,
       fit: 'Fit', tap: 'Tap to add a waypoint', tapOn: 'Tap where the route should pass', map_note: 'A sketch, not a chart. Not for navigation. Drag a waypoint dot to shift the route. Drag elsewhere to move the map, pinch or scroll to zoom.', undo: 'Undo', moved: (n, p, d) => `Moved ${n} to ${p}. Total ${d} NM.`,
       gc_note: 'GC (Great Circle) and RL (Rhumb Line, constant course) join the two ports directly and may cross land. For comparison only.', gc: 'Great Circle', rl: 'Rhumb Line', sea: 'Sea route', c1: 'Initial course', c: 'Course', anti: 'approximate, nearly antipodal points',
-      note: 'The distance is the sum of RL legs on the WGS84 ellipsoid. Depth, draught, TSS, prohibited areas, ice and weather are not considered. Plan the real voyage with a passage plan (SOLAS V/34).',
+      note: 'The distance is the sum of RL legs on the WGS84 ellipsoid. The route ignores depth, draught, TSS, prohibited areas, ice and weather; the Notes card only flags some known places. Plan the real voyage with a passage plan (SOLAS V/34).',
       src: 'Sources: route network Eurostat SeaRoute (EUPL-1.2, modified); ports: NGA World Port Index, plus 535 ports added and 1 position corrected from © OpenStreetMap contributors (ODbL) and Wikidata, checked against UN/LOCODE; coastline: Natural Earth 1:50m; capes, islands, lighthouses: Natural Earth, Wikidata; time zones: timezone-boundary-builder (ODbL); tides: NOAA, TICON-4, Kartverket via Neaps/Slackwater.',
       mine_t: n => `My ports (${n})`, mine_add: '+ Add port', mine_io: 'Copy out / paste in', mine_note: 'Saved on this device only. Clearing browser data or changing device loses it, so copy the list out to keep it.', mine_none: 'No ports yet.', delQ: n => `Delete “${n}” from the list?`,
       io_note: 'One port per line: Name | Lat | Long | time zone. Example: Cai Mep | 10°32.0′N | 107°02.0′E | +7', io_copy: 'Copy', io_load: 'Import', io_ok: (n, b) => `Imported ${n} port(s).` + (b.length ? ` Unreadable lines: ${b.join(', ')}.` : ''), close: 'Close',
@@ -112,7 +124,7 @@
   const DEV = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
   let depAuto = true, depMs = 0, zone = 'dev'; // mở lại app luôn về giờ máy
   let R = null, alts = [], diff = null, run = 0;
-  const save = () => set('last', { from: S.from, to: S.to, fromDirect: S.fromDirect, mid: S.mid, spd: S.spd, opt: S.opt, pick: S.pick, gc: S.gc });
+  const save = () => set('last', { from: S.from, to: S.to, fromDirect: S.fromDirect, mid: S.mid, spd: S.spd, draft: S.draft, opt: S.opt, pick: S.pick, gc: S.gc });
   const avoidOf = o => Object.keys(OPT).filter(k => !o[k]);
   const portPt = (p, kind) => ({ lat: p.lat, lon: p.lon, name: p.n, kind, user: !!p.my });
   // Danh sách điểm đưa vào tìm đường; ref trỏ về phần tử gốc để sửa
@@ -148,7 +160,7 @@
       R = sail(points(), avoidOf(opt()));
       if (!R.fail) {
         R.pts.forEach((p, i) => { p.label = labelOf(p, i); });
-        R.pass = Route.straits(drawn(), R.passes);
+        R.pass = Route.straits(drawn(), R.passes); R.notes = Notes.scan(drawn());
         setTimeout(() => { if (me === run) { extra(); renderTotal(); } }, 30); // các phương án khác tính sau, số chính hiện trước
       }
     }
@@ -225,7 +237,7 @@
 
   /* ---------- Vẽ màn hình ---------- */
   const kpi = (k, v, wide) => `<div class="kpi${wide ? ' wide' : ''}"><div class="k">${esc(k)}</div><div class="v">${v}</div></div>`;
-  function render() { renderTotal(); renderEta(); renderWp(); renderMore(); }
+  function render() { renderTotal(); renderEta(); renderWp(); renderMore(); renderInfo(); }
   const ok = () => R && !R.fail;
   function renderTotal() {
     const b = $('total'); b.classList.toggle('err', !!(R && R.fail)); let h;
@@ -256,6 +268,7 @@
     if (ok()) h += kpi(t('pass'), `<span style="font-size:15px;font-family:var(--sans)">${R.pass.length ? esc(R.pass.join(' → ')) : t('none')}</span>`, true);
     $('eta').innerHTML = h;
     if (curOn !== !!cur) { curOn = !!cur; if (wide.matches) setTimeout(() => map.fit(), 80); } // PC: ô kết quả cao thêm làm bản đồ thấp đi, canh lại tuyến
+    renderNotes();
   }
   let openRow = -1;
   function renderWp() {
@@ -278,6 +291,28 @@
     if (!S.from || !S.to) { $('gcrl').innerHTML = ''; return; }
     const a = S.from, b = S.to, g = Nav.gc(a.lat, a.lon, b.lat, b.lon), r = Nav.rl(a.lat, a.lon, b.lat, b.lon), c = v => pad((Math.round(v * 10) / 10 % 360).toFixed(1), 5) + '°';
     $('gcrl').innerHTML = `<tr><td>${t('gc')}</td><td>${nf(g.nm, 1)} NM</td><td>${g.approx ? t('anti') : t('c1') + ' ' + c(g.c1)}</td></tr><tr><td>${t('rl')}</td><td>${nf(r.nm, 1)} NM</td><td>${t('c')} ${c(r.c)}</td></tr>` + (ok() ? `<tr><td>${t('sea')}</td><td>${nf(R.total, 1)} NM</td><td></td></tr>` : '');
+  }
+  // Thẻ Lưu ý trên tuyến: vùng báo cáo, VTS, mớn nước theo thứ tự đi
+  const draftOk = () => S.draft >= 0.1 && S.draft <= 30;
+  function renderNotes() {
+    const d = draftOk() ? S.draft : 0, k = lang === 'vi' ? 0 : 1, L = ok() ? R.notes.filter(x => x.z.k !== 'd' || x.z.lim || x.z.dep || Notes.level(x.z, d) !== 'ok') : [], over = L.filter(x => x.z.k === 'd' && Notes.level(x.z, d) === 'over').length;
+    $('h-note').textContent = t('h_note')(L.length, over);
+    $('noteList').innerHTML = (S.draft && !d ? `<div class="status err">${t('nt_bad')}</div>` : '') + (L.length ? L.map(({ z, nm, lat, lon }) => {
+      const i = R.pts.findIndex((p, j) => j + 1 === R.pts.length || R.pts[j + 1].cum > nm), p = R.pts[i], q = R.pts[i + 1], T = q ? p.t + (q.t - p.t) * (nm - p.cum) / (q.cum - p.cum) : p.t, v = z.k === 'd' ? Notes.level(z, d) : '';
+      return `<div class="warn${v === 'over' ? ' bad' : ''}"><b>${esc(z.n)}</b> · ${t('nt_' + z.k)}<br><small>${nm < 1 ? t('nt_from') : nf(nm) + ' NM'} · ${Nav.pos(lat, lon)}${spdOk() && depMs && isFinite(T) ? ' · ' + when(etaAt({ t: T }), 'UTC', false) + ' UTC' : ''}</small><br>${z.who ? esc(z.who[k]) + '.<br>' : ''}${z.lim ? t('nt_lim')(z.lim) + ' ' : z.dep ? t('nt_dep')(z.dep) + ' ' : ''}${v ? `<b${v === 'over' ? ' class="ov"' : ''}>${t('nt_' + v)(d)}</b> ` : ''}${esc(z.how[k])}.<br><small>${z.src ? t('td_src') + ': ' + esc(z.src) + '. ' : ''}${z.un ? t('nt_un') + ' ' : ''}${z.ap ? t('nt_ap') : ''}</small></div>`;
+    }).join('') : `<p class="note">${t(ok() ? 'nt_none' : 'nt_pick')}</p>`);
+  }
+  // Thẻ Thông tin cảng: cảng đi, các cảng giữa, cảng đến
+  const PIK = ['tide', 'entr', 'chan', 'anch', 'cargo', 'oil', 'lng', 'loa', 'beam', 'draft', 'oloa', 'odraft'], PTK = ['type', 'shelter', 'repairs', 'dock', 'nav', 'sd', 'chart'], PGR = [[0, 11], [11, 16], [16, 18], [18, 25], [25, 34]];
+  function renderInfo() {
+    const d = draftOk() ? S.draft : 0, L = [S.from, ...S.mid.map(x => x.p), S.to].filter(Boolean).filter((p, i, l) => l.findIndex(q => keyOf(q) === keyOf(p)) === i);
+    $('portInfo').innerHTML = L.length ? L.map(p => {
+      const x = PORT_INFO.i[ALL.findIndex(a => keyOf(a.o) === keyOf(p))], h = `<h3>${esc(p.n)}</h3>`; if (!x) return h + `<p class="note">${t('pi_none')}</p>`;
+      const row = (k, v) => `<tr><td>${t('pi')[k]}</td><td>${v}</td></tr>`, tx = x[1].split(',').map((v, i) => v === '' ? '' : row(PTK[i], esc(PORT_INFO.tx[i][v].replace('Sailing Directions ', ''))));
+      const num = x[0].split(',').map((v, i) => v === '' ? '' : row(PIK[i], v + (d > +v && /^(chan|cargo|draft)$/.test(PIK[i]) ? `<br><b style="color:var(--err)">⚠ ${t('pi_over')(d)}</b>` : '')));
+      const yn = PGR.map(([a, b], g) => { const y = [], n = []; for (let i = a; i < b; i++) (x[2][i] === '1' ? y : x[2][i] === '0' ? n : []).push(t('py')[i]); return y.length + n.length ? `<tr><td>${t('pg')[g]}</td><td>${[y.length && `${t('pi_yes')}: ${y.join(', ')}`, n.length && `<small>${t('pi_no')}: ${n.join(', ')}</small>`].filter(Boolean).join('<br>')}</td></tr>` : ''; });
+      return h + `<table>${tx.slice(0, 2).join('')}${num.join('')}${yn.join('')}${tx.slice(2).join('')}</table>`;
+    }).join('') : `<p class="note">${t('pi_pick')}</p>`;
   }
   function renderMine() {
     $('h-mine').textContent = t('mine_t')(mine.length);
@@ -547,6 +582,7 @@
   $('alts').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.pick = { k: pairKey(), o: Object.assign({}, alts[+b.dataset.alt].o) }; renderOpts(); compute(); });
   $('opts').addEventListener('change', e => { const k = e.target.dataset.o; if (opt() !== S.opt) S.pick.o[k] = e.target.checked; S.opt[k] = e.target.checked; compute(); });
   $('spd').addEventListener('input', e => { S.spd = +e.target.value; save(); renderEta(); renderWp(); });
+  $('draft').addEventListener('input', e => { S.draft = +e.target.value || null; save(); renderNotes(); renderInfo(); });
   $('zone').addEventListener('change', e => { zone = e.target.value; if (!depMs) return; $('dep').blur(); showDep(); renderEta(); });
   $('dep').addEventListener('input', e => { depAuto = false; const v = Date.parse(e.target.value + 'Z'); depMs = e.target.value && isFinite(v) ? Nav.fromLocal(v, zoneTz()) : 0; renderEta(); renderWp(); });
   $('nowBtn').addEventListener('click', () => { depAuto = true; depMs = 0; tick(); });
@@ -614,12 +650,12 @@
   addEventListener('scroll', updatePin, { passive: true }); addEventListener('resize', updatePin); updatePin();
   $('pinName').addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
   document.addEventListener('touchstart', () => {}, { passive: true }); // iPhone chỉ hiện trạng thái :active khi trang có nghe touchstart
-  if (S.spd) $('spd').value = S.spd;
+  if (S.spd) $('spd').value = S.spd; if (S.draft) $('draft').value = S.draft;
   depMs = Math.floor(Date.now() / 60000) * 60000; showDep(); applyLang(); if (S.from && S.to) compute();
 
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     navigator.serviceWorker.register('sw.js').catch(() => {});
-    const APP_VER = 'dist-v18'; // luôn tăng cùng VERSION trong sw.js và ?v= trong index.html
+    const APP_VER = 'dist-v19'; // luôn tăng cùng VERSION trong sw.js và ?v= trong index.html
     const checkUpdate = async () => {
       if (!navigator.onLine || document.hidden) return;
       try { const v = ((await (await fetch('sw.js?t=' + Date.now(), { cache: 'no-store' })).text()).match(/VERSION = '([^']+)'/) || [])[1]; if (v && v !== APP_VER) $('updBar').hidden = false; } catch (e) {} // mạng lỗi: lần sau kiểm tra lại
