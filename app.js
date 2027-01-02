@@ -582,7 +582,7 @@
     if ([...$('tdSt').options].some(o => o.value === old)) $('tdSt').value = old; $('tdPick').hidden = false; renderTide();
   }
   function renderTide() {
-    const o = $('tdSt').selectedOptions[0], s = TIDE.S[o.value], tz = TIDE.tz[s[4]], unit = s[5] ? 'kn' : 'm', dec = s[5] ? 1 : 2; if (isNaN(Date.parse($('tdDate').value))) $('tdDate').value = dayOf(Date.now(), tz);
+    const o = $('tdSt').selectedOptions[0], s = TIDE.S[o.value], tz = TIDE.tz[s[4]], unit = s[5] ? 'kn' : 'm', dec = s[5] ? 1 : 2; if (!/^\d{4}-/.test($('tdDate').value)) $('tdDate').value = dayOf(Date.now(), tz);
     const d0 = Date.parse($('tdDate').value), day = i => Nav.fromLocal(d0 + i * 864e5, tz), P = Tide.predict(+o.value, day(0), day(3)), end = day(1);
     const num = v => (Math.abs(v) < .5 * 10 ** -dec ? 0 : v).toFixed(dec).replace('-', '−');
     tdSay(+o.dataset.d > 15 ? t('td_far')(nf(+o.dataset.d)) : '', 'warn');
